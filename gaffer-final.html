@@ -1,0 +1,1522 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GAFFER '26 — Road to the Mundial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080b14; --bg2:#0b1120; --panel:#111a2e; --panel2:#16203a; --panel3:#1c2842;
+  --line:#27334e; --line2:#33425f;
+  --pitch:#00d26a; --pitch-deep:#0a3a24; --pitch-line:#1f7a4d;
+  --gold:#f6c945; --magenta:#ff2d78; --cyan:#43d0ff; --violet:#9d7bff;
+  --txt:#eaf0fa; --muted:#8593ad; --muted2:#5c6a86;
+  --shadow:0 20px 60px -20px rgba(0,0,0,.7);
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(0,210,106,.10), transparent 60%),
+    radial-gradient(1000px 500px at 0% 0%, rgba(255,45,120,.08), transparent 55%),
+    var(--bg);
+  color:var(--txt);
+  font-family:'Inter',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+h1,h2,h3,.disp{font-family:'Archivo',sans-serif;letter-spacing:-.01em}
+.mono{font-family:'JetBrains Mono',monospace}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 80px}
+.screen{display:none;animation:fade .35s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- top brand bar ---------- */
+.topbar{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(11,17,32,.9),rgba(8,11,20,.6));position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:baseline;gap:8px;font-family:'Archivo';font-weight:900;font-size:20px;letter-spacing:.02em}
+.brand .g{color:var(--pitch)} .brand .y{color:var(--gold)}
+.brand small{font-weight:600;font-size:11px;color:var(--muted);letter-spacing:.18em;text-transform:uppercase}
+.topbar .stage-chip{margin-left:auto;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line2);padding:6px 10px;border-radius:999px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;
+  padding:13px 22px;border-radius:12px;background:var(--panel2);border:1px solid var(--line2);color:var(--txt);transition:.15s}
+.btn:hover{border-color:var(--muted);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--pitch),#00a854);color:#042;border:none;box-shadow:0 10px 30px -10px rgba(0,210,106,.6)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),#e0a92a);color:#3a2b00;border:none}
+.btn.ghost{background:transparent}
+.btn.sm{padding:9px 14px;font-size:13px;border-radius:10px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* ---------- title ---------- */
+.hero{min-height:calc(100vh - 0px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 18px;position:relative}
+.hero .kick{font-size:13px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.hero h1{font-size:clamp(58px,16vw,150px);line-height:.84;font-weight:900;margin:0;
+  background:linear-gradient(180deg,#fff, #c5d2e6);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 70px rgba(0,210,106,.15)}
+.hero h1 .yr{display:block;color:transparent;-webkit-text-stroke:2px var(--pitch);font-size:.62em;margin-top:.04em;letter-spacing:.06em}
+.hero .tag{margin:26px 0 38px;color:var(--muted);font-size:clamp(15px,2.4vw,19px);max-width:560px;font-weight:500}
+.hero .tag b{color:var(--txt);font-weight:700}
+.hero .pitchlines{position:absolute;inset:0;opacity:.05;pointer-events:none;
+  background-image:linear-gradient(transparent 49.5%, var(--pitch) 50%, transparent 50.5%);background-size:100% 8px}
+.hero .credits{position:absolute;bottom:20px;font-size:11px;color:var(--muted2);letter-spacing:.1em}
+
+/* ---------- cards / panels ---------- */
+.panel{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.section-h{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:700;display:flex;align-items:center;gap:10px}
+.section-h::before{content:"";width:18px;height:3px;background:var(--pitch);border-radius:2px}
+
+/* ---------- setup ---------- */
+.steplabel{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.bigq{font-family:'Archivo';font-weight:800;font-size:clamp(26px,5vw,40px);margin:0 0 22px;line-height:1.05}
+.count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px}
+.count-grid button{aspect-ratio:1;border-radius:14px;border:1.5px solid var(--line2);background:var(--panel);font-family:'Archivo';font-weight:900;font-size:30px;color:var(--txt);transition:.12s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.count-grid button small{font-family:'Inter';font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.count-grid button:hover{border-color:var(--pitch)}
+.count-grid button.sel{background:linear-gradient(135deg,rgba(0,210,106,.25),rgba(0,210,106,.05));border-color:var(--pitch);color:#fff}
+.name-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.name-row .num{width:34px;height:34px;border-radius:9px;background:var(--panel3);display:grid;place-items:center;font-family:'Archivo';font-weight:900;color:var(--gold);flex:none}
+.name-row input{flex:1;background:var(--panel);border:1px solid var(--line2);color:var(--txt);padding:12px 14px;border-radius:11px;font-size:15px;font-weight:600}
+.name-row input:focus{outline:none;border-color:var(--pitch)}
+
+/* ---------- draft / team picker ---------- */
+.draft-banner{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-left:4px solid var(--gold);border-radius:12px;padding:14px 18px;margin-bottom:18px}
+.draft-banner .who{font-family:'Archivo';font-weight:900;font-size:22px}
+.draft-banner .sub{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.groupgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.teamcard{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;transition:.13s;overflow:hidden}
+.teamcard:hover:not(.taken){border-color:var(--pitch);transform:translateY(-2px)}
+.teamcard .flag{font-size:30px;line-height:1}
+.teamcard .nm{font-weight:700;font-size:14px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.teamcard .grp{font-size:10px;color:var(--muted2);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.teamcard .ovr{position:absolute;top:10px;right:10px;font-family:'JetBrains Mono';font-weight:700;font-size:15px;padding:2px 7px;border-radius:7px}
+.teamcard .stars{font-size:10.5px;color:var(--muted);margin-top:7px;height:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.teamcard.taken{opacity:.34;filter:grayscale(.5)}
+.teamcard.taken .takenby{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,11,20,.55);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.grouphdr{grid-column:1/-1;font-family:'Archivo';font-weight:800;font-size:13px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin:14px 0 2px;display:flex;align-items:center;gap:8px}
+.grouphdr::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* rating chip colors */
+.r90{background:rgba(246,201,69,.18);color:var(--gold)}
+.r82{background:rgba(0,210,106,.16);color:var(--pitch)}
+.r75{background:rgba(146,216,74,.14);color:#a8df57}
+.r68{background:rgba(255,176,46,.14);color:#ffb846}
+.r0{background:rgba(255,90,90,.13);color:#ff7a7a}
+
+/* ---------- tactics ---------- */
+.tac-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+@media(max-width:860px){.tac-grid{grid-template-columns:1fr}}
+.pitch{position:relative;width:100%;aspect-ratio:68/100;border-radius:16px;overflow:hidden;
+  background:
+   repeating-linear-gradient(0deg, #0e6b40 0 9.9%, #0c5d38 9.9% 19.8%),
+   var(--pitch-deep);
+  border:1px solid var(--pitch-line);box-shadow:inset 0 0 80px rgba(0,0,0,.45)}
+.pitch .markings{position:absolute;inset:0;pointer-events:none}
+.pitch .mk{position:absolute;border:2px solid rgba(255,255,255,.18)}
+.pmid{left:6%;right:6%;top:50%;height:0;border-width:0 0 2px 0!important}
+.pcirc{left:50%;top:50%;width:22%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
+.pboxT{left:24%;right:24%;top:0;height:15%;border-top:0!important}
+.pboxB{left:24%;right:24%;bottom:0;height:15%;border-bottom:0!important}
+.tok{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;width:62px;text-align:center}
+.tok .disc{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:'JetBrains Mono';font-weight:700;font-size:15px;
+  background:linear-gradient(180deg,#fff,#dde6f2);color:#0a1020;border:2px solid rgba(255,255,255,.5);box-shadow:0 6px 14px -4px rgba(0,0,0,.6);transition:.12s}
+.tok.gk .disc{background:linear-gradient(180deg,var(--gold),#d9a92a);color:#3a2b00}
+.tok:hover .disc{transform:scale(1.1)}
+.tok.sel .disc{box-shadow:0 0 0 3px var(--cyan),0 6px 14px -4px rgba(0,0,0,.6)}
+.tok .nm{font-size:10px;font-weight:600;max-width:66px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.tok .pr{font-family:'JetBrains Mono';font-size:9px;font-weight:700;padding:0 4px;border-radius:5px}
+.tok .pos{position:absolute;top:-7px;left:50%;transform:translateX(-50%);font-size:8px;font-weight:700;letter-spacing:.08em;background:#0a1020;color:var(--cyan);padding:1px 4px;border-radius:5px;border:1px solid var(--line2)}
+
+.form-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:8px 13px;border-radius:10px;border:1.5px solid var(--line2);background:var(--panel);font-weight:700;font-size:13px;font-family:'JetBrains Mono';transition:.12s}
+.chip:hover{border-color:var(--muted)}
+.chip.sel{background:var(--pitch);color:#042;border-color:var(--pitch)}
+
+.bench-list{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto;padding-right:4px}
+.prow{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 11px;transition:.1s}
+.prow:hover{border-color:var(--line2)}
+.prow.sel{border-color:var(--cyan);background:rgba(67,208,255,.06)}
+.prow .ppos{font-family:'JetBrains Mono';font-size:10px;font-weight:700;color:var(--muted);width:30px}
+.prow .pn{flex:1;font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .pn .age{color:var(--muted2);font-weight:500;font-size:11px;margin-left:6px}
+.prow .pov{font-family:'JetBrains Mono';font-weight:700;font-size:14px;padding:2px 7px;border-radius:7px}
+.realdot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+
+.tac-sliders{display:flex;flex-direction:column;gap:16px;margin-top:6px}
+.sl{}
+.sl .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;margin-bottom:7px}
+.sl .lab b{font-weight:700;letter-spacing:.04em}
+.sl .lab .val{font-family:'JetBrains Mono';font-weight:700;color:var(--pitch);font-size:12.5px}
+.seg{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:4px}
+.seg button{flex:1;padding:9px 4px;border-radius:8px;font-size:12px;font-weight:600;color:var(--muted);transition:.1s;white-space:nowrap}
+.seg button.sel{background:var(--panel3);color:var(--txt);box-shadow:inset 0 0 0 1px var(--line2)}
+.seg.ment button.sel{background:linear-gradient(135deg,var(--magenta),#c41e5c);color:#fff;box-shadow:none}
+
+.statbar-mini{font-size:11px;color:var(--muted);margin-top:4px}
+.xi-meta{display:flex;gap:16px;margin:2px 0 16px;flex-wrap:wrap}
+.xi-meta .m{display:flex;flex-direction:column}
+.xi-meta .m .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2)}
+.xi-meta .m .v{font-family:'Archivo';font-weight:900;font-size:24px;line-height:1.1}
+
+/* ---------- hub ---------- */
+.hub-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:6px;flex-wrap:wrap}
+.hub-head h2{font-size:clamp(26px,5vw,38px);font-weight:900;margin:0}
+.hub-head .desc{color:var(--muted);font-size:13px;margin-top:4px}
+.tabbar{display:flex;gap:6px;margin:18px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabbar button{padding:10px 14px;font-weight:700;font-size:13px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabbar button.sel{color:var(--txt);border-color:var(--pitch)}
+.tabpane{display:none} .tabpane.active{display:block}
+
+.nextmatch{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(0,210,106,.12),var(--panel));border:1px solid var(--pitch);border-radius:16px;padding:18px;margin-bottom:20px;flex-wrap:wrap}
+.nextmatch .vs{display:flex;align-items:center;gap:14px;flex:1;min-width:220px}
+.nextmatch .side{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.nextmatch .side .flag{font-size:26px}
+.nextmatch .mid{font-family:'Archivo';font-weight:900;color:var(--muted);font-size:14px}
+.nextmatch .tag{font-size:11px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;width:100%;margin-bottom:4px}
+
+.gtable{width:100%;border-collapse:collapse;font-size:13px}
+.gtable th{text-align:left;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);font-weight:700;padding:6px 8px}
+.gtable td{padding:8px;border-top:1px solid var(--line)}
+.gtable td.c,.gtable th.c{text-align:center}
+.gtable .tm{display:flex;align-items:center;gap:8px;font-weight:600}
+.gtable .tm .flag{font-size:18px}
+.gtable tr.q1 td:first-child{box-shadow:inset 3px 0 0 var(--pitch)}
+.gtable tr.q2 td:first-child{box-shadow:inset 3px 0 0 var(--cyan)}
+.gtable tr.q3 td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+.gtable .pts{font-family:'JetBrains Mono';font-weight:700}
+.gtable tr.me{background:rgba(246,201,69,.06)}
+.group-block{margin-bottom:8px}
+.group-block .gh{font-family:'Archivo';font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.legend{display:flex;gap:16px;font-size:11px;color:var(--muted);margin-top:12px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.legend .l1::before{background:var(--pitch)} .legend .l2::before{background:var(--cyan)} .legend .l3::before{background:var(--gold)}
+
+.fix-day{margin-bottom:18px}
+.fix-day .dh{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 8px}
+.fixrow{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;font-size:13.5px;background:var(--panel)}
+.fixrow .a{flex:1;text-align:right;font-weight:600} .fixrow .b{flex:1;font-weight:600}
+.fixrow .sc{font-family:'JetBrains Mono';font-weight:700;min-width:54px;text-align:center;padding:3px 8px;border-radius:7px;background:var(--panel3)}
+.fixrow .sc.pending{color:var(--muted2)}
+.fixrow.mymatch{border-color:var(--gold)}
+.fixrow .fl{font-size:17px}
+
+/* bracket */
+.bracket{display:flex;gap:18px;overflow-x:auto;padding-bottom:14px}
+.bround{display:flex;flex-direction:column;gap:10px;min-width:180px;justify-content:space-around}
+.bround .rname{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:center;margin-bottom:2px}
+.btie{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px}
+.btie .bteam{display:flex;align-items:center;gap:7px;padding:3px 0}
+.btie .bteam.win{color:#fff;font-weight:700} .btie .bteam.lose{color:var(--muted2)}
+.btie .bteam .flag{font-size:15px}
+.btie .bteam .bsc{margin-left:auto;font-family:'JetBrains Mono';font-weight:700}
+.btie.myb{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+
+/* ---------- match ---------- */
+.scoreboard{display:flex;align-items:stretch;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.scoreboard .tcol{flex:1;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.scoreboard .tcol .flag{font-size:34px}
+.scoreboard .tcol .nm{font-weight:800;font-size:15px}
+.scoreboard .tcol .ctrl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2)}
+.scoreboard .tcol.human .ctrl{color:var(--gold)}
+.scoreboard .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 18px;background:rgba(0,0,0,.25);min-width:130px}
+.scoreboard .score{font-family:'Archivo';font-weight:900;font-size:46px;line-height:1;letter-spacing:.02em}
+.scoreboard .clock{font-family:'JetBrains Mono';font-weight:700;font-size:14px;color:var(--pitch);margin-top:4px}
+.scoreboard .clock.ft{color:var(--gold)}
+.pen-line{font-family:'JetBrains Mono';font-size:12px;color:var(--cyan);margin-top:3px}
+
+.commentary{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px;height:340px;overflow:auto;position:relative}
+.feed{display:flex;flex-direction:column;gap:7px;padding:10px}
+.ev{display:flex;gap:11px;align-items:flex-start;animation:evin .3s ease;padding:3px 2px}
+@keyframes evin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.ev .mn{font-family:'JetBrains Mono';font-weight:700;font-size:12px;color:var(--muted2);min-width:30px;padding-top:2px}
+.ev .tx{font-size:13.5px;line-height:1.4;flex:1}
+.ev.goal{background:linear-gradient(90deg,rgba(0,210,106,.14),transparent);border-radius:8px;padding:7px 8px}
+.ev.goal .tx{font-weight:700}
+.ev.goal .mn{color:var(--pitch)}
+.ev.big .mn{color:var(--cyan)}
+.ev.card .mn{color:var(--gold)}
+.ev.red .mn{color:var(--magenta)}
+.ev.sys .tx{color:var(--muted);font-weight:600;letter-spacing:.04em}
+.ev .badge{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:5px;margin-right:4px}
+.bg-goal{background:var(--pitch);color:#042} .bg-yc{background:var(--gold);color:#3a2b00} .bg-rc{background:var(--magenta);color:#fff}
+
+.match-ctrls{display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.match-ctrls .spd{display:flex;gap:4px;margin-left:auto;align-items:center}
+.match-ctrls .spd small{font-size:10px;color:var(--muted2);letter-spacing:.1em;text-transform:uppercase;margin-right:4px}
+
+.statline{display:grid;grid-template-columns:46px 1fr 46px;gap:8px;align-items:center;margin:9px 0;font-size:12px}
+.statline .lbl{grid-column:1/-1;text-align:center;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin-bottom:-4px}
+.statline .bar{height:7px;border-radius:4px;background:var(--panel3);position:relative;overflow:hidden}
+.statline .bar i{position:absolute;top:0;bottom:0;left:0;background:var(--pitch)}
+.statline .bar.r i{left:auto;right:0;background:var(--cyan)}
+.statline .va{font-family:'JetBrains Mono';font-weight:700;text-align:right} .statline .vb{font-family:'JetBrains Mono';font-weight:700}
+
+.lineupcols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.lineupcols .lc h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.lurow{display:flex;gap:8px;align-items:center;font-size:12.5px;padding:3px 0}
+.lurow .lp{font-family:'JetBrains Mono';font-size:10px;color:var(--muted2);width:30px}
+.lurow .lo{font-family:'JetBrains Mono';font-weight:700;margin-left:auto;font-size:12px;padding:1px 6px;border-radius:6px}
+
+/* ---------- champion ---------- */
+.champ{text-align:center;padding:40px 18px;position:relative;overflow:hidden}
+.champ .trophy{font-size:90px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+.champ .cflag{font-size:64px;margin:10px 0}
+.champ h1{font-size:clamp(40px,9vw,84px);font-weight:900;margin:6px 0;
+  background:linear-gradient(180deg,var(--gold),#d99a1f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.champ .sub{color:var(--muted);letter-spacing:.2em;text-transform:uppercase;font-size:13px}
+.confetti{position:absolute;width:9px;height:14px;top:-20px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(120%);background:var(--panel3);border:1px solid var(--line2);
+  padding:12px 18px;border-radius:12px;font-weight:600;font-size:13.5px;box-shadow:var(--shadow);z-index:200;transition:transform .3s ease;max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.spacer{height:14px}
+.row-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.muted{color:var(--muted)} .gold{color:var(--gold)} .grn{color:var(--pitch)}
+.flag{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+</style>
+</head>
+<body>
+<script id="wcdata">
+const WC_DATA = {"teams":{"MEX":{"code":"MEX","name":"Mexico","flag":"🇲🇽","group":"A","ovr":80,"base":79,"squad":[{"name":"L. Malagón","pos":"GK","age":29,"ovr":80,"a":[80,79,78,81,55,80],"real":true},{"name":"S. Silva","pos":"GK","age":30,"ovr":74,"a":[72,74,72,75,51,80],"real":false},{"name":"T. Castro","pos":"GK","age":26,"ovr":72,"a":[75,70,70,72,50,74],"real":false},{"name":"C. Montes","pos":"CB","age":28,"ovr":80,"a":[80,48,74,72,81,82],"real":true},{"name":"J. Sánchez","pos":"RB","age":27,"ovr":80,"a":[84,55,74,78,79,80],"real":true},{"name":"J. Gallardo","pos":"LB","age":29,"ovr":79,"a":[84,52,72,76,78,78],"real":true},{"name":"C. Rodríguez","pos":"LB","age":30,"ovr":79,"a":[80,55,76,78,78,78],"real":true},{"name":"L. Acosta","pos":"CB","age":26,"ovr":76,"a":[66,41,60,60,82,81],"real":false},{"name":"F. Herrera","pos":"CB","age":32,"ovr":74,"a":[62,42,58,57,80,78],"real":false},{"name":"L. Rojas","pos":"CB","age":28,"ovr":73,"a":[68,39,60,62,72,85],"real":false},{"name":"T. Ortiz","pos":"RB","age":33,"ovr":71,"a":[80,52,70,69,73,63],"real":false},{"name":"E. Álvarez","pos":"CDM","age":28,"ovr":82,"a":[78,72,80,80,82,84],"real":true},{"name":"L. Chávez","pos":"CM","age":29,"ovr":80,"a":[78,72,82,82,76,78],"real":true},{"name":"O. Pineda","pos":"CM","age":26,"ovr":80,"a":[80,72,80,82,78,80],"real":true},{"name":"U. Antuna","pos":"CAM","age":27,"ovr":79,"a":[80,76,80,82,55,72],"real":true},{"name":"C. Medina","pos":"CDM","age":25,"ovr":74,"a":[73,70,76,70,76,72],"real":false},{"name":"F. González","pos":"CM","age":26,"ovr":73,"a":[70,74,74,75,73,69],"real":false},{"name":"M. Castro","pos":"CAM","age":25,"ovr":71,"a":[69,69,72,78,48,64],"real":false},{"name":"H. Lozano","pos":"RW","age":30,"ovr":82,"a":[90,78,78,85,45,74],"real":true},{"name":"S. Giménez","pos":"ST","age":25,"ovr":82,"a":[82,83,74,80,45,82],"real":true},{"name":"R. Jiménez","pos":"ST","age":34,"ovr":81,"a":[76,82,76,80,45,84],"real":true},{"name":"A. Vega","pos":"LW","age":27,"ovr":80,"a":[86,76,78,84,50,72],"real":true},{"name":"O. Antuna","pos":"RW","age":28,"ovr":79,"a":[86,74,76,82,48,72],"real":true}]},"SA":{"code":"SA","name":"South Africa","flag":"🇿🇦","group":"A","ovr":76,"base":73,"squad":[{"name":"R. Williams","pos":"GK","age":33,"ovr":78,"a":[78,77,74,79,52,78],"real":true},{"name":"K. Diop","pos":"GK","age":32,"ovr":68,"a":[70,66,60,71,47,66],"real":false},{"name":"S. Bamba","pos":"GK","age":22,"ovr":67,"a":[72,64,59,68,46,67],"real":false},{"name":"S. Mvala","pos":"CB","age":28,"ovr":78,"a":[80,45,72,72,79,82],"real":true},{"name":"M. Mbatha","pos":"CB","age":26,"ovr":77,"a":[80,45,72,72,78,80],"real":true},{"name":"N. Modiba","pos":"LB","age":30,"ovr":77,"a":[84,52,72,76,77,78],"real":true},{"name":"K. Mokoena","pos":"RB","age":27,"ovr":77,"a":[82,52,72,76,77,78],"real":true},{"name":"M. Khuliso","pos":"LB","age":26,"ovr":76,"a":[82,52,72,76,76,78],"real":true},{"name":"Y. Koné","pos":"RB","age":33,"ovr":67,"a":[74,46,63,65,68,67],"real":false},{"name":"E. Mensah","pos":"CB","age":21,"ovr":65,"a":[60,34,56,52,68,71],"real":false},{"name":"B. Addo","pos":"CB","age":27,"ovr":65,"a":[55,31,59,51,70,68],"real":false},{"name":"T. Mokoena","pos":"CDM","age":28,"ovr":79,"a":[78,72,80,82,80,80],"real":true},{"name":"S. Zwane","pos":"CM","age":26,"ovr":78,"a":[80,72,80,82,74,76],"real":true},{"name":"T. Sithole","pos":"CM","age":24,"ovr":77,"a":[80,72,80,82,72,76],"real":true},{"name":"E. Zwane","pos":"CAM","age":23,"ovr":77,"a":[80,76,80,82,55,72],"real":true},{"name":"I. Bamba","pos":"CM","age":19,"ovr":68,"a":[68,61,76,71,59,59],"real":false},{"name":"M. Addo","pos":"CAM","age":24,"ovr":68,"a":[66,65,74,70,46,60],"real":false},{"name":"P. Mensah","pos":"CDM","age":23,"ovr":67,"a":[64,60,69,62,69,71],"real":false},{"name":"P. Shalulile","pos":"ST","age":32,"ovr":79,"a":[82,82,74,80,45,82],"real":true},{"name":"L. Mbeki","pos":"ST","age":27,"ovr":78,"a":[84,80,72,80,42,80],"real":true},{"name":"R. Williams II","pos":"RW","age":25,"ovr":77,"a":[86,74,76,82,45,72],"real":true},{"name":"O. Mmodi","pos":"RW","age":27,"ovr":77,"a":[84,74,76,82,48,72],"real":true},{"name":"A. Traoré","pos":"LW","age":24,"ovr":69,"a":[73,69,64,72,48,62],"real":false}]},"KOR":{"code":"KOR","name":"South Korea","flag":"🇰🇷","group":"A","ovr":80,"base":78,"squad":[{"name":"Kim S-G","pos":"GK","age":35,"ovr":82,"a":[82,81,78,83,52,82],"real":true},{"name":"Y. Park","pos":"GK","age":30,"ovr":75,"a":[78,68,72,77,49,75],"real":false},{"name":"R. Cho","pos":"GK","age":19,"ovr":74,"a":[75,73,73,72,45,75],"real":false},{"name":"Kim M-J","pos":"CB","age":29,"ovr":84,"a":[86,48,74,74,85,86],"real":true},{"name":"Kim Y-G","pos":"CB","age":36,"ovr":80,"a":[76,48,72,68,82,82],"real":true},{"name":"Kim J-S","pos":"LB","age":28,"ovr":79,"a":[84,52,74,78,79,78],"real":true},{"name":"Lee K-I","pos":"RB","age":28,"ovr":79,"a":[84,52,74,78,79,80],"real":true},{"name":"Bae J-H","pos":"LB","age":24,"ovr":79,"a":[86,52,74,78,78,78],"real":true},{"name":"H. Kim","pos":"CB","age":21,"ovr":72,"a":[60,39,60,59,77,75],"real":false},{"name":"Y. Kang","pos":"CB","age":27,"ovr":71,"a":[63,42,55,58,75,77],"real":false},{"name":"R. Lim","pos":"RB","age":24,"ovr":68,"a":[76,45,63,64,70,68],"real":false},{"name":"Hwang I-B","pos":"CDM","age":29,"ovr":81,"a":[78,72,82,82,82,82],"real":true},{"name":"Hwang H-C","pos":"CM","age":27,"ovr":81,"a":[82,74,82,84,76,82],"real":true},{"name":"Lee J-S","pos":"CM","age":26,"ovr":80,"a":[80,72,82,84,76,80],"real":true},{"name":"Oh H-G","pos":"CAM","age":24,"ovr":80,"a":[82,76,82,84,55,72],"real":true},{"name":"J. Tanaka","pos":"CAM","age":25,"ovr":76,"a":[79,76,78,79,61,65],"real":false},{"name":"M. Takahashi","pos":"CDM","age":22,"ovr":75,"a":[65,63,75,74,77,80],"real":false},{"name":"D. Kobayashi","pos":"CM","age":33,"ovr":74,"a":[74,72,78,71,72,75],"real":false},{"name":"Son H-M","pos":"LW","age":33,"ovr":86,"a":[88,86,82,87,55,80],"real":true},{"name":"Lee K-I II","pos":"RW","age":24,"ovr":82,"a":[86,78,80,86,50,72],"real":true},{"name":"Cho G-S","pos":"ST","age":27,"ovr":82,"a":[86,84,76,82,42,84],"real":true},{"name":"Hwang U-J","pos":"ST","age":26,"ovr":80,"a":[86,80,72,80,40,82],"real":true},{"name":"H. Lim","pos":"ST","age":27,"ovr":76,"a":[75,81,68,76,48,74],"real":false}]},"CZE":{"code":"CZE","name":"Czechia","flag":"🇨🇿","group":"A","ovr":80,"base":78,"squad":[{"name":"J. Staněk","pos":"GK","age":29,"ovr":80,"a":[80,79,78,81,55,80],"real":true},{"name":"T. Fischer","pos":"GK","age":22,"ovr":74,"a":[74,73,67,78,47,73],"real":false},{"name":"F. Klein","pos":"GK","age":19,"ovr":73,"a":[76,71,72,73,48,70],"real":false},{"name":"L. Krejčí","pos":"CB","age":26,"ovr":81,"a":[84,55,76,76,82,82],"real":true},{"name":"D. Jurásek","pos":"LB","age":26,"ovr":80,"a":[86,55,76,80,80,78],"real":true},{"name":"D. Zima","pos":"CB","age":25,"ovr":79,"a":[80,45,72,72,80,82],"real":true},{"name":"D. Doudera","pos":"RB","age":28,"ovr":79,"a":[82,55,72,76,79,80],"real":true},{"name":"L. Weber","pos":"CB","age":27,"ovr":75,"a":[70,40,65,63,76,82],"real":false},{"name":"H. Weber","pos":"RB","age":19,"ovr":72,"a":[75,55,69,75,73,70],"real":false},{"name":"L. Hoffmann","pos":"CB","age":26,"ovr":70,"a":[65,40,60,58,73,74],"real":false},{"name":"L. Schulz","pos":"LB","age":27,"ovr":70,"a":[75,53,69,71,69,67],"real":false},{"name":"L. Provod","pos":"LM","age":29,"ovr":81,"a":[82,78,80,84,55,76],"real":true},{"name":"A. Barák","pos":"CM","age":31,"ovr":81,"a":[78,80,82,84,72,80],"real":true},{"name":"T. Holeš","pos":"CDM","age":33,"ovr":80,"a":[76,72,80,80,82,82],"real":true},{"name":"M. Sadílek","pos":"CM","age":27,"ovr":80,"a":[78,72,82,82,76,80],"real":true},{"name":"O. Lingr","pos":"CAM","age":27,"ovr":79,"a":[80,76,80,82,60,76],"real":true},{"name":"S. Bernard","pos":"CDM","age":33,"ovr":72,"a":[66,63,75,65,76,71],"real":false},{"name":"T. Fontaine","pos":"CM","age":29,"ovr":70,"a":[78,67,68,75,66,64],"real":false},{"name":"P. Schick","pos":"ST","age":30,"ovr":83,"a":[80,85,76,80,42,84],"real":true},{"name":"A. Hložek","pos":"ST","age":23,"ovr":81,"a":[86,82,76,84,45,82],"real":true},{"name":"V. Černý","pos":"RW","age":28,"ovr":81,"a":[86,76,80,85,50,72],"real":true},{"name":"M. Kuchta","pos":"ST","age":28,"ovr":80,"a":[82,82,72,80,42,84],"real":true},{"name":"L. Lefebvre","pos":"LW","age":26,"ovr":77,"a":[80,79,71,82,45,68],"real":false}]},"CAN":{"code":"CAN","name":"Canada","flag":"🇨🇦","group":"B","ovr":80,"base":77,"squad":[{"name":"M. Crépeau","pos":"GK","age":31,"ovr":80,"a":[80,79,76,81,55,80],"real":true},{"name":"J. Dubois","pos":"GK","age":20,"ovr":75,"a":[77,78,75,73,51,69],"real":false},{"name":"A. Bernard","pos":"GK","age":26,"ovr":70,"a":[70,70,68,72,50,70],"real":false},{"name":"A. Davies","pos":"LB","age":25,"ovr":85,"a":[95,70,80,86,78,80],"real":true},{"name":"M. Miller","pos":"CB","age":23,"ovr":80,"a":[84,45,74,74,81,82],"real":true},{"name":"D. Vitória","pos":"CB","age":31,"ovr":80,"a":[80,45,72,72,81,82],"real":true},{"name":"A. Johnston","pos":"RB","age":27,"ovr":80,"a":[86,55,74,78,80,82],"real":true},{"name":"R. Cornelius","pos":"CB","age":28,"ovr":79,"a":[78,45,72,72,80,82],"real":true},{"name":"L. Becker","pos":"CB","age":21,"ovr":74,"a":[60,47,57,59,80,79],"real":false},{"name":"J. Martin","pos":"LB","age":24,"ovr":71,"a":[77,56,72,72,68,68],"real":false},{"name":"T. Moreau","pos":"RB","age":26,"ovr":69,"a":[75,51,62,68,72,69],"real":false},{"name":"S. Eustáquio","pos":"CM","age":28,"ovr":81,"a":[78,72,82,84,80,80],"real":true},{"name":"I. Koné","pos":"CM","age":24,"ovr":81,"a":[84,72,80,84,78,82],"real":true},{"name":"J. Osorio","pos":"CM","age":33,"ovr":79,"a":[76,72,80,82,76,78],"real":true},{"name":"L. Brym","pos":"CAM","age":27,"ovr":78,"a":[82,76,78,82,55,72],"real":true},{"name":"T. Dubois","pos":"CDM","age":19,"ovr":72,"a":[64,62,75,67,78,71],"real":false},{"name":"N. Garcia","pos":"CDM","age":21,"ovr":72,"a":[66,63,70,68,78,73],"real":false},{"name":"A. Wagner","pos":"CAM","age":31,"ovr":72,"a":[70,70,77,76,49,63],"real":false},{"name":"J. David","pos":"ST","age":26,"ovr":84,"a":[86,84,78,84,45,78],"real":true},{"name":"T. Buchanan","pos":"RW","age":26,"ovr":81,"a":[90,76,78,85,50,78],"real":true},{"name":"C. Larin","pos":"ST","age":31,"ovr":80,"a":[82,80,72,78,42,84],"real":true},{"name":"L. Ugbo","pos":"ST","age":27,"ovr":79,"a":[84,78,72,80,42,82],"real":true},{"name":"A. Fischer","pos":"LW","age":27,"ovr":73,"a":[79,69,68,78,48,62],"real":false}]},"BIH":{"code":"BIH","name":"Bosnia & Herzegovina","flag":"🇧🇦","group":"B","ovr":79,"base":76,"squad":[{"name":"N. Vasilj","pos":"GK","age":30,"ovr":80,"a":[80,79,76,81,55,80],"real":true},{"name":"A. Perić","pos":"GK","age":31,"ovr":72,"a":[70,77,67,71,47,74],"real":false},{"name":"T. Petrović","pos":"GK","age":23,"ovr":71,"a":[68,75,65,71,42,72],"real":false},{"name":"S. Kolašinac","pos":"CB","age":32,"ovr":81,"a":[80,52,74,76,82,84],"real":true},{"name":"A. Bešić","pos":"CB","age":26,"ovr":79,"a":[80,45,72,72,80,82],"real":true},{"name":"D. Katić","pos":"CB","age":26,"ovr":79,"a":[80,45,72,72,80,82],"real":true},{"name":"S. Mujakić","pos":"RB","age":27,"ovr":78,"a":[82,52,72,76,78,80],"real":true},{"name":"S. Bogdan","pos":"CB","age":27,"ovr":70,"a":[65,41,61,56,74,74],"real":false},{"name":"D. Marić","pos":"RB","age":30,"ovr":69,"a":[75,56,66,70,69,67],"real":false},{"name":"T. Perić","pos":"LB","age":24,"ovr":69,"a":[80,48,71,65,69,63],"real":false},{"name":"B. Brkić","pos":"LB","age":30,"ovr":69,"a":[76,51,67,72,69,64],"real":false},{"name":"M. Pjanić","pos":"CM","age":35,"ovr":81,"a":[68,78,86,82,72,70],"real":true},{"name":"A. Krunić","pos":"CM","age":32,"ovr":80,"a":[76,74,82,84,76,78],"real":true},{"name":"G. Cimirot","pos":"CDM","age":33,"ovr":79,"a":[74,70,78,80,80,82],"real":true},{"name":"H. Hajradinović","pos":"LM","age":29,"ovr":79,"a":[82,76,80,84,55,74],"real":true},{"name":"A. Hadžiahmetović","pos":"CDM","age":28,"ovr":78,"a":[76,70,78,80,78,82],"real":true},{"name":"K. Šarić","pos":"CM","age":24,"ovr":72,"a":[70,65,78,76,66,68],"real":false},{"name":"A. Kovač","pos":"CAM","age":27,"ovr":69,"a":[69,70,72,71,54,62],"real":false},{"name":"E. Demirović","pos":"ST","age":27,"ovr":81,"a":[80,82,74,80,45,84],"real":true},{"name":"E. Džeko","pos":"ST","age":39,"ovr":80,"a":[60,84,80,78,40,82],"real":true},{"name":"S. Dedić","pos":"RW","age":24,"ovr":79,"a":[86,74,76,84,45,74],"real":true},{"name":"B. Tabaković","pos":"ST","age":30,"ovr":78,"a":[82,80,72,78,42,82],"real":true},{"name":"N. Horvat","pos":"LW","age":23,"ovr":73,"a":[76,66,73,79,43,62],"real":false}]},"QAT":{"code":"QAT","name":"Qatar","flag":"🇶🇦","group":"B","ovr":78,"base":75,"squad":[{"name":"M. Barsham","pos":"GK","age":26,"ovr":79,"a":[79,78,76,80,55,78],"real":true},{"name":"S. Nasser","pos":"GK","age":32,"ovr":69,"a":[67,69,65,73,44,69],"real":false},{"name":"B. Aziz","pos":"GK","age":27,"ovr":68,"a":[70,71,67,64,53,71],"real":false},{"name":"B. Khoukhi","pos":"CB","age":35,"ovr":79,"a":[76,45,72,68,80,82],"real":true},{"name":"T. Salman","pos":"CB","age":28,"ovr":79,"a":[80,45,72,72,80,82],"real":true},{"name":"P. Correia","pos":"RB","age":27,"ovr":79,"a":[84,52,74,78,79,80],"real":true},{"name":"H. Ahmed","pos":"LB","age":27,"ovr":78,"a":[84,52,72,76,78,78],"real":true},{"name":"T. Salem","pos":"CB","age":25,"ovr":78,"a":[78,45,72,72,79,80],"real":true},{"name":"A. Mostafa","pos":"CB","age":30,"ovr":71,"a":[60,40,54,57,75,78],"real":false},{"name":"F. Farouk","pos":"RB","age":27,"ovr":67,"a":[74,47,64,70,66,65],"real":false},{"name":"S. Kamel","pos":"LB","age":33,"ovr":65,"a":[72,50,60,67,69,57],"real":false},{"name":"A. Hatem","pos":"CAM","age":31,"ovr":80,"a":[78,80,82,84,62,76],"real":true},{"name":"K. Boudiaf","pos":"CM","age":31,"ovr":79,"a":[76,72,80,82,78,80],"real":true},{"name":"M. Waad","pos":"CM","age":26,"ovr":78,"a":[78,70,78,82,74,78],"real":true},{"name":"I. Mohammad","pos":"CDM","age":24,"ovr":78,"a":[78,70,78,80,78,80],"real":true},{"name":"A. Nasser","pos":"CAM","age":20,"ovr":72,"a":[71,75,73,73,56,66],"real":false},{"name":"S. Saleh","pos":"CDM","age":23,"ovr":71,"a":[73,58,73,69,69,76],"real":false},{"name":"N. Bennani","pos":"CM","age":29,"ovr":70,"a":[67,71,70,72,68,66],"real":false},{"name":"A. Afif","pos":"RW","age":29,"ovr":82,"a":[84,80,82,86,50,72],"real":true},{"name":"A. Ali","pos":"ST","age":29,"ovr":80,"a":[82,82,72,80,42,82],"real":true},{"name":"Y. Aymen","pos":"ST","age":26,"ovr":79,"a":[82,80,72,78,42,82],"real":true},{"name":"M. Muntari","pos":"RW","age":26,"ovr":79,"a":[86,74,76,82,48,72],"real":true},{"name":"A. Khalil","pos":"LW","age":24,"ovr":75,"a":[81,70,70,81,46,66],"real":false}]},"SUI":{"code":"SUI","name":"Switzerland","flag":"🇨🇭","group":"B","ovr":80,"base":80,"squad":[{"name":"Y. Sommer","pos":"GK","age":37,"ovr":84,"a":[83,82,82,85,52,84],"real":true},{"name":"O. Hoffmann","pos":"GK","age":21,"ovr":76,"a":[73,78,79,74,50,80],"real":false},{"name":"S. Martin","pos":"GK","age":25,"ovr":75,"a":[73,78,71,76,53,77],"real":false},{"name":"M. Akanji","pos":"CB","age":30,"ovr":83,"a":[84,50,78,76,84,82],"real":true},{"name":"F. Schär","pos":"CB","age":34,"ovr":81,"a":[78,55,74,74,82,82],"real":true},{"name":"S. Widmer","pos":"RB","age":32,"ovr":79,"a":[82,55,72,76,79,80],"real":true},{"name":"R. Rodríguez","pos":"LB","age":33,"ovr":79,"a":[76,55,78,76,80,78],"real":true},{"name":"H. Lefebvre","pos":"RB","age":24,"ovr":76,"a":[84,58,70,73,79,73],"real":false},{"name":"B. Roux","pos":"CB","age":25,"ovr":75,"a":[69,48,60,62,81,76],"real":false},{"name":"O. Weber","pos":"CB","age":26,"ovr":74,"a":[61,41,62,57,78,79],"real":false},{"name":"F. Wagner","pos":"LB","age":25,"ovr":70,"a":[70,55,71,72,71,68],"real":false},{"name":"G. Xhaka","pos":"CM","age":33,"ovr":83,"a":[70,78,86,80,80,82],"real":true},{"name":"D. Zakaria","pos":"CDM","age":29,"ovr":81,"a":[78,72,80,80,82,86],"real":true},{"name":"R. Freuler","pos":"CM","age":34,"ovr":80,"a":[74,72,78,80,80,80],"real":true},{"name":"X. Shaqiri","pos":"CAM","age":34,"ovr":80,"a":[76,84,84,84,55,70],"real":true},{"name":"F. Vargas","pos":"CM","age":24,"ovr":79,"a":[80,72,80,82,72,76],"real":true},{"name":"H. Fontaine","pos":"CDM","age":23,"ovr":75,"a":[65,65,74,74,79,77],"real":false},{"name":"L. Schmidt","pos":"CAM","age":25,"ovr":74,"a":[72,78,74,77,57,65],"real":false},{"name":"B. Embolo","pos":"ST","age":29,"ovr":81,"a":[84,82,74,80,45,84],"real":true},{"name":"D. Ndoye","pos":"RW","age":25,"ovr":81,"a":[92,76,74,85,45,76],"real":true},{"name":"Z. Amdouni","pos":"ST","age":25,"ovr":80,"a":[82,80,74,80,45,80],"real":true},{"name":"R. Vargas","pos":"LW","age":27,"ovr":80,"a":[86,76,78,84,50,74],"real":true},{"name":"L. Fischer","pos":"ST","age":21,"ovr":74,"a":[73,80,71,70,47,75],"real":false}]},"BRA":{"code":"BRA","name":"Brazil","flag":"🇧🇷","group":"C","ovr":84,"base":85,"squad":[{"name":"Alisson","pos":"GK","age":33,"ovr":88,"a":[87,86,82,88,58,86],"real":true},{"name":"João Gomes","pos":"GK","age":33,"ovr":83,"a":[83,81,76,89,55,79],"real":false},{"name":"Pedro","pos":"GK","age":19,"ovr":79,"a":[79,79,75,79,53,82],"real":false},{"name":"Marquinhos","pos":"CB","age":31,"ovr":85,"a":[80,48,78,74,86,82],"real":true},{"name":"Gabriel Magalhães","pos":"CB","age":28,"ovr":84,"a":[78,50,72,68,85,86],"real":true},{"name":"É. Militão","pos":"CB","age":28,"ovr":84,"a":[88,50,74,74,85,84],"real":true},{"name":"Vanderson","pos":"RB","age":24,"ovr":80,"a":[88,55,74,80,76,76],"real":true},{"name":"Diego","pos":"LB","age":28,"ovr":80,"a":[82,66,74,85,83,73],"real":false},{"name":"Léo","pos":"CB","age":27,"ovr":79,"a":[70,49,72,64,82,85],"real":false},{"name":"Igor Santos","pos":"RB","age":24,"ovr":77,"a":[80,62,73,78,80,76],"real":false},{"name":"Léo Carvalho","pos":"LB","age":22,"ovr":74,"a":[77,56,71,76,73,76],"real":false},{"name":"Bruno Guimarães","pos":"CDM","age":28,"ovr":85,"a":[78,76,84,82,84,84],"real":true},{"name":"Lucas Paquetá","pos":"CAM","age":28,"ovr":84,"a":[78,80,85,86,70,80],"real":true},{"name":"Casemiro","pos":"CDM","age":34,"ovr":82,"a":[72,74,80,78,84,86],"real":true},{"name":"Rafael","pos":"CM","age":20,"ovr":82,"a":[83,77,85,84,75,80],"real":false},{"name":"Éverton Nunes","pos":"CM","age":24,"ovr":82,"a":[80,74,89,82,80,78],"real":false},{"name":"Igor","pos":"CAM","age":30,"ovr":80,"a":[80,76,83,86,62,71],"real":false},{"name":"Matheus Costa","pos":"CM","age":20,"ovr":79,"a":[76,72,89,77,70,79],"real":false},{"name":"Vinícius Jr","pos":"LW","age":25,"ovr":90,"a":[95,84,80,92,40,78],"real":true},{"name":"Rodrygo","pos":"RW","age":25,"ovr":86,"a":[90,82,82,88,50,72],"real":true},{"name":"Raphinha","pos":"RW","age":29,"ovr":86,"a":[86,84,84,87,55,76],"real":true},{"name":"Endrick","pos":"ST","age":19,"ovr":83,"a":[88,84,74,84,40,78],"real":true},{"name":"Matheus Cunha","pos":"ST","age":26,"ovr":83,"a":[84,82,80,84,50,80],"real":true},{"name":"Gabriel Jesus","pos":"ST","age":29,"ovr":82,"a":[84,80,78,82,50,78],"real":true}]},"MAR":{"code":"MAR","name":"Morocco","flag":"🇲🇦","group":"C","ovr":81,"base":81,"squad":[{"name":"Y. Bounou","pos":"GK","age":35,"ovr":84,"a":[83,83,80,84,54,83],"real":true},{"name":"Y. Farouk","pos":"GK","age":32,"ovr":78,"a":[80,77,76,77,49,76],"real":false},{"name":"Z. Ibrahim","pos":"GK","age":24,"ovr":77,"a":[78,78,70,77,51,80],"real":false},{"name":"A. Hakimi","pos":"RB","age":27,"ovr":85,"a":[93,72,82,86,80,80],"real":true},{"name":"N. Mazraoui","pos":"RB","age":28,"ovr":81,"a":[86,58,76,80,80,78],"real":true},{"name":"N. Aguerd","pos":"CB","age":30,"ovr":81,"a":[82,45,74,72,82,84],"real":true},{"name":"R. Saïss","pos":"CB","age":36,"ovr":79,"a":[68,50,72,68,80,82],"real":true},{"name":"T. Sharif","pos":"CB","age":24,"ovr":76,"a":[66,42,63,62,85,73],"real":false},{"name":"F. Mansour","pos":"LB","age":24,"ovr":76,"a":[84,55,71,77,77,72],"real":false},{"name":"Y. Al-Rashid","pos":"LB","age":23,"ovr":75,"a":[81,53,73,79,77,69],"real":false},{"name":"S. Aziz","pos":"CB","age":27,"ovr":74,"a":[66,43,64,61,80,75],"real":false},{"name":"Brahim Díaz","pos":"CAM","age":26,"ovr":84,"a":[82,80,84,88,55,70],"real":true},{"name":"S. Amrabat","pos":"CDM","age":29,"ovr":81,"a":[78,68,80,80,82,86],"real":true},{"name":"A. Ounahi","pos":"CM","age":26,"ovr":80,"a":[80,72,82,84,72,74],"real":true},{"name":"A. Harit","pos":"CAM","age":28,"ovr":80,"a":[80,78,82,85,55,70],"real":true},{"name":"S. Amallah","pos":"CM","age":29,"ovr":79,"a":[78,72,80,82,68,76],"real":true},{"name":"E. Nmecha","pos":"CM","age":26,"ovr":79,"a":[80,72,80,82,72,82],"real":true},{"name":"Z. Al-Saadi","pos":"CDM","age":31,"ovr":76,"a":[70,66,72,77,82,71],"real":false},{"name":"Y. En-Nesyri","pos":"ST","age":28,"ovr":82,"a":[86,83,70,78,40,84],"real":true},{"name":"M. Kamel","pos":"ST","age":22,"ovr":82,"a":[78,92,73,79,47,78],"real":false},{"name":"H. Ziyech","pos":"RW","age":33,"ovr":80,"a":[76,82,84,84,50,68],"real":true},{"name":"H. Saleh","pos":"LW","age":19,"ovr":80,"a":[84,73,75,86,55,73],"real":false},{"name":"W. Cheddira","pos":"ST","age":27,"ovr":79,"a":[82,80,72,78,42,82],"real":true}]},"HAI":{"code":"HAI","name":"Haiti","flag":"🇭🇹","group":"C","ovr":76,"base":71,"squad":[{"name":"J. Placide","pos":"GK","age":37,"ovr":77,"a":[78,76,74,79,52,78],"real":true},{"name":"C. van der Werff","pos":"GK","age":29,"ovr":68,"a":[66,70,64,72,46,66],"real":false},{"name":"S. Étienne","pos":"GK","age":30,"ovr":66,"a":[64,66,60,72,42,64],"real":false},{"name":"R. Camélique","pos":"CB","age":26,"ovr":77,"a":[80,45,72,72,78,80],"real":true},{"name":"C. Sainté","pos":"CB","age":26,"ovr":77,"a":[80,45,72,72,78,82],"real":true},{"name":"J. Marcelin","pos":"RB","age":27,"ovr":77,"a":[82,52,72,76,77,78],"real":true},{"name":"R. Pierrot","pos":"LB","age":25,"ovr":76,"a":[82,52,72,76,76,78],"real":true},{"name":"T. Janga","pos":"CB","age":27,"ovr":69,"a":[56,37,57,54,76,71],"real":false},{"name":"L. van der Werff","pos":"CB","age":33,"ovr":68,"a":[60,40,60,49,75,69],"real":false},{"name":"S. Antonia","pos":"LB","age":32,"ovr":66,"a":[73,40,63,65,67,65],"real":false},{"name":"T. Felida","pos":"RB","age":25,"ovr":64,"a":[69,46,59,65,68,60],"real":false},{"name":"J. Bellegarde","pos":"CM","age":27,"ovr":79,"a":[80,76,82,84,72,78],"real":true},{"name":"D. Jean Jacques","pos":"CM","age":25,"ovr":78,"a":[80,72,82,84,76,80],"real":true},{"name":"C. Sainté II","pos":"CDM","age":24,"ovr":77,"a":[78,70,78,80,76,78],"real":true},{"name":"L. Désir","pos":"CM","age":27,"ovr":77,"a":[78,72,80,82,72,76],"real":true},{"name":"M. Sint","pos":"CAM","age":30,"ovr":69,"a":[63,73,71,71,48,59],"real":false},{"name":"T. Antonia","pos":"CAM","age":22,"ovr":69,"a":[65,69,72,72,42,61],"real":false},{"name":"K. Charles","pos":"CDM","age":28,"ovr":66,"a":[58,60,68,64,67,71],"real":false},{"name":"F. Pierrot","pos":"ST","age":31,"ovr":79,"a":[82,82,74,80,42,84],"real":true},{"name":"D. Nazon","pos":"ST","age":31,"ovr":78,"a":[84,80,72,78,40,82],"real":true},{"name":"R. Damus","pos":"RW","age":27,"ovr":78,"a":[86,74,76,82,45,74],"real":true},{"name":"G. Métusala","pos":"LW","age":24,"ovr":77,"a":[86,74,76,82,45,72],"real":true},{"name":"F. Mayard","pos":"RW","age":26,"ovr":77,"a":[84,74,76,82,48,72],"real":true}]},"SCO":{"code":"SCO","name":"Scotland","flag":"🏴󠁧󠁢󠁳󠁣󠁴󠁿","group":"C","ovr":80,"base":77,"squad":[{"name":"A. Gunn","pos":"GK","age":35,"ovr":80,"a":[80,79,76,81,52,80],"real":true},{"name":"B. Wagner","pos":"GK","age":31,"ovr":74,"a":[74,73,64,76,52,75],"real":false},{"name":"H. Wagner","pos":"GK","age":30,"ovr":72,"a":[75,71,67,73,46,68],"real":false},{"name":"A. Robertson","pos":"LB","age":32,"ovr":83,"a":[80,65,84,80,82,80],"real":true},{"name":"K. Tierney","pos":"LB","age":28,"ovr":81,"a":[80,55,80,80,82,80],"real":true},{"name":"J. Hendry","pos":"CB","age":30,"ovr":80,"a":[78,45,72,72,81,82],"real":true},{"name":"G. Hanley","pos":"CB","age":34,"ovr":79,"a":[76,45,72,68,80,82],"real":true},{"name":"A. Ralston","pos":"RB","age":27,"ovr":79,"a":[82,55,72,76,79,80],"real":true},{"name":"T. Lang","pos":"CB","age":26,"ovr":74,"a":[70,43,65,61,77,79],"real":false},{"name":"T. Wagner","pos":"CB","age":22,"ovr":72,"a":[67,41,59,58,79,73],"real":false},{"name":"O. Lefebvre","pos":"RB","age":25,"ovr":67,"a":[72,50,64,69,67,67],"real":false},{"name":"S. McTominay","pos":"CM","age":29,"ovr":83,"a":[80,82,80,80,80,86],"real":true},{"name":"B. Gilmour","pos":"CM","age":24,"ovr":81,"a":[76,72,82,84,76,76],"real":true},{"name":"C. McGregor","pos":"CM","age":32,"ovr":81,"a":[76,72,82,82,78,78],"real":true},{"name":"J. McGinn","pos":"CAM","age":31,"ovr":81,"a":[78,80,82,84,68,80],"real":true},{"name":"L. Ferguson","pos":"CM","age":26,"ovr":79,"a":[80,72,80,82,76,80],"real":true},{"name":"S. Laurent","pos":"CDM","age":27,"ovr":72,"a":[58,61,69,74,75,80],"real":false},{"name":"O. Schulz","pos":"CDM","age":30,"ovr":72,"a":[63,63,69,69,77,75],"real":false},{"name":"C. Adams","pos":"ST","age":29,"ovr":80,"a":[84,80,72,80,45,82],"real":true},{"name":"B. Doak","pos":"RW","age":20,"ovr":80,"a":[90,76,78,85,45,72],"real":true},{"name":"L. Shankland","pos":"ST","age":30,"ovr":80,"a":[80,82,74,80,45,82],"real":true},{"name":"T. Hoffmann","pos":"LW","age":19,"ovr":76,"a":[80,73,69,83,51,60],"real":false},{"name":"A. Garcia","pos":"ST","age":27,"ovr":74,"a":[70,75,63,82,43,73],"real":false}]},"USA":{"code":"USA","name":"United States","flag":"🇺🇸","group":"D","ovr":80,"base":79,"squad":[{"name":"M. Freese","pos":"GK","age":27,"ovr":79,"a":[80,78,76,80,55,78],"real":true},{"name":"H. Schmidt","pos":"GK","age":20,"ovr":77,"a":[82,71,71,79,53,76],"real":false},{"name":"L. Laurent","pos":"GK","age":22,"ovr":72,"a":[71,71,68,73,51,76],"real":false},{"name":"C. Richards","pos":"CB","age":26,"ovr":81,"a":[84,45,74,72,82,84],"real":true},{"name":"A. Robinson","pos":"LB","age":28,"ovr":80,"a":[88,52,74,80,80,80],"real":true},{"name":"S. Dest","pos":"RB","age":25,"ovr":80,"a":[86,55,78,82,78,74],"real":true},{"name":"C. Carter-Vickers","pos":"CB","age":28,"ovr":80,"a":[80,45,72,72,82,84],"real":true},{"name":"F. Hoffmann","pos":"CB","age":19,"ovr":80,"a":[71,46,64,59,86,85],"real":false},{"name":"D. Becker","pos":"CB","age":24,"ovr":74,"a":[62,41,57,64,79,79],"real":false},{"name":"F. Laurent","pos":"RB","age":19,"ovr":73,"a":[85,57,67,76,73,68],"real":false},{"name":"N. Dubois","pos":"LB","age":26,"ovr":72,"a":[75,54,69,69,75,71],"real":false},{"name":"W. McKennie","pos":"CM","age":27,"ovr":82,"a":[80,78,80,80,78,84],"real":true},{"name":"T. Adams","pos":"CDM","age":27,"ovr":81,"a":[82,70,76,80,82,82],"real":true},{"name":"G. Reyna","pos":"CAM","age":23,"ovr":81,"a":[80,80,84,86,55,70],"real":true},{"name":"Y. Musah","pos":"CM","age":23,"ovr":80,"a":[84,72,78,84,78,82],"real":true},{"name":"B. Aaronson","pos":"CAM","age":25,"ovr":80,"a":[84,76,78,84,55,72],"real":true},{"name":"S. Garcia","pos":"CDM","age":24,"ovr":76,"a":[73,62,78,71,80,78],"real":false},{"name":"J. Moreau","pos":"CM","age":23,"ovr":69,"a":[67,66,70,72,65,70],"real":false},{"name":"C. Pulisic","pos":"LW","age":27,"ovr":84,"a":[86,82,82,87,55,72],"real":true},{"name":"F. Balogun","pos":"ST","age":24,"ovr":81,"a":[88,82,74,82,42,80],"real":true},{"name":"T. Weah","pos":"RW","age":26,"ovr":80,"a":[92,76,76,84,50,76],"real":true},{"name":"J. Sargent","pos":"ST","age":26,"ovr":80,"a":[84,80,74,80,45,82],"real":true},{"name":"T. Meyer","pos":"ST","age":24,"ovr":77,"a":[76,81,66,79,43,77],"real":false}]},"PAR":{"code":"PAR","name":"Paraguay","flag":"🇵🇾","group":"D","ovr":79,"base":76,"squad":[{"name":"A. Silva","pos":"GK","age":27,"ovr":79,"a":[80,78,76,80,55,78],"real":true},{"name":"N. Romero","pos":"GK","age":28,"ovr":72,"a":[71,70,74,73,48,72],"real":false},{"name":"B. Torres","pos":"GK","age":22,"ovr":72,"a":[77,67,69,75,52,66],"real":false},{"name":"G. Gómez","pos":"CB","age":32,"ovr":80,"a":[78,48,72,70,81,82],"real":true},{"name":"J. Alderete","pos":"CB","age":23,"ovr":80,"a":[82,45,72,72,81,82],"real":true},{"name":"F. Balbuena","pos":"CB","age":33,"ovr":79,"a":[76,45,72,68,80,82],"real":true},{"name":"J. Espínola","pos":"LB","age":24,"ovr":79,"a":[84,52,72,76,78,78],"real":true},{"name":"O. Bareiro","pos":"RB","age":26,"ovr":78,"a":[84,52,72,76,78,80],"real":true},{"name":"S. Torres","pos":"CB","age":20,"ovr":71,"a":[67,37,60,57,72,80],"real":false},{"name":"E. López","pos":"RB","age":19,"ovr":71,"a":[77,52,68,74,73,67],"real":false},{"name":"M. Herrera","pos":"LB","age":32,"ovr":67,"a":[78,48,63,65,68,64],"real":false},{"name":"M. Villasanti","pos":"CM","age":28,"ovr":81,"a":[78,72,82,84,80,82],"real":true},{"name":"J. Enciso","pos":"CAM","age":21,"ovr":81,"a":[84,78,82,86,50,72],"real":true},{"name":"A. Cubas","pos":"CDM","age":29,"ovr":80,"a":[78,70,78,80,82,82],"real":true},{"name":"D. Gómez","pos":"CM","age":24,"ovr":79,"a":[80,72,80,82,74,78],"real":true},{"name":"D. González","pos":"CAM","age":24,"ovr":79,"a":[82,76,80,84,55,72],"real":true},{"name":"C. Fernández","pos":"CDM","age":29,"ovr":69,"a":[60,55,72,73,69,70],"real":false},{"name":"J. Vargas","pos":"CM","age":32,"ovr":69,"a":[72,61,67,74,70,69],"real":false},{"name":"M. Almirón","pos":"RW","age":31,"ovr":81,"a":[90,76,78,84,50,76],"real":true},{"name":"A. Sanabria","pos":"ST","age":29,"ovr":80,"a":[82,82,74,80,45,82],"real":true},{"name":"R. Sanabria","pos":"ST","age":29,"ovr":79,"a":[82,80,72,78,42,82],"real":true},{"name":"F. Gómez","pos":"LW","age":24,"ovr":74,"a":[79,67,71,80,51,67],"real":false},{"name":"B. Ortiz","pos":"ST","age":23,"ovr":72,"a":[73,76,64,69,40,76],"real":false}]},"AUS":{"code":"AUS","name":"Australia","flag":"🇦🇺","group":"D","ovr":78,"base":76,"squad":[{"name":"M. Ryan","pos":"GK","age":34,"ovr":80,"a":[80,79,76,81,52,80],"real":true},{"name":"T. Roux","pos":"GK","age":29,"ovr":73,"a":[71,74,66,75,46,73],"real":false},{"name":"S. Weber","pos":"GK","age":25,"ovr":68,"a":[71,66,66,69,47,63],"real":false},{"name":"H. Souttar","pos":"CB","age":27,"ovr":80,"a":[80,45,72,72,81,86],"real":true},{"name":"K. Rowles","pos":"CB","age":27,"ovr":79,"a":[80,45,72,72,80,82],"real":true},{"name":"A. Behich","pos":"LB","age":35,"ovr":78,"a":[82,52,72,76,78,78],"real":true},{"name":"N. Atkinson","pos":"RB","age":27,"ovr":78,"a":[84,52,72,76,78,80],"real":true},{"name":"D. Hoffmann","pos":"CB","age":26,"ovr":70,"a":[63,41,60,58,75,72],"real":false},{"name":"M. Schmidt","pos":"CB","age":20,"ovr":70,"a":[56,41,62,53,78,70],"real":false},{"name":"D. Garcia","pos":"LB","age":25,"ovr":70,"a":[72,50,71,68,76,62],"real":false},{"name":"M. Laurent","pos":"RB","age":22,"ovr":68,"a":[75,45,68,67,70,62],"real":false},{"name":"A. Mooy","pos":"CM","age":35,"ovr":80,"a":[76,78,82,82,76,78],"real":true},{"name":"R. McGree","pos":"CM","age":27,"ovr":79,"a":[80,72,82,84,72,78],"real":true},{"name":"C. Metcalfe","pos":"CDM","age":25,"ovr":78,"a":[78,70,78,80,78,80],"real":true},{"name":"K. Baccus","pos":"CM","age":27,"ovr":78,"a":[80,72,80,82,72,78],"real":true},{"name":"H. Moreau","pos":"CDM","age":21,"ovr":72,"a":[64,62,75,65,72,81],"real":false},{"name":"H. Martin","pos":"CAM","age":19,"ovr":72,"a":[70,72,73,76,50,66],"real":false},{"name":"N. Roux","pos":"CAM","age":20,"ovr":71,"a":[75,64,75,75,52,61],"real":false},{"name":"J. Irankunda","pos":"RW","age":20,"ovr":80,"a":[90,74,76,86,45,74],"real":true},{"name":"M. Leckie","pos":"RW","age":35,"ovr":79,"a":[86,74,78,84,50,80],"real":true},{"name":"M. Duke","pos":"ST","age":35,"ovr":78,"a":[80,80,72,78,42,82],"real":true},{"name":"N. D'Agostino","pos":"ST","age":28,"ovr":78,"a":[82,78,74,80,42,80],"real":true},{"name":"J. Cummings","pos":"ST","age":30,"ovr":78,"a":[82,80,72,78,42,82],"real":true}]},"TUR":{"code":"TUR","name":"Turkey","flag":"🇹🇷","group":"D","ovr":80,"base":78,"squad":[{"name":"U. Çakır","pos":"GK","age":30,"ovr":81,"a":[80,80,78,82,55,80],"real":true},{"name":"L. Šarić","pos":"GK","age":26,"ovr":73,"a":[72,72,71,75,48,75],"real":false},{"name":"M. Lovren","pos":"GK","age":22,"ovr":71,"a":[71,68,72,76,47,67],"real":false},{"name":"M. Demiral","pos":"CB","age":28,"ovr":81,"a":[82,45,74,72,82,84],"real":true},{"name":"F. Kadıoğlu","pos":"LB","age":26,"ovr":81,"a":[84,55,78,82,80,78],"real":true},{"name":"A. Bardakcı","pos":"CB","age":31,"ovr":80,"a":[80,45,72,72,81,82],"real":true},{"name":"Z. Çelik","pos":"RB","age":29,"ovr":80,"a":[84,55,74,78,80,80],"real":true},{"name":"S. Akaydın","pos":"CB","age":29,"ovr":79,"a":[78,45,72,70,80,82],"real":true},{"name":"L. Knežević","pos":"CB","age":26,"ovr":73,"a":[64,40,64,59,78,75],"real":false},{"name":"D. Perić","pos":"RB","age":22,"ovr":71,"a":[76,51,68,74,73,68],"real":false},{"name":"S. Pavlović","pos":"LB","age":21,"ovr":70,"a":[69,47,76,75,69,67],"real":false},{"name":"H. Çalhanoğlu","pos":"CDM","age":32,"ovr":85,"a":[72,84,87,82,80,80],"real":true},{"name":"A. Güler","pos":"CAM","age":21,"ovr":84,"a":[78,80,86,88,55,66],"real":true},{"name":"S. Özcan","pos":"CM","age":27,"ovr":81,"a":[78,72,80,82,80,82],"real":true},{"name":"İ. Yüksek","pos":"CDM","age":26,"ovr":80,"a":[78,70,78,80,80,82],"real":true},{"name":"L. Modrić","pos":"CM","age":22,"ovr":75,"a":[77,71,78,78,75,63],"real":false},{"name":"F. Pavlović","pos":"CM","age":24,"ovr":74,"a":[71,69,76,79,70,68],"real":false},{"name":"B. Horvat","pos":"CAM","age":26,"ovr":71,"a":[70,71,77,70,53,62],"real":false},{"name":"K. Yıldız","pos":"LW","age":21,"ovr":83,"a":[86,80,80,87,50,76],"real":true},{"name":"K. Aktürkoğlu","pos":"LW","age":27,"ovr":81,"a":[86,76,80,85,50,74],"real":true},{"name":"Y. Akgün","pos":"RW","age":25,"ovr":81,"a":[86,76,80,85,50,72],"real":true},{"name":"B. Yılmaz","pos":"ST","age":40,"ovr":79,"a":[60,84,74,76,40,80],"real":true},{"name":"T. Šarić","pos":"ST","age":25,"ovr":77,"a":[74,81,66,82,47,77],"real":false}]},"GER":{"code":"GER","name":"Germany","flag":"🇩🇪","group":"E","ovr":84,"base":84,"squad":[{"name":"M. ter Stegen","pos":"GK","age":34,"ovr":86,"a":[85,85,84,86,56,85],"real":true},{"name":"S. Meyer","pos":"GK","age":19,"ovr":82,"a":[80,87,78,80,57,83],"real":false},{"name":"D. Meyer","pos":"GK","age":22,"ovr":80,"a":[83,78,74,82,55,79],"real":false},{"name":"J. Kimmich","pos":"RB","age":31,"ovr":86,"a":[78,78,87,82,82,80],"real":true},{"name":"A. Rüdiger","pos":"CB","age":33,"ovr":84,"a":[84,45,72,70,85,86],"real":true},{"name":"J. Tah","pos":"CB","age":30,"ovr":83,"a":[80,42,72,68,84,86],"real":true},{"name":"N. Schlotterbeck","pos":"CB","age":26,"ovr":83,"a":[80,45,78,74,84,82],"real":true},{"name":"F. Richter","pos":"CB","age":26,"ovr":80,"a":[70,42,70,68,84,83],"real":false},{"name":"M. Bauer","pos":"LB","age":29,"ovr":78,"a":[76,56,74,82,81,78],"real":false},{"name":"L. Richter","pos":"RB","age":28,"ovr":77,"a":[83,61,79,77,76,70],"real":false},{"name":"N. Fischer","pos":"LB","age":22,"ovr":76,"a":[82,57,77,76,76,73],"real":false},{"name":"F. Wirtz","pos":"CAM","age":23,"ovr":88,"a":[84,82,88,90,64,72],"real":true},{"name":"J. Musiala","pos":"CAM","age":23,"ovr":88,"a":[86,82,85,92,60,72],"real":true},{"name":"T. Schmidt","pos":"CDM","age":31,"ovr":82,"a":[68,74,84,78,89,81],"real":false},{"name":"R. Andrich","pos":"CDM","age":31,"ovr":81,"a":[74,72,80,78,82,84],"real":true},{"name":"A. Pavlović","pos":"CM","age":21,"ovr":81,"a":[78,72,82,84,76,78],"real":true},{"name":"D. Schmidt","pos":"CM","age":28,"ovr":78,"a":[79,77,79,78,76,78],"real":false},{"name":"M. Becker","pos":"CM","age":24,"ovr":77,"a":[76,73,84,78,68,78],"real":false},{"name":"K. Havertz","pos":"ST","age":26,"ovr":84,"a":[80,82,80,82,55,84],"real":true},{"name":"L. Sané","pos":"RW","age":30,"ovr":84,"a":[90,80,80,86,45,76],"real":true},{"name":"S. Gnabry","pos":"RW","age":30,"ovr":83,"a":[88,82,80,85,50,76],"real":true},{"name":"K. Adeyemi","pos":"LW","age":24,"ovr":83,"a":[95,78,76,86,40,76],"real":true},{"name":"N. Füllkrug","pos":"ST","age":33,"ovr":82,"a":[72,84,74,76,45,86],"real":true}]},"CUW":{"code":"CUW","name":"Curaçao","flag":"🇨🇼","group":"E","ovr":76,"base":71,"squad":[{"name":"E. Room","pos":"GK","age":36,"ovr":78,"a":[78,77,74,79,52,78],"real":true},{"name":"K. Joseph","pos":"GK","age":28,"ovr":68,"a":[67,69,62,71,48,70],"real":false},{"name":"F. Charles","pos":"GK","age":32,"ovr":68,"a":[67,65,64,73,40,66],"real":false},{"name":"J. Bacuna","pos":"RB","age":28,"ovr":78,"a":[82,55,74,78,78,78],"real":true},{"name":"R. van der Werff","pos":"CB","age":27,"ovr":77,"a":[80,45,72,72,78,82],"real":true},{"name":"S. Bal","pos":"CB","age":27,"ovr":77,"a":[80,45,72,72,78,80],"real":true},{"name":"S. Hooi","pos":"LB","age":25,"ovr":76,"a":[82,52,72,76,76,78],"real":true},{"name":"G. Martina","pos":"LB","age":36,"ovr":76,"a":[78,52,72,76,76,78],"real":true},{"name":"J. Étienne","pos":"CB","age":24,"ovr":66,"a":[58,34,55,53,71,69],"real":false},{"name":"A. Sint","pos":"CB","age":20,"ovr":65,"a":[59,32,53,54,67,70],"real":false},{"name":"T. Étienne","pos":"RB","age":25,"ovr":64,"a":[70,45,61,65,66,61],"real":false},{"name":"Juninho Bacuna","pos":"CM","age":28,"ovr":79,"a":[76,74,82,84,76,78],"real":true},{"name":"L. Bacuna","pos":"CDM","age":33,"ovr":78,"a":[76,70,78,80,78,80],"real":true},{"name":"K. Janga","pos":"CM","age":28,"ovr":77,"a":[78,72,80,82,72,76],"real":true},{"name":"R. Désir","pos":"CDM","age":33,"ovr":68,"a":[62,60,66,65,72,70],"real":false},{"name":"S. Saint-Vil","pos":"CM","age":23,"ovr":68,"a":[62,65,73,67,65,66],"real":false},{"name":"G. Hooi","pos":"CAM","age":31,"ovr":68,"a":[66,63,75,69,52,64],"real":false},{"name":"R. Martina","pos":"CAM","age":26,"ovr":66,"a":[64,63,71,69,45,60],"real":false},{"name":"T. Chong","pos":"RW","age":26,"ovr":79,"a":[86,76,80,85,50,72],"real":true},{"name":"J. Locadia","pos":"ST","age":31,"ovr":79,"a":[82,82,74,80,42,82],"real":true},{"name":"S. Hansen","pos":"RW","age":23,"ovr":78,"a":[86,74,76,82,45,72],"real":true},{"name":"R. Antonia","pos":"ST","age":27,"ovr":77,"a":[82,78,72,78,42,80],"real":true},{"name":"B. Linssen","pos":"ST","age":34,"ovr":77,"a":[80,78,72,78,40,80],"real":true}]},"CIV":{"code":"CIV","name":"Côte d'Ivoire","flag":"🇨🇮","group":"E","ovr":79,"base":77,"squad":[{"name":"Y. Fofana","pos":"GK","age":27,"ovr":80,"a":[80,79,76,81,55,78],"real":true},{"name":"E. Traoré","pos":"GK","age":25,"ovr":74,"a":[69,72,66,83,47,71],"real":false},{"name":"Y. Boateng","pos":"GK","age":32,"ovr":73,"a":[71,73,73,72,52,78],"real":false},{"name":"E. Ndicka","pos":"CB","age":26,"ovr":81,"a":[84,45,72,72,82,84],"real":true},{"name":"S. Singo","pos":"RB","age":25,"ovr":81,"a":[88,55,76,80,80,84],"real":true},{"name":"O. Diomandé","pos":"CB","age":24,"ovr":80,"a":[84,45,72,74,81,82],"real":true},{"name":"G. Konan","pos":"LB","age":29,"ovr":80,"a":[84,52,74,78,80,80],"real":true},{"name":"J. Kossounou","pos":"CB","age":25,"ovr":80,"a":[84,45,72,72,81,82],"real":true},{"name":"D. Boateng","pos":"CB","age":27,"ovr":74,"a":[63,43,55,63,81,76],"real":false},{"name":"S. Diop","pos":"RB","age":32,"ovr":70,"a":[76,55,73,69,69,66],"real":false},{"name":"B. Fall","pos":"LB","age":20,"ovr":68,"a":[73,45,64,71,70,62],"real":false},{"name":"F. Kessié","pos":"CM","age":29,"ovr":82,"a":[78,78,82,80,82,86],"real":true},{"name":"I. Sangaré","pos":"CDM","age":28,"ovr":80,"a":[78,70,78,80,82,84],"real":true},{"name":"J-P. Krasso","pos":"CAM","age":28,"ovr":79,"a":[80,78,80,82,55,76],"real":true},{"name":"S. Diakité","pos":"CM","age":25,"ovr":79,"a":[80,72,80,82,76,80],"real":true},{"name":"O. Diop","pos":"CAM","age":32,"ovr":74,"a":[76,74,78,75,53,68],"real":false},{"name":"D. Sow","pos":"CM","age":33,"ovr":72,"a":[66,64,79,75,64,68],"real":false},{"name":"J. Appiah","pos":"CDM","age":19,"ovr":71,"a":[64,65,75,63,76,71],"real":false},{"name":"S. Haller","pos":"ST","age":31,"ovr":81,"a":[80,82,74,80,42,84],"real":true},{"name":"N. Pépé","pos":"RW","age":30,"ovr":80,"a":[86,76,80,85,45,72],"real":true},{"name":"M. Sako","pos":"ST","age":24,"ovr":79,"a":[84,78,72,80,42,82],"real":true},{"name":"A. Gradel","pos":"LW","age":37,"ovr":78,"a":[80,74,76,82,45,70],"real":true},{"name":"M. Sow","pos":"ST","age":33,"ovr":72,"a":[74,74,64,69,43,74],"real":false}]},"ECU":{"code":"ECU","name":"Ecuador","flag":"🇪🇨","group":"E","ovr":80,"base":78,"squad":[{"name":"A. Domínguez","pos":"GK","age":25,"ovr":79,"a":[80,78,76,80,55,78],"real":true},{"name":"A. Vargas","pos":"GK","age":33,"ovr":76,"a":[75,73,76,79,46,76],"real":false},{"name":"I. Romero","pos":"GK","age":31,"ovr":74,"a":[76,73,71,74,49,71],"real":false},{"name":"P. Hincapié","pos":"CB","age":24,"ovr":83,"a":[86,45,76,76,84,82],"real":true},{"name":"W. Pacho","pos":"CB","age":24,"ovr":82,"a":[84,42,72,72,84,84],"real":true},{"name":"J. Estupiñán","pos":"LB","age":27,"ovr":81,"a":[86,55,76,80,80,80],"real":true},{"name":"F. Torres","pos":"CB","age":26,"ovr":80,"a":[80,45,72,72,81,82],"real":true},{"name":"A. Preciado","pos":"LB","age":27,"ovr":80,"a":[86,52,74,78,80,80],"real":true},{"name":"L. Castro","pos":"RB","age":26,"ovr":73,"a":[74,56,68,69,81,67],"real":false},{"name":"I. Ortiz","pos":"CB","age":31,"ovr":72,"a":[66,39,62,61,75,77],"real":false},{"name":"S. Martínez","pos":"RB","age":24,"ovr":68,"a":[73,52,62,69,72,67],"real":false},{"name":"M. Caicedo","pos":"CDM","age":24,"ovr":86,"a":[84,74,82,84,86,86],"real":true},{"name":"K. Páez","pos":"CAM","age":18,"ovr":81,"a":[82,76,82,86,55,68],"real":true},{"name":"A. Franco","pos":"CM","age":24,"ovr":80,"a":[80,72,80,82,78,80],"real":true},{"name":"J. Sarmiento","pos":"CM","age":23,"ovr":80,"a":[82,72,82,84,74,78],"real":true},{"name":"J. Cifuentes","pos":"CM","age":26,"ovr":80,"a":[78,72,80,82,78,80],"real":true},{"name":"N. Rojas","pos":"CDM","age":21,"ovr":74,"a":[67,60,75,70,79,73],"real":false},{"name":"J. Ortiz","pos":"CAM","age":19,"ovr":70,"a":[71,70,71,74,51,63],"real":false},{"name":"G. Plata","pos":"RW","age":25,"ovr":81,"a":[90,76,78,85,45,74],"real":true},{"name":"E. Valencia","pos":"ST","age":36,"ovr":80,"a":[76,82,74,80,45,82],"real":true},{"name":"L. Rodríguez","pos":"LW","age":24,"ovr":79,"a":[86,74,76,84,45,72],"real":true},{"name":"B. Vargas","pos":"ST","age":33,"ovr":76,"a":[76,80,66,78,48,75],"real":false},{"name":"E. González","pos":"ST","age":25,"ovr":73,"a":[74,77,63,77,44,70],"real":false}]},"NED":{"code":"NED","name":"Netherlands","flag":"🇳🇱","group":"F","ovr":83,"base":83,"squad":[{"name":"B. Verbruggen","pos":"GK","age":23,"ovr":83,"a":[82,82,84,84,58,82],"real":true},{"name":"R. Brouwer","pos":"GK","age":30,"ovr":79,"a":[82,80,72,77,50,82],"real":false},{"name":"K. van den Berg","pos":"GK","age":26,"ovr":77,"a":[78,70,78,80,52,75],"real":false},{"name":"V. van Dijk","pos":"CB","age":34,"ovr":86,"a":[76,55,76,72,88,88],"real":true},{"name":"M. de Ligt","pos":"CB","age":26,"ovr":84,"a":[78,48,74,72,85,86],"real":true},{"name":"N. Aké","pos":"CB","age":31,"ovr":82,"a":[82,48,74,76,83,82],"real":true},{"name":"D. Dumfries","pos":"RB","age":30,"ovr":82,"a":[86,60,76,78,80,84],"real":true},{"name":"K. Visser","pos":"CB","age":19,"ovr":80,"a":[76,52,73,68,83,84],"real":false},{"name":"J. Vos","pos":"LB","age":25,"ovr":76,"a":[83,59,74,74,78,70],"real":false},{"name":"L. de Jong","pos":"RB","age":30,"ovr":75,"a":[77,59,71,76,80,68],"real":false},{"name":"L. Jansen","pos":"LB","age":23,"ovr":74,"a":[81,57,66,75,75,75],"real":false},{"name":"F. de Jong","pos":"CM","age":28,"ovr":87,"a":[78,76,88,89,78,80],"real":true},{"name":"X. Simons","pos":"CAM","age":22,"ovr":85,"a":[84,80,84,88,60,72],"real":true},{"name":"R. Gravenberch","pos":"CM","age":23,"ovr":84,"a":[82,74,84,86,80,84],"real":true},{"name":"T. Reijnders","pos":"CM","age":27,"ovr":83,"a":[78,76,84,84,74,78],"real":true},{"name":"N. de Boer","pos":"CAM","age":30,"ovr":79,"a":[78,81,79,81,56,78],"real":false},{"name":"B. van Leeuwen","pos":"CDM","age":24,"ovr":78,"a":[73,68,76,74,85,77],"real":false},{"name":"K. Dekker","pos":"CDM","age":21,"ovr":76,"a":[71,73,79,71,78,78],"real":false},{"name":"C. Gakpo","pos":"LW","age":26,"ovr":85,"a":[85,83,82,85,50,82],"real":true},{"name":"M. Depay","pos":"ST","age":32,"ovr":83,"a":[80,84,82,84,50,80],"real":true},{"name":"D. Malen","pos":"RW","age":27,"ovr":82,"a":[90,78,78,85,45,76],"real":true},{"name":"B. Brobbey","pos":"ST","age":24,"ovr":81,"a":[86,80,72,80,40,86],"real":true},{"name":"W. Weghorst","pos":"ST","age":33,"ovr":79,"a":[60,80,70,72,45,88],"real":true}]},"JPN":{"code":"JPN","name":"Japan","flag":"🇯🇵","group":"F","ovr":80,"base":80,"squad":[{"name":"Z. Suzuki","pos":"GK","age":23,"ovr":80,"a":[80,79,78,81,55,80],"real":true},{"name":"T. Cho","pos":"GK","age":25,"ovr":78,"a":[76,78,70,84,49,76],"real":false},{"name":"S. Yoon","pos":"GK","age":27,"ovr":73,"a":[73,76,75,71,50,70],"real":false},{"name":"K. Itakura","pos":"CB","age":28,"ovr":81,"a":[80,48,74,74,82,82],"real":true},{"name":"T. Tomiyasu","pos":"RB","age":27,"ovr":81,"a":[82,50,76,78,82,82],"real":true},{"name":"T. Machida","pos":"CB","age":27,"ovr":80,"a":[80,45,72,72,81,82],"real":true},{"name":"H. Park","pos":"CB","age":19,"ovr":76,"a":[71,44,70,62,79,80],"real":false},{"name":"T. Yoon","pos":"CB","age":29,"ovr":76,"a":[63,46,67,61,79,81],"real":false},{"name":"M. Kobayashi","pos":"RB","age":25,"ovr":75,"a":[77,52,72,79,77,71],"real":false},{"name":"S. Choi","pos":"LB","age":25,"ovr":74,"a":[78,48,71,74,78,71],"real":false},{"name":"D. Tanaka","pos":"LB","age":21,"ovr":71,"a":[76,55,73,72,71,67],"real":false},{"name":"W. Endo","pos":"CDM","age":33,"ovr":81,"a":[72,72,80,80,82,82],"real":true},{"name":"D. Kamada","pos":"CAM","age":29,"ovr":81,"a":[78,80,82,84,62,78],"real":true},{"name":"H. Morita","pos":"CDM","age":30,"ovr":80,"a":[78,72,80,82,80,78],"real":true},{"name":"T. Minamino","pos":"CAM","age":31,"ovr":80,"a":[82,78,80,84,55,74],"real":true},{"name":"K. Tanaka","pos":"CM","age":27,"ovr":79,"a":[80,72,80,82,76,78],"real":true},{"name":"M. Park","pos":"CM","age":28,"ovr":76,"a":[70,76,80,78,73,68],"real":false},{"name":"R. Kobayashi","pos":"CM","age":32,"ovr":74,"a":[73,70,74,78,69,75],"real":false},{"name":"K. Mitoma","pos":"LW","age":29,"ovr":84,"a":[88,78,80,89,50,74],"real":true},{"name":"T. Kubo","pos":"RW","age":24,"ovr":83,"a":[84,80,83,88,55,68],"real":true},{"name":"J. Ito","pos":"RW","age":28,"ovr":81,"a":[90,76,78,85,50,72],"real":true},{"name":"A. Ueda","pos":"ST","age":27,"ovr":80,"a":[82,82,72,80,42,82],"real":true},{"name":"R. Doan","pos":"RW","age":27,"ovr":80,"a":[86,76,80,85,50,74],"real":true}]},"SWE":{"code":"SWE","name":"Sweden","flag":"🇸🇪","group":"F","ovr":80,"base":78,"squad":[{"name":"R. Olsen","pos":"GK","age":36,"ovr":80,"a":[80,79,76,81,52,80],"real":true},{"name":"H. Kristiansen","pos":"GK","age":33,"ovr":72,"a":[74,74,77,68,50,74],"real":false},{"name":"S. Andersen","pos":"GK","age":31,"ovr":70,"a":[72,70,64,72,45,67],"real":false},{"name":"V. Lindelöf","pos":"CB","age":31,"ovr":81,"a":[80,48,76,74,82,82],"real":true},{"name":"I. Hien","pos":"CB","age":26,"ovr":81,"a":[82,45,72,72,82,84],"real":true},{"name":"E. Krafth","pos":"RB","age":31,"ovr":79,"a":[82,55,72,76,79,80],"real":true},{"name":"L. Augustinsson","pos":"LB","age":31,"ovr":78,"a":[80,52,74,76,78,78],"real":true},{"name":"A. Gustafsson","pos":"CB","age":28,"ovr":73,"a":[59,40,59,62,78,77],"real":false},{"name":"J. Johansson","pos":"RB","age":30,"ovr":73,"a":[79,58,72,70,77,66],"real":false},{"name":"S. Karlsson","pos":"LB","age":33,"ovr":72,"a":[75,48,68,74,73,72],"real":false},{"name":"L. Pedersen","pos":"CB","age":29,"ovr":71,"a":[67,39,58,60,75,75],"real":false},{"name":"A. Saidi","pos":"CDM","age":24,"ovr":80,"a":[80,72,80,82,80,82],"real":true},{"name":"M. Svanberg","pos":"CM","age":26,"ovr":80,"a":[78,72,80,82,76,80],"real":true},{"name":"Y. Ayari","pos":"CM","age":22,"ovr":80,"a":[78,72,80,82,76,78],"real":true},{"name":"J. Karlström","pos":"CDM","age":30,"ovr":78,"a":[76,70,76,80,78,82],"real":true},{"name":"W. Jensen","pos":"CM","age":19,"ovr":75,"a":[70,74,78,79,72,71],"real":false},{"name":"O. Pedersen","pos":"CAM","age":33,"ovr":75,"a":[73,74,81,78,54,64],"real":false},{"name":"L. Olsen","pos":"CAM","age":19,"ovr":73,"a":[65,76,78,74,54,68],"real":false},{"name":"A. Isak","pos":"ST","age":26,"ovr":86,"a":[88,86,76,84,40,82],"real":true},{"name":"V. Gyökeres","pos":"ST","age":27,"ovr":86,"a":[88,87,72,80,42,86],"real":true},{"name":"D. Kulusevski","pos":"RW","age":25,"ovr":84,"a":[84,80,83,85,60,82],"real":true},{"name":"J. Bernhardsson","pos":"ST","age":27,"ovr":80,"a":[82,80,74,80,42,82],"real":true},{"name":"H. Larsson","pos":"RW","age":27,"ovr":79,"a":[86,74,76,84,45,72],"real":true}]},"TUN":{"code":"TUN","name":"Tunisia","flag":"🇹🇳","group":"F","ovr":79,"base":76,"squad":[{"name":"A. Dahmen","pos":"GK","age":30,"ovr":80,"a":[80,79,76,81,55,80],"real":true},{"name":"S. Younes","pos":"GK","age":32,"ovr":74,"a":[74,73,68,78,49,74],"real":false},{"name":"F. Nasser","pos":"GK","age":21,"ovr":71,"a":[67,68,70,78,46,72],"real":false},{"name":"M. Talbi","pos":"CB","age":27,"ovr":80,"a":[82,45,72,72,81,82],"real":true},{"name":"D. Bronn","pos":"CB","age":30,"ovr":79,"a":[80,45,72,72,80,82],"real":true},{"name":"W. Kechrida","pos":"RB","age":30,"ovr":79,"a":[84,52,74,78,79,80],"real":true},{"name":"A. Maâloul","pos":"LB","age":35,"ovr":78,"a":[80,52,72,76,78,78],"real":true},{"name":"M. Khalil","pos":"CB","age":32,"ovr":72,"a":[65,43,52,63,81,71],"real":false},{"name":"H. Al-Ahmad","pos":"CB","age":31,"ovr":69,"a":[59,42,61,48,73,74],"real":false},{"name":"K. Khalil","pos":"RB","age":30,"ovr":69,"a":[74,57,67,68,73,63],"real":false},{"name":"B. Rahmani","pos":"LB","age":24,"ovr":69,"a":[71,56,68,64,75,64],"real":false},{"name":"H. Skhiri","pos":"CDM","age":31,"ovr":81,"a":[78,74,82,82,80,82],"real":true},{"name":"H. Mejbri","pos":"CAM","age":23,"ovr":81,"a":[80,78,82,85,60,74],"real":true},{"name":"A. Laïdouni","pos":"CDM","age":29,"ovr":80,"a":[78,72,80,82,82,82],"real":true},{"name":"F. Ben Romdhane","pos":"CM","age":25,"ovr":80,"a":[80,72,82,84,76,78],"real":true},{"name":"Y. Msakni","pos":"CAM","age":35,"ovr":79,"a":[78,80,80,84,55,72],"real":true},{"name":"E. Ben Slimane","pos":"CM","age":29,"ovr":79,"a":[78,72,80,82,76,80],"real":true},{"name":"N. Maâloul","pos":"LM","age":24,"ovr":78,"a":[84,74,78,82,55,74],"real":true},{"name":"S. Jebali","pos":"ST","age":30,"ovr":79,"a":[82,80,72,78,42,82],"real":true},{"name":"S. Mejri","pos":"ST","age":27,"ovr":78,"a":[82,78,72,78,42,82],"real":true},{"name":"F. Al-Saadi","pos":"RW","age":27,"ovr":74,"a":[81,65,72,82,45,61],"real":false},{"name":"A. Al-Ahmad","pos":"LW","age":32,"ovr":74,"a":[82,72,74,73,49,67],"real":false},{"name":"A. Kamel","pos":"ST","age":21,"ovr":73,"a":[74,77,63,70,43,76],"real":false}]},"BEL":{"code":"BEL","name":"Belgium","flag":"🇧🇪","group":"G","ovr":82,"base":82,"squad":[{"name":"T. Courtois","pos":"GK","age":33,"ovr":89,"a":[88,87,84,89,52,88],"real":true},{"name":"J. Meyer","pos":"GK","age":20,"ovr":80,"a":[82,75,78,79,49,84],"real":false},{"name":"A. Martin","pos":"GK","age":26,"ovr":80,"a":[82,77,76,83,48,80],"real":false},{"name":"W. Faes","pos":"CB","age":28,"ovr":80,"a":[80,45,72,70,81,84],"real":true},{"name":"Z. Debast","pos":"CB","age":22,"ovr":80,"a":[78,48,76,74,80,82],"real":true},{"name":"T. Castagne","pos":"RB","age":30,"ovr":80,"a":[84,55,74,78,80,82],"real":true},{"name":"M. De Cuyper","pos":"LB","age":25,"ovr":79,"a":[82,52,74,78,79,78],"real":true},{"name":"L. Muller","pos":"CB","age":31,"ovr":79,"a":[74,48,64,63,87,80],"real":false},{"name":"J. Weber","pos":"CB","age":25,"ovr":77,"a":[69,49,64,68,82,79],"real":false},{"name":"J. Schulz","pos":"RB","age":20,"ovr":76,"a":[81,63,74,79,74,76],"real":false},{"name":"A. Laurent","pos":"LB","age":19,"ovr":76,"a":[80,59,71,75,81,71],"real":false},{"name":"K. De Bruyne","pos":"CAM","age":34,"ovr":88,"a":[74,86,92,86,64,78],"real":true},{"name":"Y. Tielemans","pos":"CM","age":28,"ovr":82,"a":[72,78,84,82,78,80],"real":true},{"name":"A. Onana","pos":"CM","age":24,"ovr":81,"a":[76,72,80,80,80,86],"real":true},{"name":"A. Vermeeren","pos":"CDM","age":20,"ovr":81,"a":[78,70,82,82,80,80],"real":true},{"name":"M. Muller","pos":"CDM","age":25,"ovr":79,"a":[77,73,78,78,80,85],"real":false},{"name":"A. Dubois","pos":"CAM","age":24,"ovr":78,"a":[79,75,84,81,55,70],"real":false},{"name":"D. Roux","pos":"CM","age":28,"ovr":74,"a":[73,74,75,74,70,80],"real":false},{"name":"J. Doku","pos":"LW","age":23,"ovr":84,"a":[95,76,78,89,45,74],"real":true},{"name":"R. Lukaku","pos":"ST","age":32,"ovr":84,"a":[80,86,75,78,40,90],"real":true},{"name":"L. Trossard","pos":"LW","age":31,"ovr":82,"a":[82,82,80,85,50,72],"real":true},{"name":"J. Bakayoko","pos":"RW","age":22,"ovr":81,"a":[93,76,74,86,45,76],"real":true},{"name":"C. Nilsson","pos":"ST","age":24,"ovr":79,"a":[82,80,72,80,42,82],"real":true}]},"EGY":{"code":"EGY","name":"Egypt","flag":"🇪🇬","group":"G","ovr":79,"base":77,"squad":[{"name":"M. El Shenawy","pos":"GK","age":37,"ovr":80,"a":[80,79,76,81,52,80],"real":true},{"name":"S. Al-Rashid","pos":"GK","age":30,"ovr":73,"a":[72,69,72,75,45,78],"real":false},{"name":"F. Kamel","pos":"GK","age":24,"ovr":72,"a":[69,71,66,77,52,71],"real":false},{"name":"M. Hegazi","pos":"CB","age":35,"ovr":79,"a":[76,45,72,68,80,82],"real":true},{"name":"O. Kamal","pos":"CB","age":26,"ovr":79,"a":[80,45,72,72,80,82],"real":true},{"name":"A. Hamdi","pos":"RB","age":26,"ovr":79,"a":[84,52,74,78,79,80],"real":true},{"name":"M. Hamdi","pos":"LB","age":27,"ovr":78,"a":[82,52,72,76,78,78],"real":true},{"name":"M. Younes","pos":"CB","age":27,"ovr":72,"a":[62,43,53,55,78,77],"real":false},{"name":"K. Saleh","pos":"RB","age":19,"ovr":70,"a":[74,52,67,72,71,70],"real":false},{"name":"B. Mansour","pos":"LB","age":24,"ovr":68,"a":[72,54,62,69,68,70],"real":false},{"name":"Z. Haddad","pos":"CB","age":31,"ovr":66,"a":[62,37,55,57,68,72],"real":false},{"name":"Emam Ashour","pos":"CM","age":27,"ovr":80,"a":[78,72,82,84,72,78],"real":true},{"name":"M. Elneny","pos":"CM","age":33,"ovr":79,"a":[72,72,80,80,80,80],"real":true},{"name":"T. Mohamed","pos":"CM","age":24,"ovr":79,"a":[80,72,80,82,76,78],"real":true},{"name":"A. Hamdi II","pos":"CDM","age":25,"ovr":79,"a":[78,70,78,80,80,82],"real":true},{"name":"I. Adel","pos":"CAM","age":23,"ovr":79,"a":[80,76,80,82,55,72],"real":true},{"name":"Y. Salem","pos":"CDM","age":28,"ovr":73,"a":[68,64,76,70,72,78],"real":false},{"name":"S. Haddad","pos":"CAM","age":24,"ovr":72,"a":[63,68,80,78,52,58],"real":false},{"name":"M. Salah","pos":"RW","age":33,"ovr":88,"a":[88,87,84,89,50,78],"real":true},{"name":"O. Marmoush","pos":"ST","age":26,"ovr":83,"a":[88,82,78,82,45,82],"real":true},{"name":"Zizo","pos":"RW","age":29,"ovr":80,"a":[86,76,78,84,50,72],"real":true},{"name":"M. Sherif","pos":"ST","age":27,"ovr":80,"a":[82,80,72,78,42,84],"real":true},{"name":"Z. Farouk","pos":"LW","age":21,"ovr":75,"a":[77,70,76,79,51,66],"real":false}]},"IRN":{"code":"IRN","name":"Iran","flag":"🇮🇷","group":"G","ovr":79,"base":76,"squad":[{"name":"A. Beiranvand","pos":"GK","age":33,"ovr":80,"a":[80,79,76,81,52,80],"real":true},{"name":"T. Nasser","pos":"GK","age":29,"ovr":74,"a":[78,69,71,74,45,75],"real":false},{"name":"Z. Younes","pos":"GK","age":22,"ovr":69,"a":[65,66,67,75,41,68],"real":false},{"name":"M. Hosseini","pos":"CB","age":33,"ovr":79,"a":[78,45,72,68,80,82],"real":true},{"name":"S. Mohammadi","pos":"CB","age":30,"ovr":79,"a":[80,45,72,72,80,82],"real":true},{"name":"S. Moharrami","pos":"RB","age":30,"ovr":79,"a":[84,52,74,78,79,80],"real":true},{"name":"M. Mohammadi","pos":"LB","age":33,"ovr":78,"a":[80,52,72,76,78,78],"real":true},{"name":"H. Mansour","pos":"LB","age":25,"ovr":72,"a":[75,48,72,74,73,69],"real":false},{"name":"Y. Hassan","pos":"CB","age":30,"ovr":71,"a":[64,39,60,60,71,81],"real":false},{"name":"H. Al-Rashid","pos":"RB","age":29,"ovr":71,"a":[75,52,66,75,71,74],"real":false},{"name":"F. Al-Harbi","pos":"CB","age":26,"ovr":69,"a":[61,36,56,57,74,73],"real":false},{"name":"S. Ezatolahi","pos":"CDM","age":29,"ovr":80,"a":[78,70,78,80,82,84],"real":true},{"name":"A. Noorollahi","pos":"CM","age":28,"ovr":80,"a":[78,72,80,82,78,78],"real":true},{"name":"O. Nazari","pos":"CM","age":24,"ovr":78,"a":[78,70,78,82,74,78],"real":true},{"name":"K. Mansour","pos":"CDM","age":22,"ovr":73,"a":[67,64,71,74,78,73],"real":false},{"name":"A. Ibrahim","pos":"CAM","age":20,"ovr":71,"a":[70,69,70,78,56,65],"real":false},{"name":"A. Younes","pos":"CM","age":24,"ovr":70,"a":[68,66,70,73,67,76],"real":false},{"name":"S. Farouk","pos":"CAM","age":28,"ovr":70,"a":[70,68,76,69,58,61],"real":false},{"name":"M. Taremi","pos":"ST","age":33,"ovr":83,"a":[78,84,82,82,45,84],"real":true},{"name":"S. Azmoun","pos":"ST","age":31,"ovr":81,"a":[82,82,74,78,40,82],"real":true},{"name":"A. Jahanbakhsh","pos":"RW","age":32,"ovr":80,"a":[84,78,80,84,50,74],"real":true},{"name":"A. Gholizadeh","pos":"LW","age":29,"ovr":80,"a":[86,76,78,84,50,72],"real":true},{"name":"M. Mohebi","pos":"RW","age":27,"ovr":79,"a":[86,74,76,82,48,72],"real":true},{"name":"K. Ansarifard","pos":"ST","age":35,"ovr":78,"a":[78,80,72,78,42,82],"real":true}]},"NZL":{"code":"NZL","name":"New Zealand","flag":"🇳🇿","group":"G","ovr":77,"base":72,"squad":[{"name":"M. Marinović","pos":"GK","age":24,"ovr":79,"a":[79,78,76,80,55,78],"real":true},{"name":"A. Becker","pos":"GK","age":31,"ovr":68,"a":[67,66,63,71,42,67],"real":false},{"name":"H. Schulz","pos":"GK","age":25,"ovr":67,"a":[66,65,60,71,42,66],"real":false},{"name":"L. Cacace","pos":"LB","age":27,"ovr":79,"a":[84,55,76,80,79,78],"real":true},{"name":"M. Boxall","pos":"CB","age":37,"ovr":78,"a":[78,45,72,68,79,82],"real":true},{"name":"F. Tuiloma","pos":"CB","age":30,"ovr":78,"a":[82,45,74,74,79,82],"real":true},{"name":"T. Payne","pos":"RB","age":31,"ovr":77,"a":[82,52,72,76,77,78],"real":true},{"name":"S. Sarbah","pos":"LB","age":24,"ovr":77,"a":[82,52,72,76,77,78],"real":true},{"name":"A. Schmidt","pos":"CB","age":32,"ovr":68,"a":[56,34,57,54,74,69],"real":false},{"name":"F. Weber","pos":"CB","age":31,"ovr":65,"a":[56,35,52,56,70,68],"real":false},{"name":"L. Lang","pos":"RB","age":26,"ovr":65,"a":[70,43,62,61,72,58],"real":false},{"name":"M. Stamenić","pos":"CM","age":24,"ovr":79,"a":[80,72,82,84,76,80],"real":true},{"name":"J. Bell","pos":"CDM","age":28,"ovr":78,"a":[78,70,78,80,78,80],"real":true},{"name":"M. Garbett","pos":"CAM","age":24,"ovr":78,"a":[80,76,80,82,55,76],"real":true},{"name":"A. Stamenić","pos":"CM","age":23,"ovr":77,"a":[78,72,80,82,72,76],"real":true},{"name":"N. Meyer","pos":"CDM","age":30,"ovr":69,"a":[56,59,69,66,73,72],"real":false},{"name":"B. Bernard","pos":"CM","age":26,"ovr":66,"a":[64,67,69,70,61,58],"real":false},{"name":"N. Lefebvre","pos":"CAM","age":32,"ovr":66,"a":[72,62,72,67,48,58],"real":false},{"name":"C. Wood","pos":"ST","age":34,"ovr":80,"a":[76,82,74,78,40,86],"real":true},{"name":"B. Waine","pos":"ST","age":26,"ovr":78,"a":[84,80,72,80,40,82],"real":true},{"name":"E. Just","pos":"RW","age":25,"ovr":78,"a":[86,74,76,82,48,72],"real":true},{"name":"K. Garbett","pos":"RW","age":26,"ovr":77,"a":[84,74,76,82,48,72],"real":true},{"name":"M. Schulz","pos":"LW","age":19,"ovr":74,"a":[78,70,70,79,48,63],"real":false}]},"ESP":{"code":"ESP","name":"Spain","flag":"🇪🇸","group":"H","ovr":85,"base":87,"squad":[{"name":"Unai Simón","pos":"GK","age":28,"ovr":86,"a":[85,84,82,86,56,84],"real":true},{"name":"T. Rodríguez","pos":"GK","age":31,"ovr":83,"a":[82,82,78,85,54,88],"real":false},{"name":"J. Pérez","pos":"GK","age":23,"ovr":82,"a":[86,86,75,80,62,80],"real":false},{"name":"R. Ortiz","pos":"CB","age":24,"ovr":86,"a":[73,54,71,67,93,88],"real":false},{"name":"P. Cubarsí","pos":"CB","age":19,"ovr":84,"a":[80,38,80,75,85,80],"real":true},{"name":"R. Le Normand","pos":"CB","age":29,"ovr":83,"a":[76,42,74,70,84,82],"real":true},{"name":"M. Cucurella","pos":"LB","age":27,"ovr":83,"a":[84,55,78,80,83,80],"real":true},{"name":"D. Carvajal","pos":"RB","age":34,"ovr":83,"a":[82,58,80,80,84,78],"real":true},{"name":"F. Rojas","pos":"CB","age":19,"ovr":83,"a":[70,55,75,72,86,87],"real":false},{"name":"F. Rodríguez","pos":"RB","age":20,"ovr":79,"a":[84,63,77,83,78,77],"real":false},{"name":"G. Rojas","pos":"LB","age":31,"ovr":74,"a":[82,56,71,75,73,77],"real":false},{"name":"Rodri","pos":"CDM","age":29,"ovr":91,"a":[70,80,88,84,88,88],"real":true},{"name":"Pedri","pos":"CM","age":23,"ovr":88,"a":[78,76,89,90,76,74],"real":true},{"name":"M. Ortiz","pos":"CDM","age":23,"ovr":87,"a":[76,73,86,82,94,87],"real":false},{"name":"Dani Olmo","pos":"CAM","age":27,"ovr":85,"a":[80,82,85,86,60,74],"real":true},{"name":"B. Gómez","pos":"CAM","age":22,"ovr":85,"a":[79,87,84,92,64,72],"real":false},{"name":"Gavi","pos":"CM","age":21,"ovr":84,"a":[82,72,84,86,78,78],"real":true},{"name":"M. Pérez","pos":"CM","age":21,"ovr":81,"a":[81,80,89,76,73,80],"real":false},{"name":"Lamine Yamal","pos":"RW","age":18,"ovr":89,"a":[90,84,86,92,40,68],"real":true},{"name":"N. Williams","pos":"LW","age":23,"ovr":85,"a":[94,80,78,88,45,78],"real":true},{"name":"M. Oyarzabal","pos":"ST","age":29,"ovr":83,"a":[80,82,80,82,55,78],"real":true},{"name":"F. Torres","pos":"ST","age":26,"ovr":82,"a":[84,80,78,82,48,74],"real":true},{"name":"A. Morata","pos":"ST","age":33,"ovr":81,"a":[78,80,74,78,45,82],"real":true}]},"CPV":{"code":"CPV","name":"Cape Verde","flag":"🇨🇻","group":"H","ovr":77,"base":71,"squad":[{"name":"V. Carvalho","pos":"GK","age":29,"ovr":77,"a":[77,76,74,78,52,76],"real":true},{"name":"E. Camara","pos":"GK","age":20,"ovr":68,"a":[68,66,70,68,49,71],"real":false},{"name":"M. Yeboah","pos":"GK","age":25,"ovr":65,"a":[70,69,56,60,45,64],"real":false},{"name":"L. Costa","pos":"CB","age":24,"ovr":79,"a":[82,45,74,74,80,82],"real":true},{"name":"R. Lopes","pos":"CB","age":33,"ovr":78,"a":[80,45,72,72,79,82],"real":true},{"name":"S. Mendes","pos":"RB","age":27,"ovr":77,"a":[84,52,72,76,77,78],"real":true},{"name":"D. Tavares","pos":"LB","age":26,"ovr":77,"a":[84,52,72,76,77,78],"real":true},{"name":"C. Boateng","pos":"CB","age":22,"ovr":67,"a":[59,31,56,54,71,72],"real":false},{"name":"D. Koné","pos":"CB","age":31,"ovr":66,"a":[58,34,51,47,73,70],"real":false},{"name":"R. Appiah","pos":"LB","age":23,"ovr":66,"a":[70,46,66,65,67,66],"real":false},{"name":"P. Yeboah","pos":"RB","age":27,"ovr":65,"a":[69,42,63,64,67,67],"real":false},{"name":"J. Monteiro","pos":"CM","age":32,"ovr":79,"a":[76,74,82,84,76,78],"real":true},{"name":"K. Tavares","pos":"CDM","age":26,"ovr":78,"a":[78,70,78,80,78,80],"real":true},{"name":"P. Lopes","pos":"CM","age":27,"ovr":77,"a":[78,72,80,82,72,76],"real":true},{"name":"S. Pina","pos":"CM","age":25,"ovr":77,"a":[78,72,80,82,72,76],"real":true},{"name":"K. Fall","pos":"CAM","age":25,"ovr":68,"a":[66,73,69,68,53,57],"real":false},{"name":"L. Owusu","pos":"CDM","age":22,"ovr":67,"a":[62,55,65,67,71,68],"real":false},{"name":"S. Traoré","pos":"CAM","age":27,"ovr":67,"a":[62,65,72,69,55,57],"real":false},{"name":"G. Rodrigues","pos":"RW","age":35,"ovr":79,"a":[80,80,82,85,45,70],"real":true},{"name":"Bebé","pos":"ST","age":35,"ovr":78,"a":[80,80,74,80,42,80],"real":true},{"name":"R. Mendes","pos":"LW","age":36,"ovr":78,"a":[82,78,78,84,45,72],"real":true},{"name":"D. Almeida","pos":"ST","age":27,"ovr":78,"a":[82,80,72,78,42,80],"real":true},{"name":"W. Semedo","pos":"ST","age":30,"ovr":77,"a":[82,78,72,78,42,80],"real":true}]},"KSA":{"code":"KSA","name":"Saudi Arabia","flag":"🇸🇦","group":"H","ovr":78,"base":73,"squad":[{"name":"N. Al-Aqidi","pos":"GK","age":25,"ovr":79,"a":[79,78,76,80,55,78],"real":true},{"name":"S. Al-Harbi","pos":"GK","age":30,"ovr":70,"a":[69,70,69,73,45,64],"real":false},{"name":"A. Mansour","pos":"GK","age":22,"ovr":67,"a":[65,66,69,70,46,66],"real":false},{"name":"A. Al-Bulaihi","pos":"CB","age":36,"ovr":79,"a":[78,45,72,68,80,82],"real":true},{"name":"S. Abdulhamid","pos":"RB","age":26,"ovr":79,"a":[86,52,74,78,80,80],"real":true},{"name":"H. Tambakti","pos":"CB","age":26,"ovr":78,"a":[82,45,74,74,80,82],"real":true},{"name":"Y. Al-Shahrani","pos":"LB","age":33,"ovr":78,"a":[82,52,74,76,78,78],"real":true},{"name":"T. Aziz","pos":"CB","age":25,"ovr":68,"a":[60,37,56,52,75,69],"real":false},{"name":"O. Rahmani","pos":"RB","age":26,"ovr":68,"a":[73,54,69,61,69,73],"real":false},{"name":"K. Al-Rashid","pos":"CB","age":24,"ovr":67,"a":[56,32,56,55,72,71],"real":false},{"name":"T. Al-Rashid","pos":"LB","age":20,"ovr":64,"a":[74,46,59,65,66,57],"real":false},{"name":"M. Al-Juwayr","pos":"CM","age":21,"ovr":80,"a":[82,72,82,84,74,78],"real":true},{"name":"M. Kanno","pos":"CM","age":31,"ovr":79,"a":[76,72,80,82,78,80],"real":true},{"name":"N. Al-Khaibari","pos":"CDM","age":29,"ovr":78,"a":[78,70,78,80,78,80],"real":true},{"name":"A. Bahbri","pos":"CM","age":26,"ovr":77,"a":[78,72,80,82,72,76],"real":true},{"name":"Y. Al-Saadi","pos":"CAM","age":26,"ovr":71,"a":[70,69,70,76,54,65],"real":false},{"name":"H. Kamel","pos":"CDM","age":27,"ovr":70,"a":[63,64,73,68,69,77],"real":false},{"name":"O. Al-Rashid","pos":"CAM","age":29,"ovr":68,"a":[69,70,70,70,49,61],"real":false},{"name":"S. Al-Dawsari","pos":"LW","age":34,"ovr":80,"a":[80,80,82,85,45,72],"real":true},{"name":"F. Al-Buraikan","pos":"ST","age":25,"ovr":79,"a":[84,80,74,82,42,82],"real":true},{"name":"S. Al-Shehri","pos":"ST","age":28,"ovr":78,"a":[84,80,72,80,42,82],"real":true},{"name":"A. Al-Hamdan","pos":"RW","age":25,"ovr":78,"a":[86,74,76,82,48,72],"real":true},{"name":"A. Al-Aboud","pos":"RW","age":30,"ovr":77,"a":[84,74,76,82,48,72],"real":true}]},"URU":{"code":"URU","name":"Uruguay","flag":"🇺🇾","group":"H","ovr":81,"base":81,"squad":[{"name":"S. Rochet","pos":"GK","age":32,"ovr":82,"a":[81,80,80,83,55,80],"real":true},{"name":"S. Rodríguez","pos":"GK","age":26,"ovr":77,"a":[78,78,72,75,50,78],"real":false},{"name":"T. González","pos":"GK","age":22,"ovr":76,"a":[70,79,80,80,53,72],"real":false},{"name":"R. Araújo","pos":"CB","age":27,"ovr":85,"a":[86,50,72,72,86,86],"real":true},{"name":"J. Giménez","pos":"CB","age":31,"ovr":84,"a":[80,48,72,70,85,86],"real":true},{"name":"M. Olivera","pos":"LB","age":28,"ovr":80,"a":[84,52,74,78,80,80],"real":true},{"name":"N. Nández","pos":"RB","age":30,"ovr":80,"a":[84,60,76,80,80,84],"real":true},{"name":"L. Martínez","pos":"CB","age":19,"ovr":78,"a":[71,48,61,58,85,81],"real":false},{"name":"T. Vargas","pos":"RB","age":28,"ovr":74,"a":[80,55,73,78,75,67],"real":false},{"name":"M. Medina","pos":"CB","age":29,"ovr":73,"a":[68,43,60,60,77,76],"real":false},{"name":"J. Díaz","pos":"LB","age":20,"ovr":72,"a":[78,55,68,73,74,72],"real":false},{"name":"F. Valverde","pos":"CM","age":27,"ovr":88,"a":[86,84,85,85,82,88],"real":true},{"name":"N. de la Cruz","pos":"CAM","age":28,"ovr":82,"a":[78,80,82,84,66,78],"real":true},{"name":"R. Bentancur","pos":"CM","age":28,"ovr":82,"a":[76,74,82,82,80,82],"real":true},{"name":"M. Ugarte","pos":"CDM","age":25,"ovr":81,"a":[78,72,80,80,82,84],"real":true},{"name":"B. Rodríguez","pos":"CAM","age":24,"ovr":80,"a":[80,78,80,82,55,72],"real":true},{"name":"M. Gómez","pos":"CDM","age":25,"ovr":78,"a":[70,70,75,70,85,80],"real":false},{"name":"I. Castro","pos":"CM","age":32,"ovr":76,"a":[71,71,81,81,68,72],"real":false},{"name":"D. Núñez","pos":"ST","age":26,"ovr":84,"a":[90,84,72,80,40,86],"real":true},{"name":"F. Pellistri","pos":"RW","age":24,"ovr":80,"a":[90,76,74,84,45,72],"real":true},{"name":"M. Araújo","pos":"ST","age":25,"ovr":79,"a":[82,80,72,80,42,82],"real":true},{"name":"L. Suárez","pos":"ST","age":39,"ovr":79,"a":[60,84,78,78,40,80],"real":true},{"name":"S. Medina","pos":"LW","age":27,"ovr":77,"a":[81,74,77,82,52,64],"real":false}]},"FRA":{"code":"FRA","name":"France","flag":"🇫🇷","group":"I","ovr":85,"base":87,"squad":[{"name":"M. Maignan","pos":"GK","age":30,"ovr":87,"a":[86,85,80,87,58,85],"real":true},{"name":"N. Robert","pos":"GK","age":22,"ovr":83,"a":[83,81,80,87,58,80],"real":false},{"name":"Y. Lefebvre","pos":"GK","age":20,"ovr":79,"a":[81,81,77,76,53,84],"real":false},{"name":"W. Saliba","pos":"CB","age":25,"ovr":86,"a":[86,40,75,72,87,85],"real":true},{"name":"D. Upamecano","pos":"CB","age":27,"ovr":84,"a":[84,40,72,70,85,86],"real":true},{"name":"J. Koundé","pos":"RB","age":27,"ovr":84,"a":[87,55,78,80,84,80],"real":true},{"name":"T. Hernández","pos":"LB","age":28,"ovr":84,"a":[90,65,80,82,80,84],"real":true},{"name":"K. Robert","pos":"CB","age":27,"ovr":82,"a":[75,55,70,71,83,91],"real":false},{"name":"H. Simon","pos":"CB","age":27,"ovr":82,"a":[74,49,70,63,88,86],"real":false},{"name":"A. Petit","pos":"RB","age":29,"ovr":80,"a":[80,65,78,81,82,82],"real":false},{"name":"M. Robert","pos":"LB","age":24,"ovr":78,"a":[84,62,73,81,78,80],"real":false},{"name":"A. Tchouaméni","pos":"CDM","age":26,"ovr":85,"a":[78,70,82,80,85,86],"real":true},{"name":"J. Richard","pos":"CDM","age":30,"ovr":85,"a":[75,79,80,84,88,92],"real":false},{"name":"E. Camavinga","pos":"CM","age":23,"ovr":84,"a":[84,68,82,85,82,82],"real":true},{"name":"A. Griezmann","pos":"CAM","age":35,"ovr":84,"a":[76,84,86,86,68,74],"real":true},{"name":"L. Richard","pos":"CAM","age":32,"ovr":84,"a":[82,83,85,89,67,76],"real":false},{"name":"W. Zaïre-Emery","pos":"CM","age":20,"ovr":82,"a":[82,72,82,84,78,80],"real":true},{"name":"A. Simon","pos":"CM","age":32,"ovr":79,"a":[82,72,83,79,76,76],"real":false},{"name":"K. Mbappé","pos":"ST","age":27,"ovr":91,"a":[97,90,80,92,40,82],"real":true},{"name":"O. Dembélé","pos":"RW","age":28,"ovr":86,"a":[93,80,82,90,45,72],"real":true},{"name":"M. Thuram","pos":"ST","age":28,"ovr":84,"a":[86,82,76,82,40,86],"real":true},{"name":"B. Barcola","pos":"LW","age":23,"ovr":83,"a":[92,78,78,86,42,74],"real":true},{"name":"R. Kolo Muani","pos":"ST","age":27,"ovr":82,"a":[90,80,74,82,42,82],"real":true}]},"SEN":{"code":"SEN","name":"Senegal","flag":"🇸🇳","group":"I","ovr":80,"base":80,"squad":[{"name":"É. Mendy","pos":"GK","age":34,"ovr":83,"a":[82,82,80,84,54,84],"real":true},{"name":"C. Koné","pos":"GK","age":27,"ovr":77,"a":[77,79,73,78,50,74],"real":false},{"name":"B. Bamba","pos":"GK","age":27,"ovr":76,"a":[81,74,72,72,51,78],"real":false},{"name":"K. Koulibaly","pos":"CB","age":35,"ovr":82,"a":[80,48,72,68,84,86],"real":true},{"name":"A. Diallo","pos":"CB","age":29,"ovr":80,"a":[82,45,72,72,81,82],"real":true},{"name":"Y. Sabaly","pos":"RB","age":30,"ovr":80,"a":[84,55,74,78,80,80],"real":true},{"name":"I. Jakobs","pos":"LB","age":26,"ovr":79,"a":[84,52,74,78,79,78],"real":true},{"name":"O. Boateng","pos":"CB","age":21,"ovr":76,"a":[68,44,66,64,77,84],"real":false},{"name":"B. Camara","pos":"CB","age":27,"ovr":75,"a":[68,43,63,69,80,75],"real":false},{"name":"L. Touré","pos":"RB","age":27,"ovr":74,"a":[77,58,74,80,70,75],"real":false},{"name":"E. Asante","pos":"LB","age":29,"ovr":72,"a":[74,49,72,75,74,71],"real":false},{"name":"P. Gueye","pos":"CM","age":26,"ovr":81,"a":[78,72,80,82,80,82],"real":true},{"name":"I. Gueye","pos":"CDM","age":36,"ovr":80,"a":[72,72,80,80,82,80],"real":true},{"name":"L. Camara","pos":"CM","age":23,"ovr":80,"a":[82,72,80,84,76,80],"real":true},{"name":"P. Ndiaye","pos":"CAM","age":24,"ovr":79,"a":[82,76,78,84,55,74],"real":true},{"name":"Y. Addo","pos":"CDM","age":25,"ovr":77,"a":[70,62,83,71,80,77],"real":false},{"name":"M. Ndiaye","pos":"CM","age":20,"ovr":76,"a":[70,72,79,82,66,75],"real":false},{"name":"C. Bamba","pos":"CAM","age":33,"ovr":75,"a":[69,75,76,81,55,65],"real":false},{"name":"S. Mané","pos":"LW","age":33,"ovr":83,"a":[86,82,80,85,50,80],"real":true},{"name":"I. Sarr","pos":"RW","age":28,"ovr":82,"a":[92,78,78,85,50,80],"real":true},{"name":"N. Jackson","pos":"ST","age":24,"ovr":82,"a":[90,80,72,80,40,82],"real":true},{"name":"H. Diallo","pos":"ST","age":24,"ovr":80,"a":[90,78,72,80,40,80],"real":true},{"name":"B. Dia","pos":"ST","age":29,"ovr":80,"a":[84,80,74,82,45,80],"real":true}]},"IRQ":{"code":"IRQ","name":"Iraq","flag":"🇮🇶","group":"I","ovr":76,"base":72,"squad":[{"name":"J. Hassan","pos":"GK","age":30,"ovr":78,"a":[78,77,76,79,55,78],"real":true},{"name":"M. Al-Rashid","pos":"GK","age":22,"ovr":69,"a":[69,68,62,71,43,68],"real":false},{"name":"A. Haddad","pos":"GK","age":23,"ovr":68,"a":[70,70,62,68,41,68],"real":false},{"name":"M. Doski","pos":"CB","age":26,"ovr":77,"a":[80,45,72,72,78,82],"real":true},{"name":"R. Bayesh","pos":"CB","age":28,"ovr":77,"a":[78,45,72,72,78,82],"real":true},{"name":"M. Qasim","pos":"RB","age":27,"ovr":77,"a":[82,52,72,76,77,78],"real":true},{"name":"H. Adnan","pos":"LB","age":30,"ovr":76,"a":[82,52,72,76,76,78],"real":true},{"name":"Z. Mostafa","pos":"CB","age":29,"ovr":69,"a":[63,36,50,55,76,71],"real":false},{"name":"T. Al-Saadi","pos":"CB","age":26,"ovr":67,"a":[53,32,58,55,71,72],"real":false},{"name":"M. Aziz","pos":"RB","age":27,"ovr":67,"a":[76,51,60,71,67,62],"real":false},{"name":"A. Al-Rashid","pos":"LB","age":32,"ovr":63,"a":[67,48,62,63,64,59],"real":false},{"name":"Z. Iqbal","pos":"CM","age":23,"ovr":79,"a":[80,72,82,84,74,78],"real":true},{"name":"A. Yaseen","pos":"CM","age":26,"ovr":78,"a":[78,72,82,84,76,78],"real":true},{"name":"B. Resan","pos":"CDM","age":28,"ovr":77,"a":[78,70,78,80,78,80],"real":true},{"name":"M. Kadhim","pos":"CM","age":24,"ovr":77,"a":[78,72,80,82,72,76],"real":true},{"name":"M. Hassan","pos":"CAM","age":19,"ovr":68,"a":[64,64,74,72,46,62],"real":false},{"name":"H. Nasser","pos":"CDM","age":31,"ovr":67,"a":[63,58,66,61,73,68],"real":false},{"name":"N. Nasser","pos":"CAM","age":30,"ovr":67,"a":[67,67,72,69,46,57],"real":false},{"name":"A. Al-Hamadi","pos":"ST","age":23,"ovr":79,"a":[86,80,74,82,40,82],"real":true},{"name":"I. Bayesh","pos":"RW","age":26,"ovr":78,"a":[84,76,80,84,45,72],"real":true},{"name":"A. Hussein","pos":"ST","age":29,"ovr":78,"a":[84,80,72,80,42,82],"real":true},{"name":"M. Ali","pos":"LW","age":27,"ovr":77,"a":[84,74,76,82,45,72],"real":true},{"name":"H. Tahir","pos":"RW","age":25,"ovr":77,"a":[84,74,76,82,48,72],"real":true}]},"NOR":{"code":"NOR","name":"Norway","flag":"🇳🇴","group":"I","ovr":80,"base":79,"squad":[{"name":"Ø. Nyland","pos":"GK","age":35,"ovr":79,"a":[78,78,76,80,52,78],"real":true},{"name":"H. Larsen","pos":"GK","age":28,"ovr":77,"a":[75,79,74,78,50,76],"real":false},{"name":"A. Pedersen","pos":"GK","age":29,"ovr":74,"a":[78,69,78,71,47,78],"real":false},{"name":"K. Ajer","pos":"CB","age":27,"ovr":80,"a":[84,45,74,74,81,84],"real":true},{"name":"L. Østigård","pos":"CB","age":26,"ovr":80,"a":[80,45,72,72,82,84],"real":true},{"name":"J. Ryerson","pos":"RB","age":26,"ovr":79,"a":[86,55,74,78,79,80],"real":true},{"name":"B. Meling","pos":"LB","age":31,"ovr":78,"a":[82,52,72,76,78,78],"real":true},{"name":"H. Nilsen","pos":"CB","age":22,"ovr":76,"a":[67,46,61,59,80,83],"real":false},{"name":"H. Persson","pos":"RB","age":31,"ovr":75,"a":[81,55,68,78,77,71],"real":false},{"name":"S. Olsen","pos":"CB","age":24,"ovr":74,"a":[66,43,64,63,77,80],"real":false},{"name":"S. Nilsen","pos":"LB","age":30,"ovr":72,"a":[82,52,67,72,75,66],"real":false},{"name":"M. Ødegaard","pos":"CAM","age":27,"ovr":86,"a":[78,82,88,87,65,72],"real":true},{"name":"S. Berge","pos":"CM","age":28,"ovr":80,"a":[76,72,80,82,78,82],"real":true},{"name":"F. Aursnes","pos":"CM","age":30,"ovr":80,"a":[80,72,82,82,76,80],"real":true},{"name":"M. Thorsby","pos":"CM","age":29,"ovr":78,"a":[78,68,76,80,78,84],"real":true},{"name":"J. Larsson","pos":"CDM","age":23,"ovr":77,"a":[69,60,75,77,80,82],"real":false},{"name":"V. Olsen","pos":"CDM","age":29,"ovr":75,"a":[69,67,72,66,84,77],"real":false},{"name":"E. Pedersen","pos":"CAM","age":27,"ovr":74,"a":[72,73,74,78,55,68],"real":false},{"name":"E. Haaland","pos":"ST","age":25,"ovr":91,"a":[89,93,70,80,45,92],"real":true},{"name":"A. Sørloth","pos":"ST","age":30,"ovr":82,"a":[82,84,70,76,40,86],"real":true},{"name":"O. Bobb","pos":"RW","age":22,"ovr":81,"a":[90,76,78,86,45,74],"real":true},{"name":"A. Nusa","pos":"LW","age":21,"ovr":81,"a":[92,76,76,86,42,76],"real":true},{"name":"J. Hauge","pos":"LW","age":26,"ovr":79,"a":[86,74,78,84,45,72],"real":true}]},"ARG":{"code":"ARG","name":"Argentina","flag":"🇦🇷","group":"J","ovr":83,"base":86,"squad":[{"name":"E. Martínez","pos":"GK","age":33,"ovr":87,"a":[86,85,82,87,52,86],"real":true},{"name":"M. Rodríguez","pos":"GK","age":21,"ovr":82,"a":[83,78,81,83,59,84],"real":false},{"name":"S. Herrera","pos":"GK","age":22,"ovr":80,"a":[76,76,73,87,56,85],"real":false},{"name":"C. Romero","pos":"CB","age":28,"ovr":85,"a":[80,42,72,70,86,85],"real":true},{"name":"F. Pérez","pos":"CB","age":24,"ovr":82,"a":[73,50,66,66,85,89],"real":false},{"name":"R. Pérez","pos":"CB","age":28,"ovr":81,"a":[75,50,70,69,83,87],"real":false},{"name":"N. Otamendi","pos":"CB","age":38,"ovr":80,"a":[68,45,70,64,82,83],"real":true},{"name":"N. Molina","pos":"RB","age":28,"ovr":80,"a":[86,55,74,78,76,76],"real":true},{"name":"S. Pérez","pos":"RB","age":32,"ovr":80,"a":[84,57,77,81,83,80],"real":false},{"name":"N. Tagliafico","pos":"LB","age":33,"ovr":79,"a":[80,50,72,72,78,76],"real":true},{"name":"T. Acosta","pos":"LB","age":25,"ovr":77,"a":[82,59,70,79,81,70],"real":false},{"name":"A. Mac Allister","pos":"CM","age":27,"ovr":86,"a":[74,80,86,84,79,80],"real":true},{"name":"E. Fernández","pos":"CM","age":25,"ovr":85,"a":[75,78,86,82,78,80],"real":true},{"name":"R. De Paul","pos":"CM","age":32,"ovr":83,"a":[78,72,82,82,78,82],"real":true},{"name":"G. Lo Celso","pos":"CM","age":30,"ovr":80,"a":[74,76,82,84,68,72],"real":true},{"name":"L. Pérez","pos":"CDM","age":25,"ovr":80,"a":[73,67,78,80,85,83],"real":false},{"name":"B. Pérez","pos":"CAM","age":24,"ovr":80,"a":[74,79,87,82,63,72],"real":false},{"name":"D. Herrera","pos":"CDM","age":25,"ovr":78,"a":[74,71,81,69,79,87],"real":false},{"name":"L. Messi","pos":"RW","age":38,"ovr":90,"a":[78,89,91,93,38,64],"real":true},{"name":"L. Martínez","pos":"ST","age":28,"ovr":86,"a":[84,87,78,84,48,83],"real":true},{"name":"J. Álvarez","pos":"ST","age":26,"ovr":86,"a":[85,85,80,85,55,78],"real":true},{"name":"N. González","pos":"LW","age":27,"ovr":81,"a":[86,76,76,82,50,78],"real":true},{"name":"A. Garnacho","pos":"LW","age":23,"ovr":81,"a":[90,76,74,86,40,74],"real":true}]},"ALG":{"code":"ALG","name":"Algeria","flag":"🇩🇿","group":"J","ovr":80,"base":77,"squad":[{"name":"A. Oukidja","pos":"GK","age":36,"ovr":80,"a":[80,79,76,81,52,80],"real":true},{"name":"M. Mansour","pos":"GK","age":26,"ovr":75,"a":[73,79,69,75,48,78],"real":false},{"name":"H. Khalil","pos":"GK","age":25,"ovr":72,"a":[73,72,71,73,49,72],"real":false},{"name":"A. Aït-Nouri","pos":"LB","age":24,"ovr":82,"a":[88,60,78,82,78,78],"real":true},{"name":"R. Bensebaini","pos":"CB","age":30,"ovr":81,"a":[84,50,74,74,82,84],"real":true},{"name":"A. Mandi","pos":"CB","age":33,"ovr":80,"a":[78,48,72,70,81,82],"real":true},{"name":"M. Tougai","pos":"CB","age":28,"ovr":80,"a":[80,45,72,72,81,82],"real":true},{"name":"Y. Saleh","pos":"CB","age":33,"ovr":73,"a":[66,39,62,57,79,75],"real":false},{"name":"K. Salem","pos":"RB","age":31,"ovr":73,"a":[78,55,72,77,71,72],"real":false},{"name":"S. Hassan","pos":"RB","age":33,"ovr":69,"a":[76,49,70,71,67,69],"real":false},{"name":"B. Nasser","pos":"LB","age":27,"ovr":68,"a":[74,53,69,71,66,65],"real":false},{"name":"I. Bennacer","pos":"CM","age":28,"ovr":82,"a":[78,76,84,84,80,78],"real":true},{"name":"N. Zerrouki","pos":"CDM","age":27,"ovr":80,"a":[80,72,80,82,80,80],"real":true},{"name":"R. Bentaleb","pos":"CM","age":31,"ovr":80,"a":[76,74,82,82,78,80],"real":true},{"name":"H. Boudaoui","pos":"CM","age":26,"ovr":79,"a":[80,72,80,82,74,78],"real":true},{"name":"F. Sharif","pos":"CAM","age":21,"ovr":74,"a":[71,74,78,77,51,61],"real":false},{"name":"S. Al-Saadi","pos":"CDM","age":19,"ovr":72,"a":[70,64,71,71,74,74],"real":false},{"name":"Z. Salem","pos":"CAM","age":19,"ovr":72,"a":[65,74,77,75,52,56],"real":false},{"name":"R. Mahrez","pos":"RW","age":35,"ovr":83,"a":[80,82,84,88,45,68],"real":true},{"name":"A. Gouiri","pos":"ST","age":26,"ovr":82,"a":[86,82,76,84,45,80],"real":true},{"name":"S. Amoura","pos":"ST","age":25,"ovr":82,"a":[90,82,74,82,40,80],"real":true},{"name":"Y. Belaïli","pos":"LW","age":33,"ovr":80,"a":[82,78,80,85,45,72],"real":true},{"name":"B. Bounedjah","pos":"ST","age":34,"ovr":79,"a":[78,82,72,78,40,84],"real":true}]},"AUT":{"code":"AUT","name":"Austria","flag":"🇦🇹","group":"J","ovr":80,"base":78,"squad":[{"name":"P. Pentz","pos":"GK","age":29,"ovr":80,"a":[80,79,78,81,55,80],"real":true},{"name":"M. Weber","pos":"GK","age":28,"ovr":77,"a":[75,71,79,80,45,79],"real":false},{"name":"N. Braun","pos":"GK","age":31,"ovr":74,"a":[76,74,68,75,47,74],"real":false},{"name":"D. Alaba","pos":"CB","age":33,"ovr":83,"a":[78,70,84,82,84,80],"real":true},{"name":"K. Laimer","pos":"RB","age":28,"ovr":81,"a":[84,72,80,82,80,82],"real":true},{"name":"P. Lienhart","pos":"CB","age":29,"ovr":80,"a":[78,48,74,72,81,82],"real":true},{"name":"M. Wöber","pos":"CB","age":28,"ovr":79,"a":[80,48,74,74,80,82],"real":true},{"name":"P. Fischer","pos":"CB","age":25,"ovr":74,"a":[70,39,66,60,79,76],"real":false},{"name":"J. Zimmermann","pos":"RB","age":32,"ovr":72,"a":[76,58,69,77,71,68],"real":false},{"name":"E. Schäfer","pos":"LB","age":24,"ovr":70,"a":[73,59,68,76,66,71],"real":false},{"name":"F. Müller","pos":"LB","age":29,"ovr":70,"a":[71,53,66,71,76,67],"real":false},{"name":"M. Sabitzer","pos":"CM","age":31,"ovr":82,"a":[78,80,82,84,76,82],"real":true},{"name":"N. Seiwald","pos":"CDM","age":25,"ovr":81,"a":[80,72,80,82,80,82],"real":true},{"name":"C. Baumgartner","pos":"CAM","age":26,"ovr":81,"a":[80,80,82,84,62,78],"real":true},{"name":"A. Schlager","pos":"CM","age":28,"ovr":80,"a":[76,72,80,82,78,82],"real":true},{"name":"R. Baumgartner","pos":"CM","age":26,"ovr":79,"a":[80,72,80,82,72,78],"real":true},{"name":"L. Schneider","pos":"CDM","age":28,"ovr":75,"a":[70,69,76,72,78,75],"real":false},{"name":"T. Richter","pos":"CAM","age":25,"ovr":73,"a":[75,72,72,77,58,63],"real":false},{"name":"M. Gregoritsch","pos":"ST","age":31,"ovr":80,"a":[78,82,74,80,45,84],"real":true},{"name":"P. Wimmer","pos":"LW","age":24,"ovr":80,"a":[88,76,76,85,45,76],"real":true},{"name":"M. Adamu","pos":"ST","age":24,"ovr":79,"a":[82,80,72,78,42,82],"real":true},{"name":"M. Sabitzer II","pos":"RW","age":23,"ovr":78,"a":[86,74,76,84,45,72],"real":true},{"name":"T. Schneider","pos":"ST","age":32,"ovr":73,"a":[72,81,66,69,45,70],"real":false}]},"JOR":{"code":"JOR","name":"Jordan","flag":"🇯🇴","group":"J","ovr":76,"base":72,"squad":[{"name":"Y. Abulaila","pos":"GK","age":30,"ovr":78,"a":[78,77,76,79,55,78],"real":true},{"name":"O. Kamel","pos":"GK","age":25,"ovr":67,"a":[68,68,69,64,52,68],"real":false},{"name":"Z. Kamel","pos":"GK","age":32,"ovr":66,"a":[63,66,66,68,44,65],"real":false},{"name":"Y. Al-Arab","pos":"CB","age":27,"ovr":78,"a":[80,45,72,72,79,82],"real":true},{"name":"A. Nasib","pos":"CB","age":30,"ovr":77,"a":[78,45,72,72,78,82],"real":true},{"name":"M. Abu Hashish","pos":"RB","age":28,"ovr":77,"a":[82,52,72,76,77,78],"real":true},{"name":"I. Al-Marabha","pos":"LB","age":26,"ovr":76,"a":[82,52,72,76,76,78],"real":true},{"name":"S. Ibrahim","pos":"CB","age":25,"ovr":69,"a":[60,43,55,55,75,73],"real":false},{"name":"H. Al-Saadi","pos":"CB","age":24,"ovr":67,"a":[57,33,57,47,72,73],"real":false},{"name":"F. Khalil","pos":"RB","age":32,"ovr":66,"a":[70,45,62,73,66,64],"real":false},{"name":"H. Hassan","pos":"LB","age":19,"ovr":64,"a":[68,45,60,63,67,61],"real":false},{"name":"N. Al-Rashdan","pos":"CM","age":26,"ovr":79,"a":[78,72,82,84,76,78],"real":true},{"name":"Y. Al-Rawashdeh","pos":"CDM","age":27,"ovr":77,"a":[78,70,78,80,78,80],"real":true},{"name":"E. Haddad","pos":"CM","age":28,"ovr":77,"a":[78,72,80,82,72,76],"real":true},{"name":"M. Daghʙas","pos":"CM","age":25,"ovr":77,"a":[78,72,80,82,72,76],"real":true},{"name":"A. Al-Saadi","pos":"CDM","age":30,"ovr":68,"a":[61,63,70,61,72,67],"real":false},{"name":"B. Al-Saadi","pos":"CAM","age":24,"ovr":67,"a":[62,71,71,69,47,55],"real":false},{"name":"T. Al-Harbi","pos":"CAM","age":27,"ovr":67,"a":[66,68,67,71,52,55],"real":false},{"name":"M. Al-Taamari","pos":"RW","age":28,"ovr":80,"a":[86,76,82,86,45,70],"real":true},{"name":"Y. Al-Naimat","pos":"ST","age":26,"ovr":79,"a":[84,80,76,82,42,82],"real":true},{"name":"A. Olwan","pos":"ST","age":28,"ovr":78,"a":[84,80,72,78,40,82],"real":true},{"name":"M. Abu Zraiq","pos":"LW","age":27,"ovr":77,"a":[84,74,76,82,45,72],"real":true},{"name":"A. Al-Dabbagh","pos":"RW","age":24,"ovr":77,"a":[84,74,76,82,48,72],"real":true}]},"POR":{"code":"POR","name":"Portugal","flag":"🇵🇹","group":"K","ovr":84,"base":85,"squad":[{"name":"D. Costa","pos":"GK","age":26,"ovr":84,"a":[83,82,80,85,60,82],"real":true},{"name":"J. López","pos":"GK","age":23,"ovr":81,"a":[81,75,80,85,56,79],"real":false},{"name":"S. Acosta","pos":"GK","age":33,"ovr":78,"a":[84,76,77,75,60,79],"real":false},{"name":"Rúben Dias","pos":"CB","age":28,"ovr":87,"a":[75,45,76,70,88,86],"real":true},{"name":"N. Mendes","pos":"LB","age":23,"ovr":84,"a":[90,60,80,84,80,80],"real":true},{"name":"J. Cancelo","pos":"RB","age":31,"ovr":84,"a":[84,70,84,86,78,76],"real":true},{"name":"T. Sánchez","pos":"CB","age":25,"ovr":83,"a":[72,53,74,73,87,86],"real":false},{"name":"E. Torres","pos":"CB","age":25,"ovr":80,"a":[71,48,69,74,87,76],"real":false},{"name":"L. Sánchez","pos":"RB","age":19,"ovr":78,"a":[82,63,80,77,79,74],"real":false},{"name":"F. Medina","pos":"LB","age":23,"ovr":77,"a":[86,58,76,80,77,69],"real":false},{"name":"A. Romero","pos":"CB","age":25,"ovr":76,"a":[70,44,65,60,81,78],"real":false},{"name":"B. Fernandes","pos":"CAM","age":31,"ovr":87,"a":[78,85,89,84,70,80],"real":true},{"name":"Bernardo Silva","pos":"CAM","age":31,"ovr":86,"a":[78,80,87,90,66,70],"real":true},{"name":"Vitinha","pos":"CM","age":26,"ovr":85,"a":[80,78,86,87,75,76],"real":true},{"name":"R. Neves","pos":"CDM","age":28,"ovr":83,"a":[74,78,84,80,80,82],"real":true},{"name":"João Félix","pos":"CAM","age":26,"ovr":82,"a":[84,80,82,87,40,70],"real":true},{"name":"E. Ortiz","pos":"CDM","age":24,"ovr":80,"a":[77,70,79,80,80,87],"real":false},{"name":"T. Díaz","pos":"CM","age":27,"ovr":78,"a":[74,73,85,75,78,75],"real":false},{"name":"R. Leão","pos":"LW","age":26,"ovr":86,"a":[93,82,78,89,40,82],"real":true},{"name":"C. Ronaldo","pos":"ST","age":41,"ovr":84,"a":[78,90,76,80,35,80],"real":true},{"name":"G. Ramos","pos":"ST","age":24,"ovr":83,"a":[82,84,74,80,42,84],"real":true},{"name":"P. Neto","pos":"RW","age":26,"ovr":83,"a":[90,78,80,86,50,72],"real":true},{"name":"F. Conceição","pos":"RW","age":23,"ovr":81,"a":[90,76,76,86,42,70],"real":true}]},"COD":{"code":"COD","name":"DR Congo","flag":"🇨🇩","group":"K","ovr":79,"base":74,"squad":[{"name":"L. Mpasi","pos":"GK","age":28,"ovr":79,"a":[79,78,76,80,55,78],"real":true},{"name":"R. Addo","pos":"GK","age":24,"ovr":71,"a":[74,67,64,71,42,74],"real":false},{"name":"R. Mensah","pos":"GK","age":25,"ovr":70,"a":[72,74,59,69,44,67],"real":false},{"name":"C. Mbemba","pos":"CB","age":31,"ovr":81,"a":[80,48,74,72,82,84],"real":true},{"name":"A. Masuaku","pos":"LB","age":32,"ovr":80,"a":[84,55,76,80,80,78],"real":true},{"name":"G. Kayembe","pos":"RB","age":27,"ovr":79,"a":[84,52,74,78,79,80],"real":true},{"name":"D. Mukoko","pos":"CB","age":24,"ovr":78,"a":[82,45,72,72,79,82],"real":true},{"name":"A. Masina","pos":"LB","age":31,"ovr":78,"a":[80,52,74,76,78,78],"real":true},{"name":"M. Touré","pos":"CB","age":20,"ovr":70,"a":[63,41,61,51,75,73],"real":false},{"name":"O. Diallo","pos":"CB","age":24,"ovr":68,"a":[53,37,55,58,70,75],"real":false},{"name":"M. Diop","pos":"RB","age":31,"ovr":68,"a":[73,51,60,73,68,69],"real":false},{"name":"N. Mukau","pos":"CM","age":24,"ovr":80,"a":[80,72,82,84,76,80],"real":true},{"name":"G. Kakuta","pos":"CAM","age":34,"ovr":80,"a":[78,80,82,85,55,72],"real":true},{"name":"E. Bakambu","pos":"CDM","age":26,"ovr":79,"a":[78,70,78,82,80,82],"real":true},{"name":"S. Moutoussamy","pos":"CM","age":29,"ovr":79,"a":[78,72,80,82,76,80],"real":true},{"name":"S. Asante","pos":"CAM","age":21,"ovr":70,"a":[66,72,69,76,54,60],"real":false},{"name":"K. Traoré","pos":"CDM","age":24,"ovr":69,"a":[66,62,66,66,75,70],"real":false},{"name":"B. Diallo","pos":"CM","age":30,"ovr":67,"a":[65,61,70,69,65,66],"real":false},{"name":"Y. Wissa","pos":"ST","age":29,"ovr":82,"a":[86,82,76,84,45,80],"real":true},{"name":"E. Mayele","pos":"ST","age":32,"ovr":81,"a":[86,82,72,80,40,84],"real":true},{"name":"M. Elia","pos":"RW","age":29,"ovr":80,"a":[88,74,78,84,48,74],"real":true},{"name":"C. Bakambu","pos":"ST","age":34,"ovr":79,"a":[80,82,72,78,40,82],"real":true},{"name":"M. Cissé","pos":"LW","age":25,"ovr":74,"a":[81,69,69,80,47,64],"real":false}]},"UZB":{"code":"UZB","name":"Uzbekistan","flag":"🇺🇿","group":"K","ovr":77,"base":73,"squad":[{"name":"U. Yusupov","pos":"GK","age":26,"ovr":78,"a":[78,77,76,79,55,78],"real":true},{"name":"J. Bobomurodov","pos":"GK","age":25,"ovr":68,"a":[70,67,61,69,46,67],"real":false},{"name":"D. Toshmatov","pos":"GK","age":23,"ovr":67,"a":[66,70,66,66,45,70],"real":false},{"name":"A. Khusanov","pos":"CB","age":22,"ovr":82,"a":[88,45,74,74,84,82],"real":true},{"name":"R. Ashurmatov","pos":"CB","age":29,"ovr":78,"a":[80,45,72,72,79,82],"real":true},{"name":"A. Khoshimov","pos":"RB","age":26,"ovr":77,"a":[82,52,72,76,77,78],"real":true},{"name":"O. Zoteev","pos":"LB","age":30,"ovr":77,"a":[82,52,72,76,77,78],"real":true},{"name":"U. Eshmuradov","pos":"LB","age":25,"ovr":76,"a":[82,52,72,76,76,78],"real":true},{"name":"D. Nazarov","pos":"CB","age":31,"ovr":68,"a":[59,33,57,61,76,64],"real":false},{"name":"A. Tursunov","pos":"RB","age":19,"ovr":67,"a":[72,46,63,71,68,61],"real":false},{"name":"S. Mirzaev","pos":"CB","age":33,"ovr":66,"a":[59,32,53,54,70,69],"real":false},{"name":"A. Fayzullaev","pos":"CAM","age":22,"ovr":81,"a":[82,76,80,85,50,72],"real":true},{"name":"J. Iskanderov","pos":"CM","age":30,"ovr":79,"a":[78,72,82,84,76,78],"real":true},{"name":"K. Erkinov","pos":"CM","age":27,"ovr":78,"a":[80,72,80,82,74,78],"real":true},{"name":"O. Hoshimov","pos":"CDM","age":27,"ovr":77,"a":[78,70,78,80,78,80],"real":true},{"name":"S. Aliev","pos":"CAM","age":20,"ovr":69,"a":[66,73,64,77,48,55],"real":false},{"name":"D. Abdullaev","pos":"CDM","age":32,"ovr":67,"a":[55,53,68,60,74,67],"real":false},{"name":"B. Juraev","pos":"CM","age":19,"ovr":67,"a":[58,57,75,70,65,63],"real":false},{"name":"E. Shomurodov","pos":"ST","age":30,"ovr":80,"a":[82,82,72,80,40,84],"real":true},{"name":"J. Masharipov","pos":"LW","age":32,"ovr":79,"a":[84,78,80,84,45,72],"real":true},{"name":"S. Urunov","pos":"RW","age":28,"ovr":78,"a":[86,74,76,82,48,72],"real":true},{"name":"I. Tukhtakhujaev","pos":"ST","age":26,"ovr":77,"a":[82,78,72,78,42,82],"real":true},{"name":"B. Kholmatov","pos":"ST","age":25,"ovr":71,"a":[69,77,64,74,39,66],"real":false}]},"COL":{"code":"COL","name":"Colombia","flag":"🇨🇴","group":"K","ovr":81,"base":81,"squad":[{"name":"C. Vargas","pos":"GK","age":26,"ovr":80,"a":[80,79,78,81,55,80],"real":true},{"name":"G. Silva","pos":"GK","age":30,"ovr":76,"a":[78,80,74,75,45,73],"real":false},{"name":"A. Ortiz","pos":"GK","age":31,"ovr":73,"a":[76,68,75,75,56,71],"real":false},{"name":"D. Sánchez","pos":"CB","age":30,"ovr":81,"a":[80,45,72,70,82,84],"real":true},{"name":"J. Lucumí","pos":"CB","age":27,"ovr":81,"a":[82,45,72,72,82,82],"real":true},{"name":"D. Muñoz","pos":"RB","age":29,"ovr":81,"a":[86,58,74,78,80,82],"real":true},{"name":"J. Mojica","pos":"LB","age":33,"ovr":79,"a":[82,52,72,76,79,78],"real":true},{"name":"N. Martínez","pos":"CB","age":30,"ovr":78,"a":[71,44,68,61,84,81],"real":false},{"name":"F. López","pos":"CB","age":29,"ovr":76,"a":[66,41,60,61,79,83],"real":false},{"name":"S. Sánchez","pos":"RB","age":28,"ovr":73,"a":[75,53,70,71,76,74],"real":false},{"name":"G. Vargas","pos":"LB","age":28,"ovr":71,"a":[79,51,70,72,71,64],"real":false},{"name":"J. Rodríguez","pos":"CAM","age":34,"ovr":84,"a":[70,82,88,85,58,70],"real":true},{"name":"R. Ríos","pos":"CM","age":26,"ovr":82,"a":[78,74,82,84,78,82],"real":true},{"name":"J. Lerma","pos":"CDM","age":31,"ovr":80,"a":[76,70,78,80,82,82],"real":true},{"name":"F. Sánchez","pos":"CDM","age":28,"ovr":78,"a":[74,70,74,77,84,75],"real":false},{"name":"L. Fernández","pos":"CAM","age":32,"ovr":78,"a":[78,81,77,82,62,69],"real":false},{"name":"J. Núñez","pos":"CM","age":23,"ovr":76,"a":[77,74,76,81,72,73],"real":false},{"name":"G. Castro","pos":"CM","age":28,"ovr":75,"a":[68,72,78,77,68,78],"real":false},{"name":"L. Díaz","pos":"LW","age":29,"ovr":86,"a":[91,82,80,88,50,80],"real":true},{"name":"L. Sinisterra","pos":"RW","age":26,"ovr":81,"a":[90,76,76,85,45,74],"real":true},{"name":"J. Córdoba","pos":"ST","age":27,"ovr":81,"a":[84,82,70,80,42,84],"real":true},{"name":"J. Arias","pos":"RW","age":27,"ovr":80,"a":[86,76,78,84,50,72],"real":true},{"name":"L. Muriel","pos":"ST","age":34,"ovr":79,"a":[80,82,76,80,40,80],"real":true},{"name":"D. Valoyes","pos":"LW","age":28,"ovr":78,"a":[86,74,72,82,45,74],"real":true}]},"ENG":{"code":"ENG","name":"England","flag":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","group":"L","ovr":85,"base":85,"squad":[{"name":"J. Pickford","pos":"GK","age":32,"ovr":85,"a":[84,83,82,85,60,84],"real":true},{"name":"O. Meyer","pos":"GK","age":24,"ovr":81,"a":[84,76,83,81,52,79],"real":false},{"name":"J. Wagner","pos":"GK","age":21,"ovr":78,"a":[77,80,77,79,55,79],"real":false},{"name":"T. Alexander-Arnold","pos":"RB","age":27,"ovr":85,"a":[82,78,90,84,74,76],"real":true},{"name":"J. Stones","pos":"CB","age":31,"ovr":84,"a":[78,48,80,78,85,80],"real":true},{"name":"M. Guéhi","pos":"CB","age":25,"ovr":83,"a":[82,42,72,72,84,82],"real":true},{"name":"L. Shaw","pos":"LB","age":30,"ovr":82,"a":[80,55,80,78,82,80],"real":true},{"name":"H. Meyer","pos":"CB","age":31,"ovr":82,"a":[73,52,69,71,86,86],"real":false},{"name":"J. Schmidt","pos":"CB","age":21,"ovr":78,"a":[68,49,67,65,85,79],"real":false},{"name":"T. Muller","pos":"RB","age":24,"ovr":78,"a":[80,63,74,80,82,75],"real":false},{"name":"L. Klein","pos":"LB","age":25,"ovr":78,"a":[83,59,72,78,80,79],"real":false},{"name":"J. Bellingham","pos":"CAM","age":22,"ovr":89,"a":[82,86,86,88,78,86],"real":true},{"name":"D. Rice","pos":"CDM","age":27,"ovr":87,"a":[80,76,84,82,86,88],"real":true},{"name":"P. Foden","pos":"CAM","age":25,"ovr":87,"a":[84,84,86,90,60,70],"real":true},{"name":"C. Palmer","pos":"CAM","age":23,"ovr":85,"a":[80,85,85,86,58,74],"real":true},{"name":"J. Fischer","pos":"CDM","age":31,"ovr":83,"a":[81,73,87,76,87,84],"real":false},{"name":"M. Meyer","pos":"CM","age":28,"ovr":78,"a":[75,74,84,78,71,78],"real":false},{"name":"N. Martin","pos":"CM","age":23,"ovr":77,"a":[73,72,80,80,73,76],"real":false},{"name":"H. Kane","pos":"ST","age":32,"ovr":90,"a":[70,92,84,82,47,84],"real":true},{"name":"B. Saka","pos":"RW","age":24,"ovr":87,"a":[88,83,84,88,60,78],"real":true},{"name":"M. Rashford","pos":"LW","age":28,"ovr":84,"a":[90,82,78,86,45,80],"real":true},{"name":"O. Watkins","pos":"ST","age":30,"ovr":83,"a":[88,82,74,80,45,82],"real":true},{"name":"A. Gordon","pos":"LW","age":25,"ovr":82,"a":[90,78,76,84,50,76],"real":true}]},"CRO":{"code":"CRO","name":"Croatia","flag":"🇭🇷","group":"L","ovr":81,"base":81,"squad":[{"name":"D. Livaković","pos":"GK","age":31,"ovr":83,"a":[82,82,80,84,56,82],"real":true},{"name":"M. Knežević","pos":"GK","age":20,"ovr":77,"a":[75,79,77,79,52,75],"real":false},{"name":"R. Marić","pos":"GK","age":22,"ovr":75,"a":[77,72,68,79,51,73],"real":false},{"name":"J. Gvardiol","pos":"CB","age":24,"ovr":85,"a":[86,55,76,78,85,85],"real":true},{"name":"F. Modrić","pos":"CB","age":26,"ovr":81,"a":[68,50,69,63,87,85],"real":false},{"name":"J. Šutalo","pos":"CB","age":25,"ovr":80,"a":[78,42,74,72,81,82],"real":true},{"name":"J. Stanišić","pos":"RB","age":26,"ovr":80,"a":[82,55,74,80,80,80],"real":true},{"name":"M. Matić","pos":"CB","age":23,"ovr":76,"a":[68,48,66,65,80,80],"real":false},{"name":"J. Marić","pos":"LB","age":30,"ovr":74,"a":[79,56,74,75,75,69],"real":false},{"name":"S. Petrović","pos":"RB","age":32,"ovr":72,"a":[77,56,72,76,71,70],"real":false},{"name":"F. Horvat","pos":"LB","age":27,"ovr":72,"a":[77,58,68,77,69,74],"real":false},{"name":"L. Modrić","pos":"CM","age":40,"ovr":83,"a":[70,78,88,86,72,68],"real":true},{"name":"M. Kovačić","pos":"CM","age":31,"ovr":83,"a":[76,76,85,86,78,80],"real":true},{"name":"M. Brozović","pos":"CDM","age":33,"ovr":82,"a":[72,76,84,82,80,80],"real":true},{"name":"L. Sučić","pos":"CM","age":23,"ovr":81,"a":[78,76,82,84,74,78],"real":true},{"name":"A. Kramarić","pos":"CAM","age":34,"ovr":81,"a":[76,82,82,84,58,72],"real":true},{"name":"M. Pašalić","pos":"CAM","age":31,"ovr":80,"a":[76,78,80,82,62,78],"real":true},{"name":"F. Baturina","pos":"CM","age":22,"ovr":79,"a":[78,72,80,82,70,74],"real":true},{"name":"A. Šarić","pos":"ST","age":33,"ovr":82,"a":[82,87,70,80,50,84],"real":false},{"name":"M. Horvat","pos":"RW","age":28,"ovr":82,"a":[87,79,82,86,52,66],"real":false},{"name":"A. Budimir","pos":"ST","age":34,"ovr":80,"a":[76,82,70,76,45,84],"real":true},{"name":"I. Perišić","pos":"LW","age":36,"ovr":80,"a":[80,80,80,84,55,78],"real":true},{"name":"M. Pjaca","pos":"LW","age":30,"ovr":78,"a":[84,74,72,82,45,72],"real":true}]},"GHA":{"code":"GHA","name":"Ghana","flag":"🇬🇭","group":"L","ovr":80,"base":76,"squad":[{"name":"L. Ati-Zigi","pos":"GK","age":29,"ovr":80,"a":[80,79,76,81,55,78],"real":true},{"name":"C. Sarr","pos":"GK","age":26,"ovr":72,"a":[70,75,70,73,51,73],"real":false},{"name":"C. Yeboah","pos":"GK","age":25,"ovr":68,"a":[69,71,65,65,48,67],"real":false},{"name":"M. Salisu","pos":"CB","age":26,"ovr":81,"a":[84,45,72,72,82,84],"real":true},{"name":"A. Seidu","pos":"RB","age":25,"ovr":80,"a":[86,52,74,78,80,82],"real":true},{"name":"A. Lamptey","pos":"RB","age":25,"ovr":80,"a":[90,55,74,78,80,78],"real":true},{"name":"A. Baidoo","pos":"CB","age":24,"ovr":79,"a":[82,45,72,72,80,82],"real":true},{"name":"G. Mensah","pos":"LB","age":30,"ovr":79,"a":[84,52,74,78,79,78],"real":true},{"name":"C. Fall","pos":"CB","age":29,"ovr":69,"a":[58,36,61,54,73,73],"real":false},{"name":"K. Sarr","pos":"LB","age":22,"ovr":69,"a":[76,51,63,70,71,71],"real":false},{"name":"E. Boateng","pos":"CB","age":32,"ovr":68,"a":[59,38,59,51,72,72],"real":false},{"name":"M. Kudus","pos":"CAM","age":25,"ovr":84,"a":[88,80,80,88,55,80],"real":true},{"name":"T. Partey","pos":"CDM","age":32,"ovr":83,"a":[78,78,82,82,84,86],"real":true},{"name":"E. Ashimeru","pos":"CM","age":28,"ovr":80,"a":[80,72,82,84,76,80],"real":true},{"name":"J. Ayew","pos":"CAM","age":36,"ovr":79,"a":[78,80,80,82,55,74],"real":true},{"name":"B. Yeboah","pos":"CDM","age":25,"ovr":74,"a":[69,66,75,73,75,77],"real":false},{"name":"S. Cissé","pos":"CM","age":32,"ovr":71,"a":[76,64,76,72,67,68],"real":false},{"name":"K. Boateng","pos":"CM","age":25,"ovr":71,"a":[71,63,74,73,68,70],"real":false},{"name":"I. Williams","pos":"RW","age":31,"ovr":81,"a":[90,78,78,85,50,76],"real":true},{"name":"A. Semenyo","pos":"ST","age":26,"ovr":81,"a":[88,82,76,84,45,82],"real":true},{"name":"K. Fatawu","pos":"RW","age":21,"ovr":80,"a":[92,76,76,86,45,76],"real":true},{"name":"E. Nuamah","pos":"LW","age":21,"ovr":80,"a":[90,76,78,85,45,76],"real":true},{"name":"S. Mensah","pos":"ST","age":19,"ovr":73,"a":[73,76,66,74,36,76],"real":false}]},"PAN":{"code":"PAN","name":"Panama","flag":"🇵🇦","group":"L","ovr":77,"base":73,"squad":[{"name":"O. Mosquera","pos":"GK","age":26,"ovr":79,"a":[79,78,76,80,55,78],"real":true},{"name":"C. Christie","pos":"GK","age":24,"ovr":70,"a":[68,71,66,72,40,69],"real":false},{"name":"L. Carrasquilla","pos":"GK","age":25,"ovr":69,"a":[68,71,62,71,41,68],"real":false},{"name":"M. Murillo","pos":"RB","age":25,"ovr":80,"a":[88,55,76,80,80,80],"real":true},{"name":"F. Escobar","pos":"CB","age":35,"ovr":78,"a":[78,45,72,68,79,82],"real":true},{"name":"A. Davis","pos":"CB","age":28,"ovr":78,"a":[82,45,74,74,79,82],"real":true},{"name":"E. Bárcenas","pos":"LB","age":31,"ovr":78,"a":[82,55,76,80,78,76],"real":true},{"name":"H. Yanis","pos":"LB","age":29,"ovr":77,"a":[82,52,72,76,77,78],"real":true},{"name":"H. Andrade","pos":"CB","age":33,"ovr":68,"a":[58,41,52,51,73,74],"real":false},{"name":"L. Murillo","pos":"CB","age":25,"ovr":67,"a":[58,35,50,54,75,68],"real":false},{"name":"E. Ovalle","pos":"RB","age":31,"ovr":65,"a":[70,47,67,67,63,64],"real":false},{"name":"A. Carrasquilla","pos":"CM","age":26,"ovr":79,"a":[78,72,82,84,76,78],"real":true},{"name":"C. Martínez","pos":"CDM","age":30,"ovr":78,"a":[78,70,78,80,78,80],"real":true},{"name":"A. Andrade","pos":"CM","age":25,"ovr":78,"a":[80,72,80,82,74,78],"real":true},{"name":"A. Murillo","pos":"CAM","age":30,"ovr":70,"a":[69,70,75,73,49,58],"real":false},{"name":"I. Murillo","pos":"CAM","age":25,"ovr":69,"a":[75,68,66,75,54,61],"real":false},{"name":"G. Martínez","pos":"CDM","age":33,"ovr":68,"a":[64,60,65,63,71,74],"real":false},{"name":"M. Bárcenas","pos":"CM","age":31,"ovr":67,"a":[67,61,72,66,64,64],"real":false},{"name":"J. Fajardo","pos":"ST","age":27,"ovr":79,"a":[84,80,76,82,42,82],"real":true},{"name":"I. Jiménez","pos":"ST","age":25,"ovr":78,"a":[84,80,72,80,40,82],"real":true},{"name":"J. Quintero","pos":"RW","age":27,"ovr":78,"a":[86,74,76,82,48,74],"real":true},{"name":"C. Tanner","pos":"RW","age":26,"ovr":78,"a":[86,74,76,82,48,72],"real":true},{"name":"C. Gondola","pos":"LW","age":30,"ovr":77,"a":[84,74,76,82,45,72],"real":true}]}},"groups":{"A":["MEX","KOR","CZE","SA"],"B":["CAN","SUI","BIH","QAT"],"C":["BRA","MAR","SCO","HAI"],"D":["USA","TUR","PAR","AUS"],"E":["GER","ECU","CIV","CUW"],"F":["NED","JPN","SWE","TUN"],"G":["BEL","EGY","IRN","NZL"],"H":["ESP","URU","KSA","CPV"],"I":["FRA","SEN","NOR","IRQ"],"J":["ARG","ALG","AUT","JOR"],"K":["POR","COL","COD","UZB"],"L":["ENG","CRO","GHA","PAN"]},"groupOrder":["A","B","C","D","E","F","G","H","I","J","K","L"]};
+window.WC_DATA = WC_DATA;
+</script>
+
+<div class="topbar">
+  <div class="brand"><span class="g">GAFFER</span><span class="y">'26</span> <small>Road to the Mundial</small></div>
+  <div class="stage-chip" id="stageChip" style="display:none"></div>
+</div>
+
+<div class="wrap">
+
+  <!-- TITLE -->
+  <section class="screen active" id="s-title">
+    <div class="hero">
+      <div class="pitchlines"></div>
+      <div class="kick">FIFA World Cup 2026 · 48 Nations</div>
+      <h1>GAFFER<span class="yr">'26</span></h1>
+      <p class="tag">Pilih negaramu, susun <b>starting XI</b>, atur <b>taktik</b> ala ruang ganti sungguhan, lalu adu di <b>liga</b> — semua lawan semua, juara ditentukan puncak klasemen. <b>Hotseat</b>: gantian di satu layar, isi liga = tim para pemain yang ikut.</p>
+      <div class="row-actions" style="justify-content:center">
+        <button class="btn primary" id="startBtn">Mulai Liga Baru →</button>
+        <button class="btn ghost" id="aboutBtn">Cara Main</button>
+      </div>
+      <div class="credits">1 layar · 2–8 manajer · liga semua lawan semua · 1 trofi</div>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section class="screen" id="s-setup">
+    <div class="steplabel">Langkah 1 dari 2</div>
+    <h2 class="bigq">Berapa manajer yang ikut main?</h2>
+    <div class="count-grid" id="countGrid"></div>
+    <div class="hint">Manajer = pemain yang gantian pegang HP/laptop. Tiap manajer pilih satu negara, dan <b>semua tim itulah yang saling bertanding di liga</b>. (Kalau cuma 1 manajer, ditambah beberapa rival CPU biar tetap ada liga.)</div>
+
+    <div id="namesBlock" style="margin-top:30px;display:none">
+      <div class="steplabel">Langkah 2 dari 2</div>
+      <h2 class="bigq">Nama para manajer</h2>
+      <div id="nameInputs" style="max-width:520px"></div>
+    </div>
+
+    <div class="row-actions">
+      <button class="btn ghost" id="setupBack">← Kembali</button>
+      <button class="btn primary" id="toDraft" disabled>Lanjut ke Pemilihan Tim →</button>
+    </div>
+  </section>
+
+  <!-- DRAFT -->
+  <section class="screen" id="s-draft">
+    <div class="draft-banner">
+      <div style="flex:1">
+        <div class="sub" id="draftSub">Giliran memilih</div>
+        <div class="who" id="draftWho">—</div>
+      </div>
+      <div style="text-align:right">
+        <div class="sub">Tim terpilih</div>
+        <div class="mono" style="font-size:22px;font-weight:700" id="draftCount">0</div>
+      </div>
+    </div>
+    <div class="hint" style="margin-bottom:14px">Ketuk negara untuk memilih. Angka di pojok = rating tim. Tiap manajer pegang satu tim.</div>
+    <div class="groupgrid" id="teamGrid"></div>
+  </section>
+
+  <!-- TACTICS -->
+  <section class="screen" id="s-tactics">
+    <div class="hub-head">
+      <div>
+        <div class="steplabel" id="tacStep">Ruang Taktik</div>
+        <h2 class="bigq" style="margin-bottom:4px"><span id="tacFlag" class="flag"></span> <span id="tacTeam"></span></h2>
+        <div class="desc muted" id="tacManager"></div>
+      </div>
+    </div>
+
+    <div class="xi-meta">
+      <div class="m"><span class="k">Serang</span><span class="v grn" id="mAtt">–</span></div>
+      <div class="m"><span class="k">Tengah</span><span class="v" style="color:var(--cyan)" id="mMid">–</span></div>
+      <div class="m"><span class="k">Bertahan</span><span class="v gold" id="mDef">–</span></div>
+      <div class="m"><span class="k">Overall XI</span><span class="v" id="mOvr">–</span></div>
+    </div>
+
+    <div class="tac-grid">
+      <div class="panel">
+        <div class="section-h">Formasi & Starting XI</div>
+        <div class="form-row" id="formRow"></div>
+        <div class="pitch" id="pitch"><div class="markings">
+          <div class="mk pmid"></div><div class="mk pcirc"></div><div class="mk pboxT"></div><div class="mk pboxB"></div>
+        </div></div>
+        <div class="hint">Ketuk pemain di lapangan lalu ketuk pemain cadangan untuk menukar posisi.</div>
+      </div>
+
+      <div>
+        <div class="panel" style="margin-bottom:16px">
+          <div class="section-h">Instruksi Tim</div>
+          <div class="tac-sliders" id="tacSliders"></div>
+        </div>
+        <div class="panel">
+          <div class="section-h">Bangku Cadangan <span class="muted" style="font-weight:500;letter-spacing:0;text-transform:none;font-size:11px">— ketuk untuk masukkan XI</span></div>
+          <div class="bench-list" id="benchList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row-actions">
+      <button class="btn ghost" id="autoPick">Pilih Otomatis</button>
+      <button class="btn primary" id="tacDone">Simpan & Lanjut →</button>
+    </div>
+  </section>
+
+  <!-- HUB -->
+  <section class="screen" id="s-hub">
+    <div class="hub-head">
+      <div>
+        <h2 id="hubTitle">Fase Grup</h2>
+        <div class="desc" id="hubDesc">—</div>
+      </div>
+      <button class="btn primary" id="hubContinue">Lanjut →</button>
+    </div>
+    <div id="nextWrap"></div>
+    <div class="tabbar" id="hubTabs">
+      <button data-tab="groups" class="sel">Klasemen</button>
+      <button data-tab="fixtures">Jadwal & Hasil</button>
+      <button data-tab="bracket" id="bracketTab" style="display:none">Bagan</button>
+      <button data-tab="myteam">Tim Saya</button>
+    </div>
+    <div class="tabpane active" id="tab-groups"></div>
+    <div class="tabpane" id="tab-fixtures"></div>
+    <div class="tabpane" id="tab-bracket"></div>
+    <div class="tabpane" id="tab-myteam"></div>
+  </section>
+
+  <!-- MATCH -->
+  <section class="screen" id="s-match">
+    <div class="steplabel" id="matchStage">—</div>
+    <div class="scoreboard" id="scoreboard"></div>
+    <div id="matchBody"></div>
+  </section>
+
+  <!-- CHAMPION -->
+  <section class="screen" id="s-champ">
+    <div class="champ" id="champBox"></div>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* =========================================================================
+   GAFFER '26 — engine + UI.  Data is in window.WC_DATA.
+   ========================================================================= */
+const DATA = window.WC_DATA;
+const T = DATA.teams, GROUPS = DATA.groups, GORDER = DATA.groupOrder;
+const $ = s=>document.querySelector(s);
+const $$ = s=>[...document.querySelectorAll(s)];
+const rint=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const rnd=()=>Math.random();
+const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+// Realistic goal/shot minute distribution, calibrated to real football data
+// (FIFA/UEFA & league studies): scoring rises through the match, a bump just
+// before half-time, the biggest surge in the final 15 min + stoppage spikes.
+// Stoppage is encoded as 45.x (= 45+x) and 90.x (= 90+x) for correct ordering.
+const MINUTE_BUCKETS=[
+  {w:12.0, lo:1,  hi:15},
+  {w:13.5, lo:16, hi:30},
+  {w:13.0, lo:31, hi:44},
+  {w:4.0,  st:45},            // first-half stoppage (45+1..45+5)
+  {w:15.0, lo:46, hi:60},
+  {w:17.5, lo:61, hi:75},
+  {w:10.0, lo:76, hi:85},
+  {w:7.5,  lo:86, hi:90},
+  {w:7.5,  st:90}             // second-half stoppage (90+1..90+7) — the late spike
+];
+const MINUTE_WTOTAL=MINUTE_BUCKETS.reduce((s,b)=>s+b.w,0);
+function goalMinute(){
+  let r=rnd()*MINUTE_WTOTAL;
+  for(const b of MINUTE_BUCKETS){
+    if((r-=b.w)<=0){
+      if(b.st===45) return 45 + rint(1,5)/10;
+      if(b.st===90) return 90 + rint(1,7)/10;
+      return rint(b.lo,b.hi);
+    }
+  }
+  return rint(80,90);
+}
+function fmtMin(m){
+  if(m>45 && m<46) return '45+'+Math.round((m-45)*10);
+  if(m>90 && m<91) return '90+'+Math.round((m-90)*10);
+  if(m>90) return '90+'+Math.round(m-90);
+  return ''+Math.round(m);
+}
+
+function ratingClass(v){return v>=90?'r90':v>=82?'r82':v>=75?'r75':v>=68?'r68':'r0';}
+
+/* ---------------- Formations ------------------------------------------- */
+// each slot: {pos, x, y, acc:[accepted positions]}
+const ACC={
+ GK:['GK'], CB:['CB'], RB:['RB','CB','RWB'], LB:['LB','CB','LWB'],
+ CDM:['CDM','CM'], CM:['CM','CDM','CAM'], CAM:['CAM','CM'],
+ RM:['RM','RW','CM'], LM:['LM','LW','CM'], RW:['RW','RM','LW','ST'], LW:['LW','LM','RW','ST'], ST:['ST','CAM','RW','LW']
+};
+function S(pos,x,y){return{pos,x,y,acc:ACC[pos]};}
+const FORMATIONS={
+ "4-3-3":[S('GK',50,7),S('RB',83,27),S('CB',62,21),S('CB',38,21),S('LB',17,27),S('CDM',50,44),S('CM',71,52),S('CM',29,52),S('RW',80,79),S('ST',50,85),S('LW',20,79)],
+ "4-2-3-1":[S('GK',50,7),S('RB',83,27),S('CB',62,21),S('CB',38,21),S('LB',17,27),S('CDM',62,42),S('CDM',38,42),S('RW',80,68),S('CAM',50,62),S('LW',20,68),S('ST',50,86)],
+ "4-4-2":[S('GK',50,7),S('RB',84,29),S('CB',60,23),S('CB',40,23),S('LB',16,29),S('RM',82,56),S('CM',60,50),S('CM',40,50),S('LM',18,56),S('ST',38,84),S('ST',62,84)],
+ "3-5-2":[S('GK',50,7),S('CB',30,22),S('CB',50,19),S('CB',70,22),S('RM',88,53),S('CM',65,50),S('CDM',50,40),S('CM',35,50),S('LM',12,53),S('ST',40,84),S('ST',60,84)],
+ "3-4-3":[S('GK',50,7),S('CB',30,22),S('CB',50,19),S('CB',70,22),S('RM',84,50),S('CM',60,47),S('CM',40,47),S('LM',16,50),S('RW',78,80),S('ST',50,86),S('LW',22,80)],
+ "5-3-2":[S('GK',50,7),S('LB',12,33),S('CB',32,22),S('CB',50,19),S('CB',68,22),S('RB',88,33),S('CM',32,52),S('CDM',50,46),S('CM',68,52),S('ST',40,84),S('ST',60,84)]
+};
+const FORM_KEYS=Object.keys(FORMATIONS);
+
+/* ---------------- Squad selection -------------------------------------- */
+function bucketOf(pos){return ({GK:'GK',CB:'DEF',RB:'DEF',LB:'DEF',RWB:'DEF',LWB:'DEF',CDM:'MID',CM:'MID',CAM:'MID',RM:'MID',LM:'MID',RW:'FWD',LW:'FWD',ST:'FWD'})[pos]||'MID';}
+
+// auto pick XI for a team given formation. returns {xi:[squadIdx per slot], bench:[idx...]}
+function autoPick(code,formation){
+  const squad=T[code].squad, slots=FORMATIONS[formation];
+  const used=new Set(); const xi=[];
+  // score how well a player fits a slot
+  function fit(p,slot){
+    let s=p.ovr;
+    if(p.pos===slot.pos) s+=14;
+    else if(slot.acc.includes(p.pos)) s+=6;
+    else if(bucketOf(p.pos)===bucketOf(slot.pos)) s+=0;
+    else s-=22;
+    return s;
+  }
+  slots.forEach(slot=>{
+    let best=-1,bi=-1;
+    squad.forEach((p,i)=>{ if(used.has(i))return; const f=fit(p,slot); if(f>best){best=f;bi=i;} });
+    used.add(bi); xi.push(bi);
+  });
+  const bench=squad.map((_,i)=>i).filter(i=>!used.has(i));
+  // order bench by GK,DEF,MID,FWD then ovr
+  const ob={GK:0,DEF:1,MID:2,FWD:3};
+  bench.sort((a,b)=>ob[bucketOf(squad[a].pos)]-ob[bucketOf(squad[b].pos)]||squad[b].ovr-squad[a].ovr);
+  return {xi,bench};
+}
+
+function defaultTactics(code){
+  return {attack:'balanced', defend:'mid', mentality:3, tempo:2};
+}
+// AI picks a sensible strategy vs a specific opponent (favourite presses & keeps ball,
+// underdog sits deep & counters) with a little randomness.
+function aiTactics(code,oppCode){
+  const diff=T[code].base - (oppCode?T[oppCode].base:T[code].base);
+  let attack,defend,mentality,tempo=2;
+  if(diff<=-6){            // clear underdog
+    mentality=2; defend=pick(['low','low','mid']); attack=pick(['counter','counter','direct']);
+  } else if(diff>=6){      // clear favourite
+    mentality=4; defend=pick(['press','mid','press']); attack=pick(['possession','wing','possession']);
+  } else {                 // even matchup
+    mentality=3; defend=pick(['mid','press','low']); attack=pick(['balanced','possession','counter','wing']);
+  }
+  return {attack,defend,mentality,tempo};
+}
+// set AI tactics for a team (only if CPU-controlled) ahead of a specific match
+function setAITactics(code,oppCode){
+  if(G.controller[code]>=0) return; // human-controlled, leave their choice
+  G.setups[code].tactics=aiTactics(code,oppCode);
+}
+
+/* ---------------- Unit strength from XI -------------------------------- */
+function attackRating(p,role){
+  const[PAC,SHO,PAS,DRI,DEF,PHY]=p.a;
+  if(['ST','RW','LW','CAM'].includes(role)) return 0.42*SHO+0.30*DRI+0.16*PAC+0.12*PAS;
+  if(['CM','RM','LM'].includes(role)) return 0.32*PAS+0.30*DRI+0.20*SHO+0.18*PAC;
+  if(['RB','LB'].includes(role)) return 0.40*PAC+0.30*DRI+0.30*PAS;
+  return p.ovr;
+}
+function midRating(p,role){
+  const[PAC,SHO,PAS,DRI,DEF,PHY]=p.a;
+  if(['CM','CDM','CAM','RM','LM'].includes(role)) return 0.40*PAS+0.26*DRI+0.18*DEF+0.16*PHY;
+  if(['RW','LW'].includes(role)) return 0.40*PAS+0.40*DRI+0.20*PAC;
+  if(['RB','LB'].includes(role)) return 0.45*PAS+0.30*PAC+0.25*DEF;
+  return p.ovr*0.92;
+}
+function defRating(p,role){
+  const[PAC,SHO,PAS,DRI,DEF,PHY]=p.a;
+  if(['CB'].includes(role)) return 0.55*DEF+0.30*PHY+0.15*PAC;
+  if(['RB','LB','CDM'].includes(role)) return 0.50*DEF+0.28*PHY+0.22*PAC;
+  if(['CM','RM','LM'].includes(role)) return 0.55*DEF+0.30*PHY+0.15*PAC;
+  return 0.6*DEF+0.4*PHY;
+}
+const W_ATT={ST:1.0,RW:.85,LW:.85,CAM:.8,RM:.5,LM:.5,CM:.45,CDM:.2,RB:.28,LB:.28,CB:.05,GK:0};
+const W_MID={CM:1.0,CDM:.92,CAM:.82,RM:.72,LM:.72,RW:.45,LW:.45,RB:.42,LB:.42,ST:.22,CB:.2,GK:0};
+const W_DEF={CB:1.0,RB:.82,LB:.82,CDM:.86,CM:.42,RM:.32,LM:.32,CAM:.16,RW:.16,LW:.16,ST:.05,GK:0};
+
+function unitStrength(code,setup){
+  const squad=T[code].squad, slots=FORMATIONS[setup.formation];
+  let aN=0,aD=0,mN=0,mD=0,dN=0,dD=0,gk=70;
+  let pacN=0,phyN=0,paD=0,techN=0,techD=0;
+  setup.xi.forEach((idx,si)=>{
+    const p=squad[idx]; const role=slots[si].pos;
+    if(role==='GK'){gk=p.ovr; return;}
+    const[PAC,SHO,PAS,DRI,DEF,PHY]=p.a;
+    const wa=W_ATT[role]||.2, wm=W_MID[role]||.2, wd=W_DEF[role]||.2;
+    aN+=wa*attackRating(p,role); aD+=wa;
+    mN+=wm*midRating(p,role); mD+=wm;
+    dN+=wd*defRating(p,role); dD+=wd;
+    pacN+=wa*PAC; phyN+=wa*PHY; paD+=wa;
+    techN+=wm*((PAS+DRI)/2); techD+=wm;
+  });
+  return {ATT:aN/Math.max(aD,.1), MID:mN/Math.max(mD,.1), DEF:dN/Math.max(dD,.1), GK:gk,
+          pac:pacN/Math.max(paD,.1), phy:phyN/Math.max(paD,.1), tech:techN/Math.max(techD,.1)};
+}
+
+/* ---------------- Match simulation ------------------------------------- */
+// returns {ga,gb,events,stats, pens?}
+function simulate(codeA,codeB,setupA,setupB,opts={}){
+  const knockout=!!opts.knockout;
+  const A=unitStrength(codeA,setupA), B=unitStrength(codeB,setupB);
+  const tA=setupA.tactics, tB=setupB.tactics;
+
+  // ---------- TACTICS: strategy-driven, realistic matchups ----------
+  // attack: balanced|possession|counter|direct|wing    defend: press|mid|low|trap
+  // MATCH[attack][defend] = multiplier on the ATTACKER's xG vs that block.
+  // Counter/direct punish press & high line; wing cracks a low block; possession
+  // struggles vs the press (turnovers) and a bit vs a deep block.
+  const MATCH={
+    balanced:   {press:1.00, mid:1.00, low:0.82, trap:1.00},
+    possession: {press:0.86, mid:1.02, low:0.86, trap:1.00},
+    counter:    {press:1.28, mid:1.02, low:0.66, trap:1.32},
+    direct:     {press:1.18, mid:1.00, low:0.80, trap:1.16},
+    wing:       {press:0.98, mid:1.05, low:1.05, trap:0.98}
+  };
+  const POSS_STYLE={possession:1.25, balanced:1.0, wing:1.0, direct:0.85, counter:0.70};
+  // does the squad suit the chosen attack? (counter->pace, direct->physique,
+  // possession->technique, wing->pace+technique on the flanks)
+  function fit(att,U){
+    if(att==='counter')    return 1+clamp((U.pac-75)/100,-0.12,0.16);
+    if(att==='direct')     return 1+clamp((U.phy-75)/110,-0.10,0.13);
+    if(att==='possession') return 1+clamp((U.tech-75)/110,-0.10,0.13);
+    if(att==='wing')       return 1+clamp((U.pac-75)/130+(U.tech-75)/220,-0.10,0.12);
+    return 1;
+  }
+  // possession share (counter cedes the ball, possession hogs it; a low block invites pressure)
+  function pull(t,U,opp){
+    let p=U.MID*POSS_STYLE[t.attack]*(1+(t.mentality-3)*0.02+(t.tempo-2)*0.02);
+    if(opp.defend==='low') p*=1.12; else if(opp.defend==='press') p*=0.95;
+    return Math.max(p,1);
+  }
+  let pullA=Math.pow(pull(tA,A,tB),1.25), pullB=Math.pow(pull(tB,B,tA),1.25);
+  let possA=clamp(pullA/(pullA+pullB),0.28,0.72);
+  // a low block commits few forward (-10% open play) UNLESS you're set up to
+  // counter, in which case the deep block is your launchpad (penalty waived);
+  // a high press wins the ball high (+4% transition value).
+  const selfAtk=t=> (t.defend==='low' && t.attack==='counter') ? 1.0
+                  : t.defend==='low' ? 0.90
+                  : t.defend==='press' ? 1.04 : 1.0;
+  const attMod=t=>1+(t.mentality-3)*0.05;
+  const volMent=t=>1+(t.mentality-3)*0.05;
+  function xgFor(att,defe,tAtt,tDef,poss){
+    const pow=att.ATT*attMod(tAtt)*fit(tAtt.attack,att)*selfAtk(tAtt);
+    const res=(0.60*defe.DEF+0.40*defe.GK)*(1-(tDef.mentality-3)*0.05);
+    let base=1.42+(pow-res)*0.065;
+    // possession -> volume, but a deep block makes the ball sterile (much, lower chances)
+    const vBase = tDef.defend==='low'?0.78 : 0.65;
+    const vSlope= tDef.defend==='low'?0.30 : 0.72;
+    base*=(vBase+vSlope*poss);
+    base*=volMent(tAtt);
+    base*=(MATCH[tAtt.attack]&&MATCH[tAtt.attack][tDef.defend])||1;  // tactical matchup
+    return base;
+  }
+  let xgA=xgFor(A,B,tA,tB,possA), xgB=xgFor(B,A,tB,tA,1-possA);
+  if(tA.attack==='counter' && tB.mentality>=4) xgA*=1.10;  // punish a committed opponent
+  if(tB.attack==='counter' && tA.mentality>=4) xgB*=1.10;
+  // park-the-bus + counter: sitting deep lures a committed opponent forward and
+  // hands you acres to break into — the textbook underdog weapon.
+  if(tA.attack==='counter' && tA.defend==='low' && (tB.mentality>=4 || tB.attack==='possession')) xgA*=1.12;
+  if(tB.attack==='counter' && tB.defend==='low' && (tA.mentality>=4 || tA.attack==='possession')) xgB*=1.12;
+  if(tA.defend==='press') xgB*=1.05;   // the pressing side tires late -> opponent benefits
+  if(tB.defend==='press') xgA*=1.05;
+  // team-quality (published rating) gap: the better side creates more & concedes less.
+  // XI ratings alone compress the gap, so the headline rating carries real weight here.
+  const __bd=clamp((T[codeA].base-T[codeB].base),-20,20)*0.016;
+  xgA*=1+__bd; xgB*=1-__bd;
+  xgA=clamp(xgA,0.25,4.0); xgB=clamp(xgB,0.25,4.0);
+
+  // shot volume per style (counter = fewer but clinical; possession = many, lower conversion)
+  const shotRate=t=>t.attack==='counter'?3.9: t.attack==='possession'?5.0: t.attack==='wing'?4.8: 4.6;
+  const rateA=shotRate(tA), rateB=shotRate(tB);
+  const convA=4.6/rateA, convB=4.6/rateB; // keep expected goals consistent
+  const shotsA=clamp(Math.round(xgA*rateA + rint(-1,2)),2,26);
+  const shotsB=clamp(Math.round(xgB*rateB + rint(-1,2)),2,26);
+
+  // pick scorer weighting list per team
+  function attackList(code,setup){
+    const squad=T[code].squad, slots=FORMATIONS[setup.formation], out=[];
+    setup.xi.forEach((idx,si)=>{const role=slots[si].pos; if(role==='GK')return;
+      const w=(W_ATT[role]||.1)+0.05; if(w>0.1) out.push({p:squad[idx],role,w});});
+    return out;
+  }
+  const listA=attackList(codeA,setupA), listB=attackList(codeB,setupB);
+  function chooseScorer(list){
+    let tot=list.reduce((s,o)=>s+o.w,0), r=rnd()*tot;
+    for(const o of list){ r-=o.w; if(r<=0) return o; } return list[list.length-1];
+  }
+  function assistOf(list,scorer){
+    const others=list.filter(o=>o.p!==scorer.p);
+    if(!others.length||rnd()<0.25) return null;
+    return chooseScorer(others);
+  }
+
+  // simulate shots into events
+  const evs=[];
+  let ga=0,gb=0, sotA=0,sotB=0;
+  const gkA=A.GK, gkB=B.GK;
+  function shotEvent(min,side){
+    const isA=side==='A';
+    const list=isA?listA:listB, gkOpp=isA?gkB:gkA, code=isA?codeA:codeB;
+    const sc=chooseScorer(list); const fin=sc.p.a[1]; // SHO
+    const quality=rnd(); const big=quality>0.72;
+    let gp=0.108 + 0.0032*(fin-74) - 0.0027*(gkOpp-78) + (big?0.17:0) + (sc.role==='ST'?0.02:0);
+    gp*= isA?convA:convB;
+    gp=clamp(gp,0.02,0.7);
+    const onT = rnd() < clamp(0.34+0.004*(fin-74)+(big?0.2:0),0.2,0.85);
+    if(isA){ if(onT)sotA++; } else { if(onT)sotB++; }
+    if(rnd()<gp){
+      if(isA)ga++; else gb++;
+      const as=assistOf(list,sc);
+      return {min,type:'goal',side,scorer:sc.p.name,team:code,assist:as?as.p.name:null,gs:`${ga}-${gb}`};
+    } else if(big){
+      const r=rnd();
+      const t= r<0.5? {type:'save',gk:(isA?T[codeB]:T[codeA]).squad[ (isA?setupB:setupA).xi[0] ].name}
+              : r<0.8? {type:'miss'} : {type:'post'};
+      return {min,type:'big',side,scorer:sc.p.name,team:code,kind:t.type,gk:t.gk};
+    }
+    return null;
+  }
+  // distribute shot minutes
+  const mins=[];
+  for(let i=0;i<shotsA;i++) mins.push(['A',goalMinute()]);
+  for(let i=0;i<shotsB;i++) mins.push(['B',goalMinute()]);
+  mins.sort((a,b)=>a[1]-b[1]);
+  mins.forEach(([side,min])=>{ const e=shotEvent(min,side); if(e)evs.push(e); });
+
+  // cards
+  function cardEvents(side){
+    const code=side==='A'?codeA:codeB, t=side==='A'?tA:tB, setup=side==='A'?setupA:setupB;
+    const pressLvl = t.defend==='press'?3 : t.defend==='trap'?2.6 : t.defend==='low'?1.4 : 2;
+    const aggression=(pressLvl-2)*0.4 + (t.mentality<3?0.3:0)+1;
+    const fouls=clamp(Math.round((9+rint(-2,3))*aggression*0.5+5),5,18);
+    const yc=clamp(Math.round(fouls*0.16+rnd()),0,5);
+    const squad=T[code].squad, defs=setup.xi.map(i=>squad[i]).filter(p=>['CB','CDM','RB','LB','CM'].includes(p.pos));
+    for(let i=0;i<yc;i++){ const p=pick(defs.length?defs:setup.xi.map(i=>squad[i]));
+      evs.push({min:rint(12,90),type:'card',side,player:p.name,team:code,red:false}); }
+    if(rnd()<0.05){ const p=pick(defs.length?defs:setup.xi.map(i=>squad[i]));
+      evs.push({min:rint(35,90),type:'card',side,player:p.name,team:code,red:true}); }
+    return fouls;
+  }
+  const foulsA=cardEvents('A'), foulsB=cardEvents('B');
+
+  evs.sort((a,b)=>a.min-b.min || (a.type==='goal'?-1:1));
+
+  let pens=null;
+  if(knockout && ga===gb){
+    // extra time: small chance of a goal each side
+    const etA=Math.round(xgA*0.9), etB=Math.round(xgB*0.9);
+    let addedEvent=false;
+    for(let k=0;k<etA;k++){ if(rnd()< (xgA/ (xgA+xgB+0.01))*0.16){ const e=shotEvent(rint(91,120),'A'); if(e&&e.type==='goal'){evs.push(e);addedEvent=true;break;} } }
+    if(!addedEvent) for(let k=0;k<etB;k++){ if(rnd()< (xgB/(xgA+xgB+0.01))*0.16){ const e=shotEvent(rint(91,120),'B'); if(e&&e.type==='goal'){evs.push(e);break;} } }
+    evs.sort((a,b)=>a.min-b.min || (a.type==='goal'?-1:1));
+  }
+  if(knockout && ga===gb){
+    pens=shootout(codeA,codeB,setupA,setupB);
+  }
+
+  const stats={
+    possA:Math.round(possA*100), possB:100-Math.round(possA*100),
+    shotsA, shotsB, sotA, sotB, foulsA, foulsB,
+    cornersA:clamp(Math.round(shotsA*0.5+rint(0,3)),0,14), cornersB:clamp(Math.round(shotsB*0.5+rint(0,3)),0,14),
+    xgA:xgA.toFixed(1), xgB:xgB.toFixed(1)
+  };
+  return {ga,gb,events:evs,stats,pens};
+}
+
+function shootout(codeA,codeB,setupA,setupB){
+  function takers(code,setup){
+    const squad=T[code].squad;
+    return setup.xi.map(i=>squad[i]).filter(p=>p.pos!=='GK')
+      .sort((a,b)=> (b.a[1]+b.a[3]) - (a.a[1]+a.a[3])).slice(0,7);
+  }
+  const tA=takers(codeA,setupA), tB=takers(codeB,setupB);
+  const gkA=T[codeA].squad[setupA.xi[0]].ovr, gkB=T[codeB].squad[setupB.xi[0]].ovr;
+  function kick(p,gkO){ const sc=clamp(0.74+0.005*(p.a[1]-74)-0.004*(gkO-78),0.5,0.93); return rnd()<sc; }
+  let sa=0,sb=0; const seq=[];
+  for(let i=0;i<5;i++){
+    const ka=kick(tA[i%tA.length],gkB); if(ka)sa++; seq.push({side:'A',scored:ka,player:tA[i%tA.length].name});
+    if(sa>sb+ (5-i-1) || sb>sa+(5-i-1)) break;
+    const kb=kick(tB[i%tB.length],gkA); if(kb)sb++; seq.push({side:'B',scored:kb,player:tB[i%tB.length].name});
+    if(sa>sb+(5-i-1) || sb>sa+(5-i-1)) break;
+  }
+  let i=5;
+  while(sa===sb){
+    const ka=kick(tA[i%tA.length],gkB); if(ka)sa++; seq.push({side:'A',scored:ka,player:tA[i%tA.length].name});
+    const kb=kick(tB[i%tB.length],gkA); if(kb)sb++; seq.push({side:'B',scored:kb,player:tB[i%tB.length].name});
+    i++; if(i>15)break;
+  }
+  return {sa,sb,winner:sa>sb?'A':'B',seq};
+}
+
+/* ---------------- Commentary -------------------------------------------- */
+const C={
+ kickoff:["Peluit panjang! {A} vs {B} resmi dimulai.","Bola bergulir! Laga {A} kontra {B} dimulai.","Dan kita mulai! {A} menghadapi {B}."],
+ goal:["GOOOL! {scorer} menjebol gawang! {team} memimpin perubahan skor!","GOL! {scorer} dengan penyelesaian dingin untuk {team}!","Masuk! {scorer} bikin stadion meledak — gol untuk {team}!","GOLLL! {scorer} tak terkejar, {team} berpesta!","Bola di dasar gawang! {scorer} mencetak gol untuk {team}!"],
+ goalAssist:["GOL! {assist} memberi umpan matang, {scorer} tinggal menceploskan untuk {team}!","Kombinasi indah! {assist} ke {scorer}, dan {team} mencetak gol!","GOOOL! Assist kelas dunia {assist}, dituntaskan {scorer}!"],
+ save:["Tembakan {scorer} — tapi {gk} menepisnya gemilang!","Peluang emas! {gk} membaca arah bola, sepakan {scorer} digagalkan.","Nyaris! {gk} tampil heroik menahan upaya {scorer}."],
+ miss:["{scorer} melepaskan tembakan… tipis di atas mistar!","Sayang! {scorer} gagal memanfaatkan ruang, bola melebar.","Peluang {scorer} terbuang — harusnya itu gol!"],
+ post:["TIANG! Sepakan {scorer} membentur mistar — sungguh sial!","Bola membentur tiang! {scorer} hanya bisa terdiam."],
+ card:["Kartu kuning untuk {player} — pelanggaran taktis.","{player} masuk buku catatan wasit. Kuning."],
+ red:["KARTU MERAH! {player} diusir keluar lapangan! {team} bermain dengan 10 orang!","Merah langsung untuk {player}! Bencana bagi {team}!"],
+ ht:["Turun minum. Para manajer pasti punya banyak hal untuk dibahas.","Babak pertama usai. Waktunya menata ulang strategi."],
+ ft:["Peluit panjang! Pertandingan selesai.","Dan itu dia — laga berakhir!"]
+};
+function fill(tpl,o){return tpl.replace(/\{(\w+)\}/g,(_,k)=>o[k]??'');}
+
+/* ========================================================================
+   GAME STATE
+   ======================================================================== */
+let G=null;
+function newGame(){
+  G={numHumans:2,managers:[],setups:{},taken:{},controller:{},stage:'league',
+     fixtures:[],results:{},leagueTeams:[],week:0,weeks:0,_tab:'groups',champion:null};
+}
+
+/* ---- screen switching ---- */
+function show(id){
+  $$('.screen').forEach(s=>s.classList.remove('active'));
+  $('#s-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+let toastT=null;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
+
+/* =========================== TITLE ====================================== */
+$('#startBtn').onclick=()=>{ newGame(); renderSetup(); show('setup'); };
+$('#aboutBtn').onclick=()=>toast("Pilih jumlah manajer → tiap orang pilih negara → atur formasi/XI/taktik sebelum tiap laga → main liga semua lawan semua → juara = puncak klasemen!");
+
+/* =========================== SETUP ====================================== */
+function renderSetup(){
+  const cg=$('#countGrid'); cg.innerHTML='';
+  for(let n=1;n<=8;n++){
+    const b=document.createElement('button');
+    b.innerHTML=`${n}<small>${n===1?'Manajer':'Manajer'}</small>`;
+    b.onclick=()=>{ G.numHumans=n; $$('#countGrid button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); renderNameInputs(); };
+    if(G.numHumans===n)b.classList.add('sel');
+    cg.appendChild(b);
+  }
+  $('#namesBlock').style.display='none';
+  $('#toDraft').disabled=true;
+  if(G.numHumans) renderNameInputs();
+}
+function renderNameInputs(){
+  $('#namesBlock').style.display='block';
+  const box=$('#nameInputs'); box.innerHTML='';
+  G.managers=G.managers.slice(0,G.numHumans);
+  for(let i=0;i<G.numHumans;i++){
+    const row=document.createElement('div'); row.className='name-row';
+    const val=G.managers[i]?.name||'';
+    row.innerHTML=`<div class="num">${i+1}</div><input maxlength="18" placeholder="Manajer ${i+1}" value="${val}">`;
+    const inp=row.querySelector('input');
+    inp.oninput=()=>{ G.managers[i]={name:inp.value.trim()||('Manajer '+(i+1))}; checkNames(); };
+    if(!G.managers[i]) G.managers[i]={name:'Manajer '+(i+1)};
+    box.appendChild(row);
+  }
+  checkNames();
+}
+function checkNames(){ $('#toDraft').disabled = G.managers.length<G.numHumans; }
+$('#setupBack').onclick=()=>show('title');
+$('#toDraft').onclick=()=>{
+  G.managers=G.managers.slice(0,G.numHumans).map((m,i)=>({name:(m?.name||('Manajer '+(i+1))),idx:i,team:null,out:false}));
+  G.draftTurn=0; renderDraft(); show('draft');
+};
+
+/* =========================== DRAFT ====================================== */
+function teamStars(code){
+  return T[code].squad.filter(p=>p.real).slice(0,3).map(p=>p.name.split(' ').slice(-1)[0]).join(' · ');
+}
+function renderDraft(){
+  const m=G.managers[G.draftTurn];
+  $('#draftWho').textContent=m.name;
+  $('#draftSub').textContent=`Giliran memilih · Manajer ${G.draftTurn+1} dari ${G.numHumans}`;
+  $('#draftCount').textContent=`${Object.keys(G.taken).length}/${G.numHumans}`;
+  const grid=$('#teamGrid'); grid.innerHTML='';
+  GORDER.forEach(g=>{
+    const h=document.createElement('div'); h.className='grouphdr'; h.textContent='Grup '+g; grid.appendChild(h);
+    GROUPS[g].forEach(code=>{
+      const t=T[code]; const taken=G.taken[code]!=null;
+      const card=document.createElement('button'); card.className='teamcard'+(taken?' taken':'');
+      card.innerHTML=`<div class="flag">${t.flag}</div>
+        <div class="ovr ${ratingClass(t.base)}">${t.base}</div>
+        <div class="nm">${t.name}</div><div class="grp">Grup ${t.group}</div>
+        <div class="stars">${teamStars(code)||'&nbsp;'}</div>
+        ${taken?`<div class="takenby">${G.managers[G.taken[code]].name}</div>`:''}`;
+      if(!taken) card.onclick=()=>chooseTeam(code);
+      grid.appendChild(card);
+    });
+  });
+}
+function chooseTeam(code){
+  const m=G.managers[G.draftTurn];
+  m.team=code; G.taken[code]=m.idx; G.controller[code]=m.idx;
+  G.draftTurn++;
+  if(G.draftTurn>=G.numHumans){ finishDraft(); }
+  else renderDraft();
+}
+function finishDraft(){
+  // League contestants = the teams the human managers picked.
+  let league = G.managers.map(m=>m.team);
+  // Solo (or empty) needs rivals so there's an actual league: pad with the
+  // strongest unpicked teams as CPU until we have a 4-team mini-league.
+  if(league.length<2){
+    const pool=Object.keys(T).filter(c=>!league.includes(c)).sort((a,b)=>T[b].base-T[a].base);
+    while(league.length<4 && pool.length) league.push(pool.shift());
+  }
+  G.leagueTeams=league;
+  // controllers: humans keep their idx; everyone else in the league is CPU
+  league.forEach(code=>{ if(G.controller[code]==null) G.controller[code]=-1; });
+  // auto-pick a 4-3-3 for every league team; humans tweak per-match before kickoff
+  league.forEach(code=>{
+    const ap=autoPick(code,'4-3-3');
+    G.setups[code]={formation:'4-3-3', xi:ap.xi, bench:ap.bench, tactics: defaultTactics(code)};
+  });
+  buildLeagueFixtures();
+  G.stage='league'; G.week=0;
+  show('hub'); renderHub();
+  toast("Liga dimulai! Atur formasi tiap kali sebelum laga lo.");
+}
+
+/* =========================== LEAGUE STRUCTURE =========================== */
+// circle-method round-robin -> array of matchweeks, each a list of [home,away]
+function roundRobin(teamsIn){
+  const arr=teamsIn.slice();
+  if(arr.length%2===1) arr.push(null); // bye marker
+  const n=arr.length, weeks=[];
+  for(let r=0;r<n-1;r++){
+    const pairs=[];
+    for(let i=0;i<n/2;i++){
+      const a=arr[i], b=arr[n-1-i];
+      if(a!==null && b!==null){ pairs.push(r%2===0?[a,b]:[b,a]); }
+    }
+    weeks.push(pairs);
+    arr.splice(1,0,arr.pop()); // rotate, keep first fixed
+  }
+  return weeks;
+}
+function buildLeagueFixtures(){
+  const weeks=roundRobin(G.leagueTeams);
+  G.fixtures=[]; G.weeks=weeks.length;
+  weeks.forEach((pairs,wi)=>{
+    pairs.forEach(([a,b],mi)=>{
+      G.fixtures.push({id:`L-${wi}-${mi}`, stage:'league', round:wi, a, b, played:false});
+    });
+  });
+}
+function leagueTable(){
+  const t={}; G.leagueTeams.forEach(c=> t[c]={code:c,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0});
+  G.fixtures.filter(f=>f.played).forEach(f=>{
+    const r=G.results[f.id]; const A=t[f.a],B=t[f.b];
+    A.p++;B.p++;A.gf+=r.ga;A.ga+=r.gb;B.gf+=r.gb;B.ga+=r.ga;
+    if(r.ga>r.gb){A.w++;A.pts+=3;B.l++;} else if(r.ga<r.gb){B.w++;B.pts+=3;A.l++;} else {A.d++;B.d++;A.pts++;B.pts++;}
+  });
+  return Object.values(t).sort((a,b)=> b.pts-a.pts || (b.gf-b.ga)-(a.gf-a.ga) || b.gf-a.gf || T[b.code].base-T[a.code].base);
+}
+
+/* =========================== TACTICS ==================================== */
+function nextSetup(){
+  if(G.setupQueue && G.setupQueue.length){
+    const code=G.setupQueue.shift();
+    openTactics(code, ()=>nextSetup(), true);
+  } else { (G.afterSetup||(()=>{}))(); G.afterSetup=null; }
+}
+let TAC={code:null,sel:null,cb:null,pre:false,opp:null,kickoff:false};
+function openTactics(code,cb,opts){
+  if(opts===true) opts={pre:true};
+  else if(!opts) opts={};
+  TAC={code,sel:null,cb,pre:!!opts.pre,opp:opts.opp||null,kickoff:!!opts.kickoff};
+  const mgrIdx=G.controller[code];
+  const mgr=G.managers.find(m=>m.idx===mgrIdx);
+  $('#tacFlag').textContent=T[code].flag;
+  $('#tacTeam').textContent=T[code].name;
+  let sub;
+  if(opts.kickoff) sub=' · Atur formasi & taktik sebelum kickoff';
+  else if(opts.pre) sub=' · Persiapan skuad';
+  else sub=' · Sesuaikan taktik';
+  $('#tacManager').textContent=(mgr?mgr.name:'')+sub;
+  $('#tacStep').textContent= opts.kickoff? 'Persiapan Pra-Laga' : (opts.pre? 'Persiapan Skuad':'Ruang Taktik');
+  $('#tacDone').textContent= opts.kickoff? 'Lanjut ke Kickoff →' : 'Simpan & Lanjut →';
+  renderOppStrip(TAC.opp);
+  renderFormRow(); renderPitch(); renderBench(); renderSliders(); updateMeta();
+  show('tactics');
+}
+function renderOppStrip(opp){
+  let el=document.getElementById('oppStrip');
+  if(!opp){ if(el)el.remove(); return; }
+  if(!el){ el=document.createElement('div'); el.id='oppStrip';
+    const anchor=document.querySelector('#s-tactics .xi-meta');
+    anchor.parentNode.insertBefore(el, anchor);
+  }
+  const s=G.setups[opp], u=unitStrength(opp,s);
+  const att=Math.round(u.ATT), mid=Math.round(u.MID), def=Math.round(0.6*u.DEF+0.4*u.GK);
+  const squad=T[opp].squad, slots=FORMATIONS[s.formation];
+  let danger=null,dv=-1;
+  s.xi.forEach((idx,si)=>{const role=slots[si].pos; if(['ST','RW','LW','CAM'].includes(role)){const p=squad[idx]; if(p.ovr>dv){dv=p.ovr;danger=p;}}});
+  const atkN=(ATK_STYLES.find(x=>x.k===s.tactics.attack)||{}).n||'Seimbang';
+  const defN=(DEF_STYLES.find(x=>x.k===s.tactics.defend)||{}).n||'Blok Menengah';
+  el.style.cssText='background:linear-gradient(135deg,rgba(255,45,120,.10),var(--panel));border:1px solid var(--line2);border-left:4px solid var(--magenta);border-radius:12px;padding:11px 16px;margin:2px 0 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap';
+  el.innerHTML=`<div style="display:flex;align-items:center;gap:10px;flex:1;min-width:190px">
+      <span style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--magenta);font-weight:800">Lawan</span>
+      <span class="flag" style="font-size:26px">${T[opp].flag}</span>
+      <div><div style="font-weight:800;font-size:16px">${T[opp].name}</div>
+      <div class="muted" style="font-size:11px">${s.formation} · <span class="grn">${atkN}</span> / <span class="gold">${defN}</span>${danger?` · bahaya: ${shortName(danger.name)} (${danger.ovr})`:''}</div></div></div>
+    <div style="display:flex;gap:13px">
+      <div style="text-align:center"><div style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2)">Srg</div><div class="mono" style="font-weight:700;font-size:17px;color:var(--pitch)">${att}</div></div>
+      <div style="text-align:center"><div style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2)">Tgh</div><div class="mono" style="font-weight:700;font-size:17px;color:var(--cyan)">${mid}</div></div>
+      <div style="text-align:center"><div style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2)">Bth</div><div class="mono" style="font-weight:700;font-size:17px;color:var(--gold)">${def}</div></div>
+    </div>`;
+}
+function renderFormRow(){
+  const fr=$('#formRow'); fr.innerHTML='';
+  FORM_KEYS.forEach(f=>{
+    const b=document.createElement('button'); b.className='chip'+(G.setups[TAC.code].formation===f?' sel':''); b.textContent=f;
+    b.onclick=()=>{ changeFormation(f); };
+    fr.appendChild(b);
+  });
+}
+function changeFormation(f){
+  const s=G.setups[TAC.code];
+  // re-auto-pick but try to keep current XI players
+  const keep=new Set(s.xi);
+  const ap=autoPick(TAC.code,f);
+  s.formation=f; s.xi=ap.xi; s.bench=ap.bench; TAC.sel=null;
+  renderFormRow(); renderPitch(); renderBench(); updateMeta();
+}
+function renderPitch(){
+  const pit=$('#pitch');
+  pit.querySelectorAll('.tok').forEach(e=>e.remove());
+  const s=G.setups[TAC.code], squad=T[TAC.code].squad, slots=FORMATIONS[s.formation];
+  s.xi.forEach((idx,si)=>{
+    const p=squad[idx], slot=slots[si];
+    const tok=document.createElement('div');
+    tok.className='tok'+(slot.pos==='GK'?' gk':'')+(TAC.sel&&TAC.sel.type==='xi'&&TAC.sel.i===si?' sel':'');
+    tok.style.left=slot.x+'%'; tok.style.top=(100-slot.y)+'%';
+    tok.innerHTML=`<div class="pos">${slot.pos}</div>
+      <div class="disc">${p.ovr}</div>
+      <div class="nm">${shortName(p.name)}</div>`;
+    tok.onclick=()=>selectXI(si);
+    pit.appendChild(tok);
+  });
+}
+function shortName(n){const parts=n.split(' ');return parts.length>1?parts[0][0]+'. '+parts.slice(1).join(' '):n;}
+function selectXI(si){
+  if(TAC.sel&&TAC.sel.type==='bench'){ swap(TAC.sel.benchIdx, si); TAC.sel=null; renderPitch(); renderBench(); updateMeta(); return; }
+  if(TAC.sel&&TAC.sel.type==='xi'&&TAC.sel.i===si){TAC.sel=null;} else {TAC.sel={type:'xi',i:si};}
+  renderPitch(); renderBench();
+}
+function renderBench(){
+  const bl=$('#benchList'); bl.innerHTML='';
+  const s=G.setups[TAC.code], squad=T[TAC.code].squad;
+  s.bench.forEach((idx,bi)=>{
+    const p=squad[idx];
+    const row=document.createElement('div');
+    row.className='prow'+(TAC.sel&&TAC.sel.type==='bench'&&TAC.sel.benchIdx===bi?' sel':'');
+    row.innerHTML=`<span class="ppos">${p.pos}</span>
+      <span class="pn">${p.name}<span class="age">${p.age}th</span></span>
+      ${p.real?'<span class="realdot" title="Pemain nyata"></span>':''}
+      <span class="pov ${ratingClass(p.ovr)}">${p.ovr}</span>`;
+    row.onclick=()=>selectBench(bi);
+    bl.appendChild(row);
+  });
+}
+function selectBench(bi){
+  if(TAC.sel&&TAC.sel.type==='xi'){ swap(bi, TAC.sel.i); TAC.sel=null; renderPitch(); renderBench(); updateMeta(); return; }
+  if(TAC.sel&&TAC.sel.type==='bench'&&TAC.sel.benchIdx===bi){TAC.sel=null;} else {TAC.sel={type:'bench',benchIdx:bi};}
+  renderBench(); renderPitch();
+}
+function swap(benchIdx, xiSlot){
+  const s=G.setups[TAC.code];
+  const tmp=s.xi[xiSlot];
+  s.xi[xiSlot]=s.bench[benchIdx];
+  s.bench[benchIdx]=tmp;
+}
+const ATK_STYLES=[
+  {k:'balanced',  n:'Seimbang',         d:'Tanpa keunggulan/kelemahan matchup khusus — fleksibel.'},
+  {k:'possession',n:'Penguasaan Bola',  d:'Kuasai bola & sabar. Ampuh membongkar blok rendah (apalagi kalau kualitas tinggi); bisa ditekan kalau lini tengah kalah dari pressing lawan.'},
+  {k:'counter',   n:'Serangan Balik',   d:'Serahkan bola, hantam ruang di belakang. MEMATIKAN vs pressing tinggi & jebakan offside; tumpul vs blok rendah. Makin ngefek kalau penyerang cepat.'},
+  {k:'direct',    n:'Umpan Langsung',   d:'Lewati lini tengah dengan bola panjang. Menembus pressing & garis tinggi; butuh penyerang fisik/cepat.'},
+  {k:'wing',      n:'Serangan Sayap',   d:'Lebar & umpan silang. Bagus membongkar blok rendah dan pertahanan sempit.'},
+];
+const DEF_STYLES=[
+  {k:'press',n:'Pressing Tinggi',  d:'Rebut bola tinggi (gegenpress). Mencekik tim penguasaan bola & bikin gol transisi; tapi RAWAN serangan balik/umpan panjang dan lelah di menit akhir.'},
+  {k:'mid',  n:'Blok Menengah',    d:'Seimbang dan netral — bertahan di sepertiga tengah.'},
+  {k:'low',  n:'Blok Rendah',      d:'Parkir bus: kompak & dalam. Sangat sulit dibongkar; serahkan teritori & penguasaan; rawan umpan silang/serangan sayap.'},
+  {k:'trap', n:'Jebakan Offside',  d:'Garis pertahanan tinggi, padatkan ruang. Bisa rebut bola lebih tinggi, tapi RAWAN kecepatan & serangan balik.'},
+];
+const MENT_OPTS=['Ultra Bertahan','Bertahan','Seimbang','Menyerang','All-Out'];
+const TEMPO_OPTS=['Lambat','Normal','Cepat'];
+
+function renderSliders(){
+  const box=$('#tacSliders'); box.innerHTML='';
+  const t=G.setups[TAC.code].tactics;
+  // attack picker
+  box.appendChild(stylePicker('Gaya Menyerang', ATK_STYLES, t.attack, k=>{t.attack=k;renderSliders();updateMeta();}, 'grn'));
+  // defend picker
+  box.appendChild(stylePicker('Gaya Bertahan', DEF_STYLES, t.defend, k=>{t.defend=k;renderSliders();updateMeta();}, 'gold'));
+  // mentality + tempo sliders
+  box.appendChild(segSlider('Mentalitas', MENT_OPTS, t.mentality, v=>{t.mentality=v;renderSliders();updateMeta();}, true));
+  box.appendChild(segSlider('Tempo', TEMPO_OPTS, t.tempo, v=>{t.tempo=v;renderSliders();updateMeta();}, false));
+  // matchup verdict vs scouted opponent
+  if(TAC.opp){ const h=matchupBox(t, G.setups[TAC.opp].tactics); if(h) box.appendChild(h); }
+}
+function stylePicker(label, styles, cur, onPick, tone){
+  const wrap=document.createElement('div'); wrap.className='sl';
+  const sel=styles.find(s=>s.k===cur)||styles[0];
+  wrap.innerHTML=`<div class="lab"><b>${label}</b><span class="val ${tone}">${sel.n}</span></div>`;
+  const seg=document.createElement('div'); seg.className='seg'; seg.style.flexWrap='wrap';
+  styles.forEach(s=>{ const b=document.createElement('button'); b.textContent=s.n; b.style.flex='1 0 auto';
+    if(s.k===cur)b.classList.add('sel'); b.onclick=()=>onPick(s.k); seg.appendChild(b); });
+  wrap.appendChild(seg);
+  const desc=document.createElement('div'); desc.className='statbar-mini'; desc.style.marginTop='7px'; desc.textContent=sel.d;
+  wrap.appendChild(desc);
+  return wrap;
+}
+function segSlider(label, opts, cur, onPick, ment){
+  const wrap=document.createElement('div'); wrap.className='sl';
+  wrap.innerHTML=`<div class="lab"><b>${label}</b><span class="val">${opts[cur-1]}</span></div>`;
+  const seg=document.createElement('div'); seg.className='seg'+(ment?' ment':'');
+  opts.forEach((o,i)=>{ const b=document.createElement('button'); b.textContent=o; if(i+1===cur)b.classList.add('sel');
+    b.onclick=()=>onPick(i+1); seg.appendChild(b); });
+  wrap.appendChild(seg); return wrap;
+}
+// verdict on how my strategy fares against the opponent's
+function edgeAttack(att,oppDef){
+  const T2={
+    counter:{press:['+','Unggul: lawan pressing → ruang di belakang'],trap:['+','Unggul: lawan garis tinggi → bisa diserang balik'],low:['-','Kurang pas: blok rendah tak beri ruang balik'],mid:['0','']},
+    possession:{low:['+','Cocok: penguasaan bola bisa membongkar blok rendah'],press:['!','Hati-hati: bisa ditekan kalau lini tengah kalah'],trap:['0',''],mid:['0','']},
+    direct:{press:['+','Bagus: bola panjang menembus pressing'],trap:['+','Bagus: serang ruang di belakang garis tinggi'],low:['-','Kurang efektif vs blok rendah'],mid:['0','']},
+    wing:{low:['+','Bagus: umpan silang membongkar blok rendah'],mid:['0',''],press:['0',''],trap:['0','']},
+    balanced:{}
+  };
+  return (T2[att]&&T2[att][oppDef])||['0',''];
+}
+function edgeDefend(def,oppAtt){
+  const T2={
+    press:{counter:['!','BAHAYA: lawan main serangan balik!'],direct:['!','Waspada: bola panjang lawan melewati pressing'],possession:['+','Bagus: pressing mencekik penguasaan bola lawan'],wing:['0',''],balanced:['0','']},
+    trap:{counter:['!','BAHAYA: garis tinggi vs serangan balik!'],direct:['!','Waspada: bola panjang ke belakang garis'],possession:['0',''],wing:['0',''],balanced:['0','']},
+    low:{possession:['+','Solid: sulit ditembus penguasaan bola'],counter:['+','Solid: lawan kehilangan ruang untuk balik'],wing:['!','Waspada: rawan umpan silang lawan'],direct:['0',''],balanced:['0','']},
+    mid:{}
+  };
+  return (T2[def]&&T2[def][oppAtt])||['0',''];
+}
+function matchupBox(my, opp){
+  const a=edgeAttack(my.attack, opp.defend), d=edgeDefend(my.defend, opp.attack);
+  if(!a[1] && !d[1]) return null;
+  const wrap=document.createElement('div');
+  wrap.style.cssText='background:var(--panel);border:1px solid var(--line2);border-radius:11px;padding:11px 13px;margin-top:4px';
+  const col=t=>t==='+'?'var(--pitch)':t==='!'?'var(--magenta)':t==='-'?'#ffb846':'var(--muted)';
+  const ic=t=>t==='+'?'▲':t==='!'?'⚠':t==='-'?'▽':'•';
+  let html='<div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Analisis vs Lawan</div>';
+  if(a[1]) html+=`<div style="font-size:12.5px;line-height:1.4;color:${col(a[0])};margin-bottom:3px">${ic(a[0])} ${a[1]}</div>`;
+  if(d[1]) html+=`<div style="font-size:12.5px;line-height:1.4;color:${col(d[0])}">${ic(d[0])} ${d[1]}</div>`;
+  wrap.innerHTML=html;
+  return wrap;
+}
+function updateMeta(){
+  const u=unitStrength(TAC.code,G.setups[TAC.code]);
+  const t=G.setups[TAC.code].tactics;
+  const solid = t.defend==='low'?1.12 : t.defend==='trap'?0.96 : t.defend==='press'?1.0 : 1.0;
+  const attM=1+(t.mentality-3)*0.05, defM=solid*(1-(t.mentality-3)*0.05);
+  const att=Math.round(u.ATT*attM), def=Math.round((0.6*u.DEF+0.4*u.GK)*defM), mid=Math.round(u.MID);
+  $('#mAtt').textContent=att; $('#mMid').textContent=mid; $('#mDef').textContent=def;
+  $('#mOvr').textContent=Math.round((att+mid+def)/3);
+}
+$('#autoPick').onclick=()=>{ const s=G.setups[TAC.code]; const ap=autoPick(TAC.code,s.formation); s.xi=ap.xi; s.bench=ap.bench; TAC.sel=null; renderPitch(); renderBench(); updateMeta(); toast('XI otomatis dipilih berdasarkan rating.'); };
+$('#tacDone').onclick=()=>{ const cb=TAC.cb; TAC.cb=null; if(cb)cb(); };
+
+/* =========================== HUB ======================================== */
+function stageName(s){return {league:'Liga',done:'Selesai'}[s]||'Liga';}
+function renderHub(){
+  $('#stageChip').style.display='block';
+  $('#stageChip').textContent='Liga';
+  $('#hubTitle').textContent='Klasemen Liga';
+  $('#hubDesc').textContent=`Pekan ${G.week+1} dari ${G.weeks} · semua lawan semua · juara = puncak klasemen`;
+  // continue button label
+  const human=nextHumanMatch();
+  renderNextMatch();
+  $('#bracketTab').style.display='none';
+  renderTabs();
+  switchTab(G._tab||'groups');
+  // continue
+  $('#hubContinue').onclick=advance;
+  $('#hubContinue').textContent = human? 'Mainkan Laga Saya →' : (allDoneForStage()? 'Lihat Juara →':'Simulasikan Pekan →');
+}
+function renderTabs(){
+  $$('#hubTabs button').forEach(b=>{ b.classList.toggle('sel', b.dataset.tab===(G._tab||'groups'));
+    b.onclick=()=>{ G._tab=b.dataset.tab; switchTab(b.dataset.tab); renderTabs(); }; });
+}
+function switchTab(tab){
+  $$('.tabpane').forEach(p=>p.classList.remove('active'));
+  $('#tab-'+tab).classList.add('active');
+  if(tab==='groups') renderGroupsTab();
+  if(tab==='fixtures') renderFixturesTab();
+  if(tab==='bracket') renderBracketTab();
+  if(tab==='myteam') renderMyTeamTab();
+}
+function myTeams(){return G.managers.filter(m=>!m.out).map(m=>m.team);}
+function isMyTeam(code){return G.managers.some(m=>m.team===code);}
+
+function renderGroupsTab(){
+  const wrap=$('#tab-groups');
+  const st=leagueTable();
+  const champZone = st.length<=4?1:1; // top 1 is champion
+  let html=`<div class="group-block"><table class="gtable">
+    <tr><th>#</th><th>Tim</th><th class="c">M</th><th class="c">M</th><th class="c">S</th><th class="c">K</th><th class="c">GM-GK</th><th class="c">SG</th><th class="c">Poin</th></tr>`;
+  st.forEach((r,i)=>{
+    const cls=i===0?'q1':'';
+    const me=isMyTeam(r.code)?' me':'';
+    const mgr=G.controller[r.code]>=0? G.managers.find(m=>m.idx===G.controller[r.code]).name : 'CPU';
+    html+=`<tr class="${cls}${me}"><td class="mono">${i+1}</td>
+      <td><div class="tm"><span class="flag">${T[r.code].flag}</span>${T[r.code].name}
+        <span class="muted" style="font-size:10px;font-weight:500">· ${mgr}</span></div></td>
+      <td class="c mono">${r.p}</td><td class="c mono">${r.w}</td><td class="c mono">${r.d}</td><td class="c mono">${r.l}</td>
+      <td class="c mono" style="color:var(--muted)">${r.gf}-${r.ga}</td>
+      <td class="c mono">${(r.gf-r.ga>=0?'+':'')+(r.gf-r.ga)}</td><td class="c pts">${r.pts}</td></tr>`;
+  });
+  html+=`</table></div><div class="legend"><span class="l1">Juara liga (puncak klasemen)</span></div>`;
+  wrap.innerHTML=html;
+}
+function renderFixturesTab(){
+  const wrap=$('#tab-fixtures');
+  let html='';
+  for(let w=0;w<G.weeks;w++){
+    html+=`<div class="fix-day"><div class="dh">Pekan ${w+1}${w===G.week?' · sekarang':''}</div>`;
+    G.fixtures.filter(f=>f.round===w).forEach(f=>{ html+=fixRow(f); });
+    html+=`</div>`;
+  }
+  wrap.innerHTML=html;
+}
+function fixRow(f){
+  const r=G.results[f.id]; const mine=isMyTeam(f.a)||isMyTeam(f.b);
+  const sc= f.played? `<span class="sc">${r.ga}-${r.gb}</span>` : `<span class="sc pending">vs</span>`;
+  return `<div class="fixrow${mine?' mymatch':''}">
+    <span class="a">${T[f.a].name}</span><span class="fl flag">${T[f.a].flag}</span>
+    ${sc}
+    <span class="fl flag">${T[f.b].flag}</span><span class="b">${T[f.b].name}</span></div>`;
+}
+function fixRowKO(t){
+  const mine=isMyTeam(t.a)||isMyTeam(t.b);
+  let sc=`<span class="sc pending">vs</span>`;
+  if(t.played){ let extra=t.pens?` <span style="font-size:10px;color:var(--cyan)">(p ${t.pens.sa}-${t.pens.sb})</span>`:''; sc=`<span class="sc">${t.ga}-${t.gb}</span>`; }
+  return `<div class="fixrow${mine?' mymatch':''}">
+    <span class="a">${t.a?T[t.a].name:'—'}</span><span class="fl flag">${t.a?T[t.a].flag:''}</span>
+    ${sc}${t.pens&&t.played?`<span style="font-size:10px;color:var(--cyan);align-self:center">p${t.pens.sa}-${t.pens.sb}</span>`:''}
+    <span class="fl flag">${t.b?T[t.b].flag:''}</span><span class="b">${t.b?T[t.b].name:'—'}</span></div>`;
+}
+function renderMyTeamTab(){
+  const wrap=$('#tab-myteam'); let html='';
+  G.managers.forEach(m=>{
+    const code=m.team, s=G.setups[code], u=unitStrength(code,s);
+    html+=`<div class="panel" style="margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+        <span class="flag" style="font-size:32px">${T[code].flag}</span>
+        <div style="flex:1"><div style="font-weight:800;font-size:18px">${T[code].name}${m.out?' <span class="muted" style="font-size:12px">· tersingkir</span>':''}</div>
+        <div class="muted" style="font-size:12px">Manajer: ${m.name} · Formasi ${s.formation}</div></div>
+        <button class="btn sm" onclick="editTeam('${code}')">Atur Taktik</button>
+      </div>
+      <div class="xi-meta" style="margin:6px 0 0">
+        <div class="m"><span class="k">Serang</span><span class="v grn">${Math.round(u.ATT)}</span></div>
+        <div class="m"><span class="k">Tengah</span><span class="v" style="color:var(--cyan)">${Math.round(u.MID)}</span></div>
+        <div class="m"><span class="k">Bertahan</span><span class="v gold">${Math.round(0.6*u.DEF+0.4*u.GK)}</span></div>
+      </div></div>`;
+  });
+  wrap.innerHTML=html;
+}
+window.editTeam=function(code){ openTactics(code, ()=>{ show('hub'); renderHub(); }, false); };
+
+function renderNextMatch(){ const w=$('#nextWrap'); const nm=nextHumanMatch();
+  if(!nm){ w.innerHTML=''; return; }
+  const {a,b}=nm;
+  w.innerHTML=`<div class="nextmatch"><span class="tag">Laga Anda berikutnya · Pekan ${G.week+1}</span>
+    <div class="vs"><div class="side"><span class="flag flag">${T[a].flag}</span>${T[a].name}</div>
+    <div class="mid">VS</div>
+    <div class="side">${T[b].name}<span class="flag flag">${T[b].flag}</span></div></div>
+    <button class="btn primary" onclick="playMatchNow()">Kickoff →</button></div>`;
+}
+
+/* =========================== ADVANCE / FLOW ============================= */
+function currentMatches(){
+  return G.fixtures.filter(f=>f.round===G.week && !f.played);
+}
+function nextHumanMatch(){
+  const ms=currentMatches();
+  for(const f of ms){ if(isMyTeam(f.a)||isMyTeam(f.b)) return f; }
+  return null;
+}
+function allDoneForStage(){
+  return G.fixtures.filter(f=>f.round===G.week).every(f=>f.played);
+}
+window.playMatchNow=()=>{ const f=nextHumanMatch(); if(f) prePlay(f); };
+// Before a human-involved match, open the prep screen for each human side (change
+// formation / XI / tactics, scout the opponent), then kick off.
+function prePlay(f){
+  // CPU sides choose their strategy vs this specific opponent first
+  setAITactics(f.a, f.b); setAITactics(f.b, f.a);
+  const humanSides=[];
+  if(G.controller[f.a]>=0) humanSides.push(f.a);
+  if(G.controller[f.b]>=0) humanSides.push(f.b);
+  if(humanSides.length===0){ startMatch(f); return; }
+  let i=0;
+  const step=()=>{
+    if(i>=humanSides.length){ renderOppStrip(null); startMatch(f); return; }
+    const code=humanSides[i++]; const opp = (code===f.a)? f.b : f.a;
+    openTactics(code, step, {kickoff:true, opp});
+  };
+  step();
+}
+function advance(){
+  const human=nextHumanMatch();
+  if(human){ prePlay(human); return; }
+  // sim all remaining CPU matches of this matchweek
+  simRemaining();
+  if(allDoneForStage()){
+    if(G.week < G.weeks-1){ G.week++; }
+    else { finishLeague(); return; }
+  }
+  renderHub();
+}
+function finishLeague(){
+  const table=leagueTable();
+  G.champion=table[0].code;
+  G.stage='done';
+  renderChampion();
+}
+function simRemaining(){
+  currentMatches().forEach(f=>{
+    if(isMyTeam(f.a)||isMyTeam(f.b)) return; // human ones handled separately
+    runSim(f);
+  });
+  // if a human match remains, it'll be caught by nextHumanMatch on re-render
+}
+function runSim(f){
+  setAITactics(f.a, f.b); setAITactics(f.b, f.a);
+  const r=simulate(f.a,f.b,G.setups[f.a],G.setups[f.b],{knockout:false});
+  G.results[f.id]={ga:r.ga,gb:r.gb}; f.played=true;
+  return r;
+}
+
+/* =========================== MATCH SCREEN =============================== */
+let MS=null;
+function startMatch(f){
+  const knockout = false;
+  setAITactics(f.a, f.b); setAITactics(f.b, f.a);
+  const r=simulate(f.a,f.b,G.setups[f.a],G.setups[f.b],{knockout});
+  MS={f,r,knockout,idx:0,playing:true,timer:null,ga:0,gb:0,speed:1};
+  show('match');
+  $('#matchStage').textContent= `Liga · Pekan ${f.round+1}`;
+  renderScoreboard(0);
+  $('#matchBody').innerHTML=`
+    <div class="commentary"><div class="feed" id="feed"></div></div>
+    <div class="match-ctrls">
+      <button class="btn sm" id="skipBtn">Skip ke Hasil ⏭</button>
+      <button class="btn sm ghost" id="pauseBtn">Jeda ⏸</button>
+      <div class="spd"><small>Kecepatan</small>
+        <button class="btn sm chip-spd" data-s="1">1×</button>
+        <button class="btn sm chip-spd" data-s="2">2×</button>
+        <button class="btn sm chip-spd" data-s="4">4×</button></div>
+    </div>
+    <div id="postMatch"></div>`;
+  $('#skipBtn').onclick=skipMatch;
+  $('#pauseBtn').onclick=togglePause;
+  $$('.chip-spd').forEach(b=>b.onclick=()=>{MS.speed=+b.dataset.s; $$('.chip-spd').forEach(x=>x.classList.remove('sel'));b.classList.add('sel'); });
+  $$('.chip-spd')[0].classList.add('sel');
+  // kickoff line
+  addEvent({type:'sys',min:0,text:fill(pick(C.kickoff),{A:T[f.a].name,B:T[f.b].name})});
+  playLoop();
+}
+function renderScoreboard(min,ft){
+  const f=MS.f;
+  const ca=G.controller[f.a]>=0, cb=G.controller[f.b]>=0;
+  let clock= ft? 'FULL TIME' : fmtMin(min)+"'";
+  let penLine='';
+  if(ft && MS.r.pens){ penLine=`<div class="pen-line">Penalti ${MS.r.pens.sa}–${MS.r.pens.sb}</div>`; }
+  $('#scoreboard').innerHTML=`
+    <div class="tcol ${ca?'human':''}"><div class="flag" style="font-size:34px">${T[f.a].flag}</div>
+      <div class="nm">${T[f.a].name}</div><div class="ctrl">${ca?G.managers.find(m=>m.idx===G.controller[f.a]).name:'CPU'}</div></div>
+    <div class="mid"><div class="score">${MS.ga} <span style="color:var(--muted2)">:</span> ${MS.gb}</div>
+      <div class="clock ${ft?'ft':''}">${clock}</div>${penLine}</div>
+    <div class="tcol ${cb?'human':''}"><div class="flag" style="font-size:34px">${T[f.b].flag}</div>
+      <div class="nm">${T[f.b].name}</div><div class="ctrl">${cb?G.managers.find(m=>m.idx===G.controller[f.b]).name:'CPU'}</div></div>`;
+}
+function addEvent(ev){
+  const feed=$('#feed'); const f=MS.f;
+  const div=document.createElement('div');
+  let cls='ev', badge='', txt=ev.text||'';
+  if(ev.type==='goal'){ cls+=' goal'; MS[ev.side==='A'?'ga':'gb']=+ev.gs.split('-')[ev.side==='A'?0:1];
+    badge=`<span class="badge bg-goal">GOL</span>`;
+    txt= ev.assist? fill(pick(C.goalAssist),ev) : fill(pick(C.goal),ev);
+    renderScoreboard(ev.min);
+  } else if(ev.type==='big'){ cls+=' big';
+    txt= ev.kind==='save'? fill(pick(C.save),ev) : ev.kind==='post'? fill(pick(C.post),ev) : fill(pick(C.miss),ev);
+  } else if(ev.type==='card'){ cls+= ev.red?' red':' card';
+    badge= ev.red?`<span class="badge bg-rc">MERAH</span>`:`<span class="badge bg-yc">KUNING</span>`;
+    txt= ev.red? fill(pick(C.red),{player:ev.player,team:T[ev.team].name}) : fill(pick(C.card),{player:ev.player});
+  } else if(ev.type==='sys'){ cls+=' sys'; }
+  div.className=cls;
+  div.innerHTML=`<span class="mn">${fmtMin(ev.min)}'</span><span class="tx">${badge}${txt}</span>`;
+  feed.appendChild(div);
+  const cont=feed.parentElement; cont.scrollTop=cont.scrollHeight;
+}
+function playLoop(){
+  if(!MS.playing) return;
+  const evs=MS.r.events;
+  if(MS.idx>=evs.length){ // remaining: HT if not passed? then FT
+    finishPlayback(); return;
+  }
+  const ev=evs[MS.idx];
+  // insert halftime marker
+  if(!MS.htShown && ev.min>=46){ MS.htShown=true; addEvent({type:'sys',min:45,text:pick(C.ht)}); 
+    MS.timer=setTimeout(playLoop, 700/MS.speed); return; }
+  addEvent(ev); MS.idx++;
+  const delay= (ev.type==='goal'?900: ev.type==='big'?650: ev.type==='card'?500: 380)/MS.speed;
+  MS.timer=setTimeout(playLoop, delay);
+}
+function finishPlayback(){
+  MS.playing=false; clearTimeout(MS.timer);
+  if(!MS.htShown){ MS.htShown=true; }
+  addEvent({type:'sys',min:90,text:pick(C.ft)});
+  // ensure final score correct
+  MS.ga=MS.r.ga; MS.gb=MS.r.gb;
+  renderScoreboard(90,true);
+  showPostMatch();
+}
+function skipMatch(){ MS.playing=false; clearTimeout(MS.timer);
+  // fast-add remaining events without delay
+  const evs=MS.r.events;
+  while(MS.idx<evs.length){ if(!MS.htShown && evs[MS.idx].min>=46){MS.htShown=true;addEvent({type:'sys',min:45,text:pick(C.ht)});} addEvent(evs[MS.idx]); MS.idx++; }
+  finishPlayback();
+}
+function togglePause(){ MS.playing=!MS.playing; $('#pauseBtn').textContent=MS.playing?'Jeda ⏸':'Lanjut ▶'; if(MS.playing)playLoop(); }
+
+function bar(a,b){const t=a+b||1;return Math.round(a/t*100);}
+function statLine(label,a,b,pct){
+  const na=parseFloat(a)||0, nb=parseFloat(b)||0;
+  const pa = pct? na : Math.round(na/((na+nb)||1)*100);
+  const pb = pct? nb : 100-pa;
+  return `<div class="statline"><span class="lbl">${label}</span>
+    <span class="va">${a}${pct?'%':''}</span>
+    <div class="bar"><i style="width:${pa}%"></i></div>
+    <div class="bar r"><i style="width:${pb}%"></i></div>
+    <span class="vb">${b}${pct?'%':''}</span></div>`;
+}
+function showPostMatch(){
+  const f=MS.f, s=MS.r.stats, r=MS.r;
+  // commit result to the league table
+  if(!f.played){ G.results[f.id]={ga:r.ga,gb:r.gb}; f.played=true; }
+
+  const lineupHtml=`<div class="lineupcols">
+    ${lineupCol(f.a,'A')}${lineupCol(f.b,'B')}</div>`;
+
+  const next = nextStepLabel();
+  $('#postMatch').innerHTML=`
+    <div class="panel" style="margin-top:14px">
+      <div class="section-h">Statistik Pertandingan</div>
+      ${statLine('Penguasaan Bola',s.possA,s.possB,true)}
+      ${statLine('Tembakan',s.shotsA,s.shotsB)}
+      ${statLine('Tepat Sasaran',s.sotA,s.sotB)}
+      ${statLine('Expected Goals',s.xgA,s.xgB)}
+      ${statLine('Sepak Pojok',s.cornersA,s.cornersB)}
+      ${statLine('Pelanggaran',s.foulsA,s.foulsB)}
+    </div>
+    <div class="panel" style="margin-top:14px"><div class="section-h">Susunan Pemain</div>${lineupHtml}</div>
+    <div class="row-actions"><button class="btn primary block" id="matchContinue">${next} →</button></div>`;
+  $('#matchContinue').onclick=()=>{ afterMatch(); };
+}
+function lineupCol(code,side){
+  const s=G.setups[code], squad=T[code].squad, slots=FORMATIONS[s.formation];
+  let rows=s.xi.map((idx,si)=>{const p=squad[idx];return `<div class="lurow"><span class="lp">${slots[si].pos}</span><span>${p.name}</span><span class="lo ${ratingClass(p.ovr)}">${p.ovr}</span></div>`;}).join('');
+  const ctrl=G.controller[code]>=0?G.managers.find(m=>m.idx===G.controller[code]).name:'CPU';
+  return `<div class="lc"><h4><span class="flag">${T[code].flag}</span> ${T[code].name} <span class="muted" style="font-weight:500;text-transform:none;letter-spacing:0">· ${s.formation}</span></h4>${rows}</div>`;
+}
+function nextStepLabel(){
+  // after committing, what's next
+  if(nextHumanMatch() && nextHumanMatch().id!==MS.f.id) return 'Laga Saya Berikutnya';
+  if(!allDoneForStage()) return 'Lanjutkan';
+  if(G.week < G.weeks-1) return 'Pekan Berikutnya';
+  return 'Lihat Juara';
+}
+function afterMatch(){
+  // if more human matches this round, go play/sim; else proceed
+  show('hub'); renderHub();
+}
+
+/* bracket tab unused in league mode */
+function renderBracketTab(){ const w=$('#tab-bracket'); if(w) w.innerHTML=''; }
+
+/* =========================== CHAMPION =================================== */
+function renderChampion(){
+  show('champ');
+  $('#stageChip').textContent='Juara';
+  const code=G.champion; const mgr=G.controller[code]>=0?G.managers.find(m=>m.idx===G.controller[code]).name:null;
+  const top=leagueTable()[0];
+  const box=$('#champBox');
+  box.innerHTML=`
+    <div class="trophy">🏆</div>
+    <div class="sub">Juara Liga GAFFER '26</div>
+    <div class="cflag flag">${T[code].flag}</div>
+    <h1>${T[code].name.toUpperCase()}</h1>
+    ${mgr?`<div class="sub" style="color:var(--gold);margin-top:6px">Manajer: ${mgr}</div>`:`<div class="sub" style="margin-top:6px">Dikendalikan CPU</div>`}
+    <div class="mono" style="margin-top:14px;color:var(--muted);font-size:13px">${top.pts} poin · ${top.w}M ${top.d}S ${top.l}K · SG ${(top.gf-top.ga>=0?'+':'')+(top.gf-top.ga)}</div>
+    <div class="row-actions" style="justify-content:center;margin-top:30px">
+      <button class="btn gold" onclick="location.reload()">Liga Baru</button>
+      <button class="btn ghost" id="viewTableEnd">Lihat Klasemen Akhir</button>
+    </div>`;
+  // confetti
+  for(let i=0;i<70;i++){ const c=document.createElement('div'); c.className='confetti';
+    c.style.left=Math.random()*100+'%'; c.style.background=pick(['#f6c945','#00d26a','#43d0ff','#ff2d78','#fff']);
+    c.style.animationDuration=(2.5+Math.random()*2.5)+'s'; c.style.animationDelay=(Math.random()*2)+'s';
+    box.appendChild(c); }
+  $('#viewTableEnd').onclick=()=>{ G._tab='groups'; show('hub'); renderHub(); };
+}
+
+/* boot */
+window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#s-match').classList.contains('active')&&MS&&MS.playing){skipMatch();} });
+</script>
+</body>
+</html>
